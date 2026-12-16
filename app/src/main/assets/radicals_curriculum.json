@@ -1,0 +1,6726 @@
+[
+  {
+    "lessonNumber": 1,
+    "titleZh": "第一課 · 基本筆畫與簡單人象",
+    "titleVi": "Bài 1 · Nét cơ bản & Hình người sơ khai",
+    "subtitleVi": "Làm quen các bộ thủ 1–2 nét đơn giản nhất cấu tạo nên hàng nghìn chữ Hán.",
+    "strokeRangeLabel": "1–2 畫",
+    "radicals": [
+      {
+        "kangxiNumber": 1,
+        "lessonNumber": 1,
+        "radical": "一",
+        "variants": "一",
+        "nameZh": "一部",
+        "nameVi": "Bộ Nhất (Số một / Ngang)",
+        "meaningVi": "Biểu thị số một, mặt đất, đường ngang hoặc sự thống nhất",
+        "strokeCount": 1,
+        "hanViet": "Nhất",
+        "examples": [
+          {
+            "char": "不",
+            "zhuyin": "ㄅㄨˋ",
+            "hanViet": "Bất",
+            "meaningVi": "Không"
+          },
+          {
+            "char": "上",
+            "zhuyin": "ㄕㄤˋ",
+            "hanViet": "Thượng",
+            "meaningVi": "Trên / Lên"
+          },
+          {
+            "char": "下",
+            "zhuyin": "ㄒㄧㄚˋ",
+            "hanViet": "Hạ",
+            "meaningVi": "Dưới / Xuống"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 2,
+        "lessonNumber": 1,
+        "radical": "丨",
+        "variants": "丨",
+        "nameZh": "丨部",
+        "nameVi": "Bộ Cổn (Nét sổ)",
+        "meaningVi": "Biểu thị nét thẳng đứng xuyên suốt từ trên xuống",
+        "strokeCount": 1,
+        "hanViet": "Cổn",
+        "examples": [
+          {
+            "char": "中",
+            "zhuyin": "ㄓㄨㄥ",
+            "hanViet": "Trung",
+            "meaningVi": "Giữa / Trung tâm"
+          },
+          {
+            "char": "串",
+            "zhuyin": "ㄔㄨㄢˋ",
+            "hanViet": "Xuyến",
+            "meaningVi": "Xiên / Chuỗi"
+          },
+          {
+            "char": "丫",
+            "zhuyin": "ㄧㄚ",
+            "hanViet": "Nha",
+            "meaningVi": "Chạc cây / Bím tóc"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 3,
+        "lessonNumber": 1,
+        "radical": "丶",
+        "variants": "丶",
+        "nameZh": "丶部",
+        "nameVi": "Bộ Chủ (Điểm chấm)",
+        "meaningVi": "Biểu thị dấu chấm, ngọn đèn, giọt nước",
+        "strokeCount": 1,
+        "hanViet": "Chủ",
+        "examples": [
+          {
+            "char": "主",
+            "zhuyin": "ㄓㄨˇ",
+            "hanViet": "Chủ",
+            "meaningVi": "Chủ nhân / Chính"
+          },
+          {
+            "char": "丹",
+            "zhuyin": "ㄉㄢ",
+            "hanViet": "Đan",
+            "meaningVi": "Màu đỏ son / Viên thuốc"
+          },
+          {
+            "char": "丸",
+            "zhuyin": "ㄨㄢˊ",
+            "hanViet": "Hoàn",
+            "meaningVi": "Viên tròn"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 4,
+        "lessonNumber": 1,
+        "radical": "丿",
+        "variants": "丿",
+        "nameZh": "丿部",
+        "nameVi": "Bộ Phiệt (Nét phẩy)",
+        "meaningVi": "Biểu thị nét phẩy nghiêng từ trên phải xuống trái",
+        "strokeCount": 1,
+        "hanViet": "Phiệt",
+        "examples": [
+          {
+            "char": "之",
+            "zhuyin": "ㄓ",
+            "hanViet": "Chi",
+            "meaningVi": "Của / Đi đến"
+          },
+          {
+            "char": "久",
+            "zhuyin": "ㄐㄧㄡˇ",
+            "hanViet": "Cửu",
+            "meaningVi": "Lâu dài"
+          },
+          {
+            "char": "乘",
+            "zhuyin": "ㄔㄥˊ",
+            "hanViet": "Thừa",
+            "meaningVi": "Ngồi xe / Nhân (toán)"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 5,
+        "lessonNumber": 1,
+        "radical": "乙",
+        "variants": "乚",
+        "nameZh": "乙部",
+        "nameVi": "Bộ Ất (Can Ất / Cong)",
+        "meaningVi": "Biểu thị mầm cây uốn cong, thứ tự thứ hai",
+        "strokeCount": 1,
+        "hanViet": "Ất",
+        "examples": [
+          {
+            "char": "也",
+            "zhuyin": "ㄧㄝˇ",
+            "hanViet": "Dã",
+            "meaningVi": "Cũng"
+          },
+          {
+            "char": "九",
+            "zhuyin": "ㄐㄧㄡˇ",
+            "hanViet": "Cửu",
+            "meaningVi": "Số chín (9)"
+          },
+          {
+            "char": "亂",
+            "zhuyin": "ㄌㄨㄢˋ",
+            "hanViet": "Loạn",
+            "meaningVi": "Lộn xộn / Hỗn loạn"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 6,
+        "lessonNumber": 1,
+        "radical": "亅",
+        "variants": "亅",
+        "nameZh": "亅部",
+        "nameVi": "Bộ Quyết (Nét móc)",
+        "meaningVi": "Biểu thị cái móc câu, nét sổ có móc",
+        "strokeCount": 1,
+        "hanViet": "Quyết",
+        "examples": [
+          {
+            "char": "事",
+            "zhuyin": "ㄕˋ",
+            "hanViet": "Sự",
+            "meaningVi": "Sự việc / Công việc"
+          },
+          {
+            "char": "了",
+            "zhuyin": "ㄌㄜ˙",
+            "hanViet": "Liễu",
+            "meaningVi": "Rồi / Xong"
+          },
+          {
+            "char": "予",
+            "zhuyin": "ㄩˊ",
+            "hanViet": "Dư",
+            "meaningVi": "Ban cho / Trao"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 7,
+        "lessonNumber": 1,
+        "radical": "二",
+        "variants": "二",
+        "nameZh": "二部",
+        "nameVi": "Bộ Nhị (Số hai)",
+        "meaningVi": "Biểu thị số hai, trời và đất, sự đối xứng",
+        "strokeCount": 2,
+        "hanViet": "Nhị",
+        "examples": [
+          {
+            "char": "五",
+            "zhuyin": "ㄨˇ",
+            "hanViet": "Ngũ",
+            "meaningVi": "Số năm (5)"
+          },
+          {
+            "char": "些",
+            "zhuyin": "ㄒㄧㄝ",
+            "hanViet": "Ta",
+            "meaningVi": "Một ít / Vài"
+          },
+          {
+            "char": "互",
+            "zhuyin": "ㄏㄨˋ",
+            "hanViet": "Hỗ",
+            "meaningVi": "Lẫn nhau / Tương hỗ"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 8,
+        "lessonNumber": 1,
+        "radical": "亠",
+        "variants": "亠",
+        "nameZh": "亠部",
+        "nameVi": "Bộ Đầu (Mái / Nắp)",
+        "meaningVi": "Biểu thị phần đầu, mái che hoặc nắp đậy phía trên",
+        "strokeCount": 2,
+        "hanViet": "Đầu",
+        "examples": [
+          {
+            "char": "京",
+            "zhuyin": "ㄐㄧㄥ",
+            "hanViet": "Kinh",
+            "meaningVi": "Kinh đô"
+          },
+          {
+            "char": "交",
+            "zhuyin": "ㄐㄧㄠ",
+            "hanViet": "Giao",
+            "meaningVi": "Giao nhau / Nộp"
+          },
+          {
+            "char": "亮",
+            "zhuyin": "ㄌㄧㄤˋ",
+            "hanViet": "Lượng",
+            "meaningVi": "Sáng sủa"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 9,
+        "lessonNumber": 1,
+        "radical": "人",
+        "variants": "亻",
+        "nameZh": "人部",
+        "nameVi": "Bộ Nhân (Người)",
+        "meaningVi": "Liên quan đến con người, hành động và phẩm chất con người",
+        "strokeCount": 2,
+        "hanViet": "Nhân",
+        "examples": [
+          {
+            "char": "你",
+            "zhuyin": "ㄋㄧˇ",
+            "hanViet": "Nhĩ",
+            "meaningVi": "Bạn"
+          },
+          {
+            "char": "他",
+            "zhuyin": "ㄊㄚ",
+            "hanViet": "Tha",
+            "meaningVi": "Anh ấy"
+          },
+          {
+            "char": "作",
+            "zhuyin": "ㄗㄨㄛˋ",
+            "hanViet": "Tác",
+            "meaningVi": "Làm"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 10,
+        "lessonNumber": 1,
+        "radical": "儿",
+        "variants": "儿",
+        "nameZh": "儿部",
+        "nameVi": "Bộ Nhi (Đứa trẻ / Chân người)",
+        "meaningVi": "Liên quan đến trẻ nhỏ hoặc phần chân nâng đỡ bên dưới",
+        "strokeCount": 2,
+        "hanViet": "Nhi",
+        "examples": [
+          {
+            "char": "元",
+            "zhuyin": "ㄩㄢˊ",
+            "hanViet": "Nguyên",
+            "meaningVi": "Đầu tiên / Đồng (tiền)"
+          },
+          {
+            "char": "光",
+            "zhuyin": "ㄍㄨㄤ",
+            "hanViet": "Quang",
+            "meaningVi": "Ánh sáng"
+          },
+          {
+            "char": "先",
+            "zhuyin": "ㄒㄧㄢ",
+            "hanViet": "Tiên",
+            "meaningVi": "Trước"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 11,
+        "lessonNumber": 1,
+        "radical": "入",
+        "variants": "入",
+        "nameZh": "入部",
+        "nameVi": "Bộ Nhập (Đi vào)",
+        "meaningVi": "Liên quan đến việc đi vào, thu nạp bên trong",
+        "strokeCount": 2,
+        "hanViet": "Nhập",
+        "examples": [
+          {
+            "char": "全",
+            "zhuyin": "ㄑㄩㄢˊ",
+            "hanViet": "Toàn",
+            "meaningVi": "Toàn bộ"
+          },
+          {
+            "char": "兩",
+            "zhuyin": "ㄌㄧㄤˇ",
+            "hanViet": "Lưỡng",
+            "meaningVi": "Hai (lượng từ)"
+          },
+          {
+            "char": "內",
+            "zhuyin": "ㄋㄟˋ",
+            "hanViet": "Nội",
+            "meaningVi": "Bên trong"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 12,
+        "lessonNumber": 1,
+        "radical": "八",
+        "variants": "丷",
+        "nameZh": "八部",
+        "nameVi": "Bộ Bát (Số tám / Chia tách)",
+        "meaningVi": "Biểu thị số tám hoặc sự phân chia ra hai bên",
+        "strokeCount": 2,
+        "hanViet": "Bát",
+        "examples": [
+          {
+            "char": "公",
+            "zhuyin": "ㄍㄨㄥ",
+            "hanViet": "Công",
+            "meaningVi": "Công cộng / Công bằng"
+          },
+          {
+            "char": "六",
+            "zhuyin": "ㄌㄧㄡˋ",
+            "hanViet": "Lục",
+            "meaningVi": "Số sáu (6)"
+          },
+          {
+            "char": "共",
+            "zhuyin": "ㄍㄨㄥˋ",
+            "hanViet": "Cộng",
+            "meaningVi": "Cùng chung"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 13,
+        "lessonNumber": 1,
+        "radical": "冂",
+        "variants": "冂",
+        "nameZh": "冂部",
+        "nameVi": "Bộ Quynh (Vùng biên)",
+        "meaningVi": "Biểu thị không gian trống, vùng ngoại ô hay khung bao",
+        "strokeCount": 2,
+        "hanViet": "Quynh",
+        "examples": [
+          {
+            "char": "再",
+            "zhuyin": "ㄗㄞˋ",
+            "hanViet": "Tái",
+            "meaningVi": "Lại / Nữa"
+          },
+          {
+            "char": "冒",
+            "zhuyin": "ㄇㄠˋ",
+            "hanViet": "Mạo",
+            "meaningVi": "Đội / Cảm mạo"
+          },
+          {
+            "char": "冊",
+            "zhuyin": "ㄘㄜˋ",
+            "hanViet": "Sách",
+            "meaningVi": "Quyển sách / Cuốn"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 14,
+        "lessonNumber": 1,
+        "radical": "冖",
+        "variants": "冖",
+        "nameZh": "冖部",
+        "nameVi": "Bộ Mịch (Khăn trùm)",
+        "meaningVi": "Biểu thị tấm khăn phủ lên đồ vật, che đậy",
+        "strokeCount": 2,
+        "hanViet": "Mịch",
+        "examples": [
+          {
+            "char": "冠",
+            "zhuyin": "ㄍㄨㄢ",
+            "hanViet": "Quan",
+            "meaningVi": "Vương miện / Quán quân"
+          },
+          {
+            "char": "冤",
+            "zhuyin": "ㄩㄢ",
+            "hanViet": "Oan",
+            "meaningVi": "Oan ức / Bất công"
+          },
+          {
+            "char": "冥",
+            "zhuyin": "ㄇㄧㄥˊ",
+            "hanViet": "Minh",
+            "meaningVi": "Tối tăm / Sâu thẳm"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 15,
+        "lessonNumber": 1,
+        "radical": "冫",
+        "variants": "冫",
+        "nameZh": "冫部",
+        "nameVi": "Bộ Băng (Nước đá)",
+        "meaningVi": "Liên quan đến băng giá, lạnh lẽo, đông cứng",
+        "strokeCount": 2,
+        "hanViet": "Băng",
+        "examples": [
+          {
+            "char": "冷",
+            "zhuyin": "ㄌㄥˇ",
+            "hanViet": "Lãnh",
+            "meaningVi": "Lạnh"
+          },
+          {
+            "char": "冰",
+            "zhuyin": "ㄅㄧㄥ",
+            "hanViet": "Băng",
+            "meaningVi": "Nước đá / Băng"
+          },
+          {
+            "char": "凍",
+            "zhuyin": "ㄉㄨㄥˋ",
+            "hanViet": "Đống",
+            "meaningVi": "Đông lạnh"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 16,
+        "lessonNumber": 1,
+        "radical": "几",
+        "variants": "几",
+        "nameZh": "几部",
+        "nameVi": "Bộ Kỷ (Bàn nhỏ / Ghế)",
+        "meaningVi": "Biểu thị chiếc bàn thấp, ghế tựa hoặc số lượng ít",
+        "strokeCount": 2,
+        "hanViet": "Kỷ",
+        "examples": [
+          {
+            "char": "凡",
+            "zhuyin": "ㄈㄢˊ",
+            "hanViet": "Phàm",
+            "meaningVi": "Phàm là / Bình thường"
+          },
+          {
+            "char": "凱",
+            "zhuyin": "ㄎㄞˇ",
+            "hanViet": "Khải",
+            "meaningVi": "Khải hoàn / Chiến thắng"
+          },
+          {
+            "char": "凰",
+            "zhuyin": "ㄏㄨㄤˊ",
+            "hanViet": "Hoàng",
+            "meaningVi": "Chim phượng hoàng"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 17,
+        "lessonNumber": 1,
+        "radical": "凵",
+        "variants": "凵",
+        "nameZh": "凵部",
+        "nameVi": "Bộ Khảm (Hố há miệng)",
+        "meaningVi": "Biểu thị cái hố, đồ đựng lõm hoặc miệng há",
+        "strokeCount": 2,
+        "hanViet": "Khảm",
+        "examples": [
+          {
+            "char": "出",
+            "zhuyin": "ㄔㄨ",
+            "hanViet": "Xuất",
+            "meaningVi": "Đi ra"
+          },
+          {
+            "char": "凹",
+            "zhuyin": "ㄠ",
+            "hanViet": "Ao",
+            "meaningVi": "Lõm xuống"
+          },
+          {
+            "char": "凸",
+            "zhuyin": "ㄊㄨˊ",
+            "hanViet": "Đột",
+            "meaningVi": "Lồi lên"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 18,
+        "lessonNumber": 1,
+        "radical": "刀",
+        "variants": "刂",
+        "nameZh": "刀部",
+        "nameVi": "Bộ Đao (Con dao)",
+        "meaningVi": "Liên quan đến dao kéo, cắt gọt, phân chia, sắc bén",
+        "strokeCount": 2,
+        "hanViet": "Đao",
+        "examples": [
+          {
+            "char": "分",
+            "zhuyin": "ㄈㄣ",
+            "hanViet": "Phân",
+            "meaningVi": "Chia / Phút"
+          },
+          {
+            "char": "到",
+            "zhuyin": "ㄉㄠˋ",
+            "hanViet": "Đáo",
+            "meaningVi": "Đến nơi"
+          },
+          {
+            "char": "切",
+            "zhuyin": "ㄑㄧㄝ",
+            "hanViet": "Thiết",
+            "meaningVi": "Cắt / Thái"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 19,
+        "lessonNumber": 1,
+        "radical": "力",
+        "variants": "力",
+        "nameZh": "力部",
+        "nameVi": "Bộ Lực (Sức mạnh)",
+        "meaningVi": "Liên quan đến sức lực, cố gắng, lao động, động tác mạnh",
+        "strokeCount": 2,
+        "hanViet": "Lực",
+        "examples": [
+          {
+            "char": "動",
+            "zhuyin": "ㄉㄨㄥˋ",
+            "hanViet": "Động",
+            "meaningVi": "Chuyển động"
+          },
+          {
+            "char": "加",
+            "zhuyin": "ㄐㄧㄚ",
+            "hanViet": "Gia",
+            "meaningVi": "Thêm vào / Cộng"
+          },
+          {
+            "char": "助",
+            "zhuyin": "ㄓㄨˋ",
+            "hanViet": "Trợ",
+            "meaningVi": "Giúp đỡ"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 20,
+        "lessonNumber": 1,
+        "radical": "勹",
+        "variants": "勹",
+        "nameZh": "勹部",
+        "nameVi": "Bộ Bao (Bao bọc)",
+        "meaningVi": "Biểu thị động tác ôm, gói ghém, bao bọc",
+        "strokeCount": 2,
+        "hanViet": "Bao",
+        "examples": [
+          {
+            "char": "包",
+            "zhuyin": "ㄅㄠ",
+            "hanViet": "Bao",
+            "meaningVi": "Gói / Cái túi"
+          },
+          {
+            "char": "勻",
+            "zhuyin": "ㄩㄣˊ",
+            "hanViet": "Quân",
+            "meaningVi": "Đều đặn / San đều"
+          },
+          {
+            "char": "勿",
+            "zhuyin": "ㄨˋ",
+            "hanViet": "Vật",
+            "meaningVi": "Chớ / Đừng"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 21,
+        "lessonNumber": 1,
+        "radical": "匕",
+        "variants": "匕",
+        "nameZh": "匕部",
+        "nameVi": "Bộ Chủy (Cái thìa / Dao găm)",
+        "meaningVi": "Biểu thị cái muỗng, dao nhỏ hoặc sự biến hóa",
+        "strokeCount": 2,
+        "hanViet": "Chủy",
+        "examples": [
+          {
+            "char": "化",
+            "zhuyin": "ㄏㄨㄚˋ",
+            "hanViet": "Hóa",
+            "meaningVi": "Biến hóa / Hóa học"
+          },
+          {
+            "char": "北",
+            "zhuyin": "ㄅㄟˇ",
+            "hanViet": "Bắc",
+            "meaningVi": "Phương Bắc"
+          },
+          {
+            "char": "匙",
+            "zhuyin": "ㄔˊ",
+            "hanViet": "Thi",
+            "meaningVi": "Cái thìa / Chìa khóa"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 22,
+        "lessonNumber": 1,
+        "radical": "匚",
+        "variants": "匚",
+        "nameZh": "匚部",
+        "nameVi": "Bộ Phương (Hộp vuông)",
+        "meaningVi": "Biểu thị chiếc hộp hình chữ nhật đựng đồ",
+        "strokeCount": 2,
+        "hanViet": "Phương",
+        "examples": [
+          {
+            "char": "匠",
+            "zhuyin": "ㄐㄧㄤˋ",
+            "hanViet": "Tượng",
+            "meaningVi": "Thợ thủ công"
+          },
+          {
+            "char": "匯",
+            "zhuyin": "ㄏㄨㄟˋ",
+            "hanViet": "Hối",
+            "meaningVi": "Tụ họp / Chuyển tiền"
+          },
+          {
+            "char": "匪",
+            "zhuyin": "ㄈㄟˇ",
+            "hanViet": "Phỉ",
+            "meaningVi": "Kẻ cướp / Giặc"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 2,
+    "titleZh": "第二課 · 基礎生活與方位形體",
+    "titleVi": "Bài 2 · Đời sống cơ bản & Hình thể",
+    "subtitleVi": "Các bộ thủ 2–3 nét siêu quen thuộc: Khẩu, Thổ, Nữ, Tử, Đại, Tiểu...",
+    "strokeRangeLabel": "2–3 畫",
+    "radicals": [
+      {
+        "kangxiNumber": 23,
+        "lessonNumber": 2,
+        "radical": "匸",
+        "variants": "匸",
+        "nameZh": "匸部",
+        "nameVi": "Bộ Hệ (Che giấu)",
+        "meaningVi": "Biểu thị vật che đậy hoặc ẩn giấu bên trong",
+        "strokeCount": 2,
+        "hanViet": "Hệ",
+        "examples": [
+          {
+            "char": "區",
+            "zhuyin": "ㄑㄩ",
+            "hanViet": "Khu",
+            "meaningVi": "Khu vực / Quận"
+          },
+          {
+            "char": "匹",
+            "zhuyin": "ㄆㄧˇ",
+            "hanViet": "Thất",
+            "meaningVi": "Xứng đôi / Con (ngựa)"
+          },
+          {
+            "char": "匿",
+            "zhuyin": "ㄋㄧˋ",
+            "hanViet": "Nặc",
+            "meaningVi": "Ẩn nấp / Giấu giếm"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 24,
+        "lessonNumber": 2,
+        "radical": "十",
+        "variants": "十",
+        "nameZh": "十部",
+        "nameVi": "Bộ Thập (Số mười)",
+        "meaningVi": "Biểu thị số mười, sự đầy đủ hoặc hai đường cắt nhau",
+        "strokeCount": 2,
+        "hanViet": "Thập",
+        "examples": [
+          {
+            "char": "半",
+            "zhuyin": "ㄅㄢˋ",
+            "hanViet": "Bán",
+            "meaningVi": "Một nửa"
+          },
+          {
+            "char": "南",
+            "zhuyin": "ㄋㄢˊ",
+            "hanViet": "Nam",
+            "meaningVi": "Phương Nam"
+          },
+          {
+            "char": "協",
+            "zhuyin": "ㄒㄧㄝˊ",
+            "hanViet": "Hiệp",
+            "meaningVi": "Hiệp trợ / Phối hợp"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 25,
+        "lessonNumber": 2,
+        "radical": "卜",
+        "variants": "卜",
+        "nameZh": "卜部",
+        "nameVi": "Bộ Bốc (Bói toán)",
+        "meaningVi": "Biểu thị vết nứt mai rùa khi xem bói, dự đoán",
+        "strokeCount": 2,
+        "hanViet": "Bốc",
+        "examples": [
+          {
+            "char": "占",
+            "zhuyin": "ㄓㄢ",
+            "hanViet": "Chiêm",
+            "meaningVi": "Bói / Chiếm giữ"
+          },
+          {
+            "char": "卡",
+            "zhuyin": "ㄎㄚˇ",
+            "hanViet": "Tạp",
+            "meaningVi": "Thẻ / Kẹt"
+          },
+          {
+            "char": "卦",
+            "zhuyin": "ㄍㄨㄚˋ",
+            "hanViet": "Quái",
+            "meaningVi": "Quẻ bói"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 26,
+        "lessonNumber": 2,
+        "radical": "卩",
+        "variants": "㔾",
+        "nameZh": "卩部",
+        "nameVi": "Bộ Tiết (Đốt tre / Ấn tín)",
+        "meaningVi": "Biểu thị người quỳ gối hoặc con dấu, tiết độ",
+        "strokeCount": 2,
+        "hanViet": "Tiết",
+        "examples": [
+          {
+            "char": "印",
+            "zhuyin": "ㄧㄣˋ",
+            "hanViet": "Ấn",
+            "meaningVi": "In ấn / Con dấu"
+          },
+          {
+            "char": "危",
+            "zhuyin": "ㄨㄟˊ",
+            "hanViet": "Nguy",
+            "meaningVi": "Nguy hiểm"
+          },
+          {
+            "char": "卻",
+            "zhuyin": "ㄑㄩㄝˋ",
+            "hanViet": "Khước",
+            "meaningVi": "Nhưng mà / Từ chối"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 27,
+        "lessonNumber": 2,
+        "radical": "厂",
+        "variants": "厂",
+        "nameZh": "厂部",
+        "nameVi": "Bộ Hán (Vách đá)",
+        "meaningVi": "Biểu thị vách núi nhô ra, mái đá che chở",
+        "strokeCount": 2,
+        "hanViet": "Hán",
+        "examples": [
+          {
+            "char": "原",
+            "zhuyin": "ㄩㄢˊ",
+            "hanViet": "Nguyên",
+            "meaningVi": "Ban đầu / Đồng bằng"
+          },
+          {
+            "char": "厚",
+            "zhuyin": "ㄏㄡˋ",
+            "hanViet": "Hậu",
+            "meaningVi": "Dày dặn"
+          },
+          {
+            "char": "厲",
+            "zhuyin": "ㄌㄧˋ",
+            "hanViet": "Lệ",
+            "meaningVi": "Nghiêm khắc / Lợi hại"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 28,
+        "lessonNumber": 2,
+        "radical": "厶",
+        "variants": "厶",
+        "nameZh": "厶部",
+        "nameVi": "Bộ Tư (Riêng tư)",
+        "meaningVi": "Biểu thị điều riêng tư, cái kén hoặc cánh tay co lại",
+        "strokeCount": 2,
+        "hanViet": "Tư",
+        "examples": [
+          {
+            "char": "去",
+            "zhuyin": "ㄑㄩˋ",
+            "hanViet": "Khứ",
+            "meaningVi": "Đi"
+          },
+          {
+            "char": "參",
+            "zhuyin": "ㄘㄢ",
+            "hanViet": "Tham",
+            "meaningVi": "Tham gia"
+          },
+          {
+            "char": "厷",
+            "zhuyin": "ㄍㄨㄥ",
+            "hanViet": "Quăng",
+            "meaningVi": "Cánh tay (chữ cổ)"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 29,
+        "lessonNumber": 2,
+        "radical": "又",
+        "variants": "又",
+        "nameZh": "又部",
+        "nameVi": "Bộ Hựu (Bàn tay phải / Lại nữa)",
+        "meaningVi": "Liên quan đến bàn tay hành động hoặc lặp lại",
+        "strokeCount": 2,
+        "hanViet": "Hựu",
+        "examples": [
+          {
+            "char": "友",
+            "zhuyin": "ㄧㄡˇ",
+            "hanViet": "Hữu",
+            "meaningVi": "Bạn bè"
+          },
+          {
+            "char": "反",
+            "zhuyin": "ㄈㄢˇ",
+            "hanViet": "Phản",
+            "meaningVi": "Ngược lại / Phản đối"
+          },
+          {
+            "char": "受",
+            "zhuyin": "ㄕㄡˋ",
+            "hanViet": "Thụ",
+            "meaningVi": "Nhận / Chịu đựng"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 30,
+        "lessonNumber": 2,
+        "radical": "口",
+        "variants": "口",
+        "nameZh": "口部",
+        "nameVi": "Bộ Khẩu (Miệng)",
+        "meaningVi": "Liên quan đến miệng, ăn uống, nói năng, âm thanh",
+        "strokeCount": 3,
+        "hanViet": "Khẩu",
+        "examples": [
+          {
+            "char": "吃",
+            "zhuyin": "ㄔ",
+            "hanViet": "Ngật",
+            "meaningVi": "Ăn"
+          },
+          {
+            "char": "喝",
+            "zhuyin": "ㄏㄜ",
+            "hanViet": "Hát",
+            "meaningVi": "Uống"
+          },
+          {
+            "char": "叫",
+            "zhuyin": "ㄐㄧㄠˋ",
+            "hanViet": "Khiếu",
+            "meaningVi": "Gọi / Kêu"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 31,
+        "lessonNumber": 2,
+        "radical": "囗",
+        "variants": "囗",
+        "nameZh": "囗部",
+        "nameVi": "Bộ Vi (Vây quanh)",
+        "meaningVi": "Biểu thị biên giới, tường bao quanh một khu vực",
+        "strokeCount": 3,
+        "hanViet": "Vi",
+        "examples": [
+          {
+            "char": "國",
+            "zhuyin": "ㄍㄨㄛˊ",
+            "hanViet": "Quốc",
+            "meaningVi": "Đất nước"
+          },
+          {
+            "char": "四",
+            "zhuyin": "ㄙˋ",
+            "hanViet": "Tứ",
+            "meaningVi": "Số bốn (4)"
+          },
+          {
+            "char": "園",
+            "zhuyin": "ㄩㄢˊ",
+            "hanViet": "Viên",
+            "meaningVi": "Khu vườn / Công viên"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 32,
+        "lessonNumber": 2,
+        "radical": "土",
+        "variants": "土",
+        "nameZh": "土部",
+        "nameVi": "Bộ Thổ (Đất)",
+        "meaningVi": "Liên quan đến đất đai, địa điểm, xây dựng",
+        "strokeCount": 3,
+        "hanViet": "Thổ",
+        "examples": [
+          {
+            "char": "地",
+            "zhuyin": "ㄉㄧˋ",
+            "hanViet": "Địa",
+            "meaningVi": "Đất"
+          },
+          {
+            "char": "場",
+            "zhuyin": "ㄔㄤˇ",
+            "hanViet": "Tràng",
+            "meaningVi": "Sân / Bãi"
+          },
+          {
+            "char": "坐",
+            "zhuyin": "ㄗㄨㄛˋ",
+            "hanViet": "Tọa",
+            "meaningVi": "Ngồi"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 33,
+        "lessonNumber": 2,
+        "radical": "士",
+        "variants": "士",
+        "nameZh": "士部",
+        "nameVi": "Bộ Sĩ (Học giả / Chiến sĩ)",
+        "meaningVi": "Liên quan đến người có học thức, quân nhân, phẩm chất",
+        "strokeCount": 3,
+        "hanViet": "Sĩ",
+        "examples": [
+          {
+            "char": "壽",
+            "zhuyin": "ㄕㄡˋ",
+            "hanViet": "Thọ",
+            "meaningVi": "Tuổi thọ"
+          },
+          {
+            "char": "壯",
+            "zhuyin": "ㄓㄨㄤˋ",
+            "hanViet": "Tráng",
+            "meaningVi": "Khỏe mạnh"
+          },
+          {
+            "char": "壺",
+            "zhuyin": "ㄏㄨˊ",
+            "hanViet": "Hồ",
+            "meaningVi": "Cái ấm / Bình"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 34,
+        "lessonNumber": 2,
+        "radical": "夂",
+        "variants": "夂",
+        "nameZh": "夂部",
+        "nameVi": "Bộ Trĩ (Theo sau)",
+        "meaningVi": "Biểu thị bàn chân bước chậm đi theo phía sau",
+        "strokeCount": 3,
+        "hanViet": "Trĩ",
+        "examples": [
+          {
+            "char": "夂",
+            "zhuyin": "ㄓˇ",
+            "hanViet": "Trĩ",
+            "meaningVi": "Chân bước theo sau (tên bộ thủ)"
+          },
+          {
+            "char": "夅",
+            "zhuyin": "ㄐㄧㄤˋ",
+            "hanViet": "Giáng",
+            "meaningVi": "Hạ xuống (cổ tự của 降)"
+          },
+          {
+            "char": "夆",
+            "zhuyin": "ㄈㄥ",
+            "hanViet": "Phong",
+            "meaningVi": "Chống lại / Gặp (cổ tự)"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 35,
+        "lessonNumber": 2,
+        "radical": "夊",
+        "variants": "夊",
+        "nameZh": "夊部",
+        "nameVi": "Bộ Tuy (Đi chậm)",
+        "meaningVi": "Biểu thị bước chân kéo lê chậm chạp",
+        "strokeCount": 3,
+        "hanViet": "Tuy",
+        "examples": [
+          {
+            "char": "夏",
+            "zhuyin": "ㄒㄧㄚˋ",
+            "hanViet": "Hạ",
+            "meaningVi": "Mùa hè"
+          },
+          {
+            "char": "夋",
+            "zhuyin": "ㄑㄨㄣ",
+            "hanViet": "Thuân",
+            "meaningVi": "Đi chậm (chữ cổ)"
+          },
+          {
+            "char": "夌",
+            "zhuyin": "ㄌㄧㄥˊ",
+            "hanViet": "Lăng",
+            "meaningVi": "Vượt qua (chữ cổ)"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 36,
+        "lessonNumber": 2,
+        "radical": "夕",
+        "variants": "夕",
+        "nameZh": "夕部",
+        "nameVi": "Bộ Tịch (Buổi chiều tối)",
+        "meaningVi": "Liên quan đến hoàng hôn, ban đêm, trăng khuyết",
+        "strokeCount": 3,
+        "hanViet": "Tịch",
+        "examples": [
+          {
+            "char": "多",
+            "zhuyin": "ㄉㄨㄛ",
+            "hanViet": "Đa",
+            "meaningVi": "Nhiều"
+          },
+          {
+            "char": "外",
+            "zhuyin": "ㄨㄞˋ",
+            "hanViet": "Ngoại",
+            "meaningVi": "Bên ngoài"
+          },
+          {
+            "char": "夜",
+            "zhuyin": "ㄧㄝˋ",
+            "hanViet": "Dạ",
+            "meaningVi": "Ban đêm"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 37,
+        "lessonNumber": 2,
+        "radical": "大",
+        "variants": "大",
+        "nameZh": "大部",
+        "nameVi": "Bộ Đại (To lớn)",
+        "meaningVi": "Biểu thị người dang tay chân, kích thước lớn",
+        "strokeCount": 3,
+        "hanViet": "Đại",
+        "examples": [
+          {
+            "char": "天",
+            "zhuyin": "ㄊㄧㄢ",
+            "hanViet": "Thiên",
+            "meaningVi": "Trời / Ngày"
+          },
+          {
+            "char": "太",
+            "zhuyin": "ㄊㄞˋ",
+            "hanViet": "Thái",
+            "meaningVi": "Quá / Rất"
+          },
+          {
+            "char": "奇",
+            "zhuyin": "ㄑㄧˊ",
+            "hanViet": "Kỳ",
+            "meaningVi": "Kỳ lạ"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 38,
+        "lessonNumber": 2,
+        "radical": "女",
+        "variants": "女",
+        "nameZh": "女部",
+        "nameVi": "Bộ Nữ (Phụ nữ)",
+        "meaningVi": "Liên quan đến phụ nữ, gia đình, sự dịu dàng",
+        "strokeCount": 3,
+        "hanViet": "Nữ",
+        "examples": [
+          {
+            "char": "媽",
+            "zhuyin": "ㄇㄚ",
+            "hanViet": "Ma",
+            "meaningVi": "Mẹ"
+          },
+          {
+            "char": "姐",
+            "zhuyin": "ㄐㄧㄝˇ",
+            "hanViet": "Tỷ",
+            "meaningVi": "Chị gái"
+          },
+          {
+            "char": "好",
+            "zhuyin": "ㄏㄠˇ",
+            "hanViet": "Hảo",
+            "meaningVi": "Tốt / Đẹp"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 39,
+        "lessonNumber": 2,
+        "radical": "子",
+        "variants": "子",
+        "nameZh": "子部",
+        "nameVi": "Bộ Tử (Con cái / Đứa trẻ)",
+        "meaningVi": "Liên quan đến trẻ em, học tập, sự sinh sôi",
+        "strokeCount": 3,
+        "hanViet": "Tử",
+        "examples": [
+          {
+            "char": "學",
+            "zhuyin": "ㄒㄩㄝˊ",
+            "hanViet": "Học",
+            "meaningVi": "Học tập"
+          },
+          {
+            "char": "字",
+            "zhuyin": "ㄗˋ",
+            "hanViet": "Tự",
+            "meaningVi": "Chữ viết"
+          },
+          {
+            "char": "孩",
+            "zhuyin": "ㄏㄞˊ",
+            "hanViet": "Hài",
+            "meaningVi": "Trẻ con"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 40,
+        "lessonNumber": 2,
+        "radical": "宀",
+        "variants": "宀",
+        "nameZh": "宀部",
+        "nameVi": "Bộ Miên (Mái nhà)",
+        "meaningVi": "Liên quan đến nhà cửa, nơi ở, che chở, an toàn",
+        "strokeCount": 3,
+        "hanViet": "Miên",
+        "examples": [
+          {
+            "char": "家",
+            "zhuyin": "ㄐㄧㄚ",
+            "hanViet": "Gia",
+            "meaningVi": "Nhà / Gia đình"
+          },
+          {
+            "char": "安",
+            "zhuyin": "ㄢ",
+            "hanViet": "An",
+            "meaningVi": "Bình an"
+          },
+          {
+            "char": "實",
+            "zhuyin": "ㄕˊ",
+            "hanViet": "Thực",
+            "meaningVi": "Thật sự / Kết quả"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 41,
+        "lessonNumber": 2,
+        "radical": "寸",
+        "variants": "寸",
+        "nameZh": "寸部",
+        "nameVi": "Bộ Thốn (Tấc / Bàn tay)",
+        "meaningVi": "Liên quan đến đo lường, bàn tay, phép tắc",
+        "strokeCount": 3,
+        "hanViet": "Thốn",
+        "examples": [
+          {
+            "char": "對",
+            "zhuyin": "ㄉㄨㄟˋ",
+            "hanViet": "Đối",
+            "meaningVi": "Đúng / Đối diện"
+          },
+          {
+            "char": "導",
+            "zhuyin": "ㄉㄠˇ",
+            "hanViet": "Đạo",
+            "meaningVi": "Hướng dẫn"
+          },
+          {
+            "char": "專",
+            "zhuyin": "ㄓㄨㄢ",
+            "hanViet": "Chuyên",
+            "meaningVi": "Chuyên môn"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 42,
+        "lessonNumber": 2,
+        "radical": "小",
+        "variants": "⺌",
+        "nameZh": "小部",
+        "nameVi": "Bộ Tiểu (Nhỏ bé)",
+        "meaningVi": "Liên quan đến kích thước nhỏ, ít ỏi",
+        "strokeCount": 3,
+        "hanViet": "Tiểu",
+        "examples": [
+          {
+            "char": "少",
+            "zhuyin": "ㄕㄠˇ",
+            "hanViet": "Thiểu",
+            "meaningVi": "Ít / Thiếu"
+          },
+          {
+            "char": "尖",
+            "zhuyin": "ㄐㄧㄢ",
+            "hanViet": "Tiêm",
+            "meaningVi": "Nhọn"
+          },
+          {
+            "char": "尚",
+            "zhuyin": "ㄕㄤˋ",
+            "hanViet": "Thượng",
+            "meaningVi": "Vẫn còn / Coi trọng"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 43,
+        "lessonNumber": 2,
+        "radical": "尢",
+        "variants": "尣",
+        "nameZh": "尢部",
+        "nameVi": "Bộ Uông (Người chân yếu)",
+        "meaningVi": "Biểu thị người đi khập khiễng hoặc đặc biệt",
+        "strokeCount": 3,
+        "hanViet": "Uông",
+        "examples": [
+          {
+            "char": "就",
+            "zhuyin": "ㄐㄧㄡˋ",
+            "hanViet": "Tựu",
+            "meaningVi": "Liền / Thì"
+          },
+          {
+            "char": "尤",
+            "zhuyin": "ㄧㄡˊ",
+            "hanViet": "Vưu",
+            "meaningVi": "Đặc biệt / Càng"
+          },
+          {
+            "char": "尷",
+            "zhuyin": "ㄍㄢ",
+            "hanViet": "Giam",
+            "meaningVi": "Lúng túng (trong 尷尬)"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 3,
+    "titleZh": "第三課 · 山川屋舍與心手動作",
+    "titleVi": "Bài 3 · Núi sông, mái nhà & Tâm thủ",
+    "subtitleVi": "Từ thiên nhiên (Sơn) và công cụ (Cân, Cung) sang các bộ hành động quan trọng (Tâm, Thủ).",
+    "strokeRangeLabel": "2–4 畫",
+    "radicals": [
+      {
+        "kangxiNumber": 44,
+        "lessonNumber": 3,
+        "radical": "尸",
+        "variants": "尸",
+        "nameZh": "尸部",
+        "nameVi": "Bộ Thi (Thân người / Mái che)",
+        "meaningVi": "Biểu thị thân thể người ngồi hoặc vật che phía trên",
+        "strokeCount": 3,
+        "hanViet": "Thi",
+        "examples": [
+          {
+            "char": "屋",
+            "zhuyin": "ㄨ",
+            "hanViet": "Ốc",
+            "meaningVi": "Căn nhà / Phòng"
+          },
+          {
+            "char": "居",
+            "zhuyin": "ㄐㄩ",
+            "hanViet": "Cư",
+            "meaningVi": "Cư trú / Ở"
+          },
+          {
+            "char": "層",
+            "zhuyin": "ㄘㄥˊ",
+            "hanViet": "Tằng",
+            "meaningVi": "Tầng / Lớp"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 45,
+        "lessonNumber": 3,
+        "radical": "屮",
+        "variants": "屮",
+        "nameZh": "屮部",
+        "nameVi": "Bộ Triệt (Mầm non)",
+        "meaningVi": "Biểu thị mầm cây mới nhú lên khỏi mặt đất",
+        "strokeCount": 3,
+        "hanViet": "Triệt",
+        "examples": [
+          {
+            "char": "屯",
+            "zhuyin": "ㄊㄨㄣˊ",
+            "hanViet": "Đồn",
+            "meaningVi": "Tích trữ / Đồn trú"
+          },
+          {
+            "char": "屰",
+            "zhuyin": "ㄋㄧˋ",
+            "hanViet": "Nghịch",
+            "meaningVi": "Ngược lại (dáng cổ)"
+          },
+          {
+            "char": "屮",
+            "zhuyin": "ㄔㄜˋ",
+            "hanViet": "Triệt",
+            "meaningVi": "Mầm cây non"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 46,
+        "lessonNumber": 3,
+        "radical": "山",
+        "variants": "山",
+        "nameZh": "山部",
+        "nameVi": "Bộ Sơn (Núi)",
+        "meaningVi": "Liên quan đến núi non, địa hình cao",
+        "strokeCount": 3,
+        "hanViet": "Sơn",
+        "examples": [
+          {
+            "char": "島",
+            "zhuyin": "ㄉㄠˇ",
+            "hanViet": "Đảo",
+            "meaningVi": "Hòn đảo"
+          },
+          {
+            "char": "峰",
+            "zhuyin": "ㄈㄥ",
+            "hanViet": "Phong",
+            "meaningVi": "Đỉnh núi"
+          },
+          {
+            "char": "岸",
+            "zhuyin": "ㄢˋ",
+            "hanViet": "Ngạn",
+            "meaningVi": "Bờ biển / Bờ sông"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 47,
+        "lessonNumber": 3,
+        "radical": "巛",
+        "variants": "川",
+        "nameZh": "巛部",
+        "nameVi": "Bộ Xuyên (Dòng sông)",
+        "meaningVi": "Biểu thị dòng nước sông chảy cuồn cuộn",
+        "strokeCount": 3,
+        "hanViet": "Xuyên",
+        "examples": [
+          {
+            "char": "川",
+            "zhuyin": "ㄔㄨㄢ",
+            "hanViet": "Xuyên",
+            "meaningVi": "Sông ngòi"
+          },
+          {
+            "char": "州",
+            "zhuyin": "ㄓㄡ",
+            "hanViet": "Châu",
+            "meaningVi": "Châu lục / Bang"
+          },
+          {
+            "char": "巡",
+            "zhuyin": "ㄒㄩㄣˊ",
+            "hanViet": "Tuần",
+            "meaningVi": "Tuần tra / Đi vòng"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 48,
+        "lessonNumber": 3,
+        "radical": "工",
+        "variants": "工",
+        "nameZh": "工部",
+        "nameVi": "Bộ Công (Công việc / Thước thợ)",
+        "meaningVi": "Liên quan đến lao động, kỹ thuật, thước thợ",
+        "strokeCount": 3,
+        "hanViet": "Công",
+        "examples": [
+          {
+            "char": "左",
+            "zhuyin": "ㄗㄨㄛˇ",
+            "hanViet": "Tả",
+            "meaningVi": "Bên trái"
+          },
+          {
+            "char": "差",
+            "zhuyin": "ㄔㄚ",
+            "hanViet": "Sai",
+            "meaningVi": "Chênh lệch / Kém"
+          },
+          {
+            "char": "巧",
+            "zhuyin": "ㄑㄧㄠˇ",
+            "hanViet": "Xảo",
+            "meaningVi": "Khéo léo / Tình cờ"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 49,
+        "lessonNumber": 3,
+        "radical": "己",
+        "variants": "已 / 巳",
+        "nameZh": "己部",
+        "nameVi": "Bộ Kỷ (Bản thân)",
+        "meaningVi": "Biểu thị bản thân mình hoặc đã xong",
+        "strokeCount": 3,
+        "hanViet": "Kỷ",
+        "examples": [
+          {
+            "char": "已",
+            "zhuyin": "ㄧˇ",
+            "hanViet": "Dĩ",
+            "meaningVi": "Đã rồi"
+          },
+          {
+            "char": "巴",
+            "zhuyin": "ㄅㄚ",
+            "hanViet": "Ba",
+            "meaningVi": "Mong chờ / Dính"
+          },
+          {
+            "char": "巷",
+            "zhuyin": "ㄒㄧㄤˋ",
+            "hanViet": "Hạng",
+            "meaningVi": "Con hẻm / Ngõ"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 50,
+        "lessonNumber": 3,
+        "radical": "巾",
+        "variants": "巾",
+        "nameZh": "巾部",
+        "nameVi": "Bộ Cân (Khăn vải)",
+        "meaningVi": "Liên quan đến khăn, vải vóc, cờ hiệu, đồ dệt",
+        "strokeCount": 3,
+        "hanViet": "Cân",
+        "examples": [
+          {
+            "char": "市",
+            "zhuyin": "ㄕˋ",
+            "hanViet": "Thị",
+            "meaningVi": "Chợ / Thành phố"
+          },
+          {
+            "char": "布",
+            "zhuyin": "ㄅㄨˋ",
+            "hanViet": "Bố",
+            "meaningVi": "Vải vóc"
+          },
+          {
+            "char": "常",
+            "zhuyin": "ㄔㄤˊ",
+            "hanViet": "Thường",
+            "meaningVi": "Thường xuyên"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 51,
+        "lessonNumber": 3,
+        "radical": "干",
+        "variants": "干",
+        "nameZh": "干部",
+        "nameVi": "Bộ Can (Cái khiên / Khô)",
+        "meaningVi": "Liên quan đến vũ khí, can thiệp hoặc trạng thái bình yên",
+        "strokeCount": 3,
+        "hanViet": "Can",
+        "examples": [
+          {
+            "char": "平",
+            "zhuyin": "ㄆㄧㄥˊ",
+            "hanViet": "Bình",
+            "meaningVi": "Bằng phẳng / Hòa bình"
+          },
+          {
+            "char": "年",
+            "zhuyin": "ㄋㄧㄢˊ",
+            "hanViet": "Niên",
+            "meaningVi": "Năm"
+          },
+          {
+            "char": "幸",
+            "zhuyin": "ㄒㄧㄥˋ",
+            "hanViet": "Hạnh",
+            "meaningVi": "May mắn / Hạnh phúc"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 52,
+        "lessonNumber": 3,
+        "radical": "幺",
+        "variants": "幺",
+        "nameZh": "幺部",
+        "nameVi": "Bộ Yêu (Nhỏ bé / Sợi tơ)",
+        "meaningVi": "Biểu thị sợi tơ nhỏ hoặc vật rất bé",
+        "strokeCount": 3,
+        "hanViet": "Yêu",
+        "examples": [
+          {
+            "char": "幼",
+            "zhuyin": "ㄧㄡˋ",
+            "hanViet": "Ấu",
+            "meaningVi": "Nhỏ tuổi / Mẫu giáo"
+          },
+          {
+            "char": "幾",
+            "zhuyin": "ㄐㄧˇ",
+            "hanViet": "Kỷ",
+            "meaningVi": "Mấy / Bao nhiêu"
+          },
+          {
+            "char": "幽",
+            "zhuyin": "ㄧㄡ",
+            "hanViet": "U",
+            "meaningVi": "Tĩnh mịch / U tối"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 53,
+        "lessonNumber": 3,
+        "radical": "广",
+        "variants": "广",
+        "nameZh": "广部",
+        "nameVi": "Bộ Nghiễm (Mái nhà rộng)",
+        "meaningVi": "Liên quan đến nhà cửa, cửa hàng, kho bãi",
+        "strokeCount": 3,
+        "hanViet": "Nghiễm",
+        "examples": [
+          {
+            "char": "店",
+            "zhuyin": "ㄉㄧㄢˋ",
+            "hanViet": "Điếm",
+            "meaningVi": "Cửa hàng"
+          },
+          {
+            "char": "座",
+            "zhuyin": "ㄗㄨㄛˋ",
+            "hanViet": "Tọa",
+            "meaningVi": "Chỗ ngồi / Tòa nhà"
+          },
+          {
+            "char": "康",
+            "zhuyin": "ㄎㄤ",
+            "hanViet": "Khang",
+            "meaningVi": "Khỏe mạnh"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 54,
+        "lessonNumber": 3,
+        "radical": "廴",
+        "variants": "廴",
+        "nameZh": "廴部",
+        "nameVi": "Bộ Dẫn (Bước dài)",
+        "meaningVi": "Biểu thị bước chân đi dài, dẫn đường",
+        "strokeCount": 2,
+        "hanViet": "Dẫn",
+        "examples": [
+          {
+            "char": "建",
+            "zhuyin": "ㄐㄧㄢˋ",
+            "hanViet": "Kiến",
+            "meaningVi": "Xây dựng"
+          },
+          {
+            "char": "延",
+            "zhuyin": "ㄧㄢˊ",
+            "hanViet": "Diên",
+            "meaningVi": "Kéo dài"
+          },
+          {
+            "char": "廷",
+            "zhuyin": "ㄊㄧㄥˊ",
+            "hanViet": "Đình",
+            "meaningVi": "Triều đình"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 55,
+        "lessonNumber": 3,
+        "radical": "廾",
+        "variants": "廾",
+        "nameZh": "廾部",
+        "nameVi": "Bộ Củng (Hai tay chắp)",
+        "meaningVi": "Biểu thị hai bàn tay cùng dâng lên, nâng đỡ",
+        "strokeCount": 3,
+        "hanViet": "Củng",
+        "examples": [
+          {
+            "char": "弄",
+            "zhuyin": "ㄋㄨㄥˋ",
+            "hanViet": "Lộng",
+            "meaningVi": "Làm / Nghịch"
+          },
+          {
+            "char": "弊",
+            "zhuyin": "ㄅㄧˋ",
+            "hanViet": "Tệ",
+            "meaningVi": "Tệ nạn / Bất cập"
+          },
+          {
+            "char": "弈",
+            "zhuyin": "ㄧˋ",
+            "hanViet": "Dịch",
+            "meaningVi": "Đánh cờ"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 56,
+        "lessonNumber": 3,
+        "radical": "弋",
+        "variants": "弋",
+        "nameZh": "弋部",
+        "nameVi": "Bộ Dặc (Cọc gỗ / Bắn tên)",
+        "meaningVi": "Biểu thị cây cọc hoặc mũi tên có dây buộc",
+        "strokeCount": 3,
+        "hanViet": "Dặc",
+        "examples": [
+          {
+            "char": "式",
+            "zhuyin": "ㄕˋ",
+            "hanViet": "Thức",
+            "meaningVi": "Hình thức / Công thức"
+          },
+          {
+            "char": "弒",
+            "zhuyin": "ㄕˋ",
+            "hanViet": "Thí",
+            "meaningVi": "Giết bề trên (cổ)"
+          },
+          {
+            "char": "弌",
+            "zhuyin": "ㄧ",
+            "hanViet": "Nhất",
+            "meaningVi": "Số một (chữ cổ)"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 57,
+        "lessonNumber": 3,
+        "radical": "弓",
+        "variants": "弓",
+        "nameZh": "弓部",
+        "nameVi": "Bộ Cung (Cây cung)",
+        "meaningVi": "Liên quan đến cung tên, lực kéo căng, độ cong",
+        "strokeCount": 3,
+        "hanViet": "Cung",
+        "examples": [
+          {
+            "char": "張",
+            "zhuyin": "ㄓㄤ",
+            "hanViet": "Trương",
+            "meaningVi": "Mở rộng / Tờ (lượng từ)"
+          },
+          {
+            "char": "強",
+            "zhuyin": "ㄑㄧㄤˊ",
+            "hanViet": "Cường",
+            "meaningVi": "Mạnh mẽ"
+          },
+          {
+            "char": "引",
+            "zhuyin": "ㄧㄣˇ",
+            "hanViet": "Dẫn",
+            "meaningVi": "Dẫn dắt / Thu hút"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 58,
+        "lessonNumber": 3,
+        "radical": "彐",
+        "variants": "彐 / 彑",
+        "nameZh": "彐部",
+        "nameVi": "Bộ Kệ (Đầu lợn / Bàn tay)",
+        "meaningVi": "Biểu thị đầu thú hoặc bàn tay cầm giữ",
+        "strokeCount": 3,
+        "hanViet": "Kệ",
+        "examples": [
+          {
+            "char": "彙",
+            "zhuyin": "ㄏㄨㄟˋ",
+            "hanViet": "Vị",
+            "meaningVi": "Tập hợp / Từ vựng"
+          },
+          {
+            "char": "彗",
+            "zhuyin": "ㄏㄨㄟˋ",
+            "hanViet": "Tuệ",
+            "meaningVi": "Cây chổi / Sao chổi"
+          },
+          {
+            "char": "彘",
+            "zhuyin": "ㄓˋ",
+            "hanViet": "Trệ",
+            "meaningVi": "Con lợn rừng"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 59,
+        "lessonNumber": 3,
+        "radical": "彡",
+        "variants": "彡",
+        "nameZh": "彡部",
+        "nameVi": "Bộ Sam (Lông / Hoa văn)",
+        "meaningVi": "Liên quan đến hình vẽ, lông tóc, ánh sáng trang trí",
+        "strokeCount": 3,
+        "hanViet": "Sam",
+        "examples": [
+          {
+            "char": "形",
+            "zhuyin": "ㄒㄧㄥˊ",
+            "hanViet": "Hình",
+            "meaningVi": "Hình dạng"
+          },
+          {
+            "char": "影",
+            "zhuyin": "ㄧㄥˇ",
+            "hanViet": "Ảnh",
+            "meaningVi": "Cái bóng / Phim ảnh"
+          },
+          {
+            "char": "彩",
+            "zhuyin": "ㄘㄞˇ",
+            "hanViet": "Thải",
+            "meaningVi": "Màu sắc rực rỡ"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 60,
+        "lessonNumber": 3,
+        "radical": "彳",
+        "variants": "彳",
+        "nameZh": "彳部",
+        "nameVi": "Bộ Xích (Bước chân trái)",
+        "meaningVi": "Liên quan đến bước đi, đường phố, hành vi",
+        "strokeCount": 3,
+        "hanViet": "Xích",
+        "examples": [
+          {
+            "char": "很",
+            "zhuyin": "ㄏㄣˇ",
+            "hanViet": "Ngận",
+            "meaningVi": "Rất"
+          },
+          {
+            "char": "後",
+            "zhuyin": "ㄏㄡˋ",
+            "hanViet": "Hậu",
+            "meaningVi": "Phía sau"
+          },
+          {
+            "char": "得",
+            "zhuyin": "ㄉㄜˊ",
+            "hanViet": "Đắc",
+            "meaningVi": "Đạt được"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 61,
+        "lessonNumber": 3,
+        "radical": "心",
+        "variants": "忄 / ⺗",
+        "nameZh": "心部",
+        "nameVi": "Bộ Tâm (Tim / Tâm trí)",
+        "meaningVi": "Liên quan đến cảm xúc, suy nghĩ, tấm lòng",
+        "strokeCount": 4,
+        "hanViet": "Tâm",
+        "examples": [
+          {
+            "char": "想",
+            "zhuyin": "ㄒㄧㄤˇ",
+            "hanViet": "Tưởng",
+            "meaningVi": "Nghĩ / Muốn"
+          },
+          {
+            "char": "快",
+            "zhuyin": "ㄎㄨㄞˋ",
+            "hanViet": "Khoái",
+            "meaningVi": "Nhanh / Vui"
+          },
+          {
+            "char": "感",
+            "zhuyin": "ㄍㄢˇ",
+            "hanViet": "Cảm",
+            "meaningVi": "Cảm thấy"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 62,
+        "lessonNumber": 3,
+        "radical": "戈",
+        "variants": "戈",
+        "nameZh": "戈部",
+        "nameVi": "Bộ Qua (Cái kích / Binh khí)",
+        "meaningVi": "Liên quan đến vũ khí cổ, chiến tranh, bảo vệ",
+        "strokeCount": 4,
+        "hanViet": "Qua",
+        "examples": [
+          {
+            "char": "我",
+            "zhuyin": "ㄨㄛˇ",
+            "hanViet": "Ngã",
+            "meaningVi": "Tôi / Ta"
+          },
+          {
+            "char": "成",
+            "zhuyin": "ㄔㄥˊ",
+            "hanViet": "Thành",
+            "meaningVi": "Thành công / Trở thành"
+          },
+          {
+            "char": "戰",
+            "zhuyin": "ㄓㄢˋ",
+            "hanViet": "Chiến",
+            "meaningVi": "Chiến đấu / Chiến tranh"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 63,
+        "lessonNumber": 3,
+        "radical": "戶",
+        "variants": "戶",
+        "nameZh": "戶部",
+        "nameVi": "Bộ Hộ (Cửa một cánh)",
+        "meaningVi": "Liên quan đến cửa nhà, gia đình, hộ khẩu",
+        "strokeCount": 4,
+        "hanViet": "Hộ",
+        "examples": [
+          {
+            "char": "房",
+            "zhuyin": "ㄈㄤˊ",
+            "hanViet": "Phòng",
+            "meaningVi": "Căn phòng / Nhà"
+          },
+          {
+            "char": "所",
+            "zhuyin": "ㄙㄨㄛˇ",
+            "hanViet": "Sở",
+            "meaningVi": "Nơi chốn"
+          },
+          {
+            "char": "扇",
+            "zhuyin": "ㄕㄢˋ",
+            "hanViet": "Phiến",
+            "meaningVi": "Cái quạt / Cánh cửa"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 64,
+        "lessonNumber": 3,
+        "radical": "手",
+        "variants": "扌",
+        "nameZh": "手部",
+        "nameVi": "Bộ Thủ (Tay)",
+        "meaningVi": "Liên quan đến bàn tay, động tác cầm, nắm, đánh, viết",
+        "strokeCount": 4,
+        "hanViet": "Thủ",
+        "examples": [
+          {
+            "char": "打",
+            "zhuyin": "ㄉㄚˇ",
+            "hanViet": "Đả",
+            "meaningVi": "Đánh / Gõ"
+          },
+          {
+            "char": "找",
+            "zhuyin": "ㄓㄠˇ",
+            "hanViet": "Trảo",
+            "meaningVi": "Tìm kiếm"
+          },
+          {
+            "char": "拿",
+            "zhuyin": "ㄋㄚˊ",
+            "hanViet": "Nã",
+            "meaningVi": "Cầm / Lấy"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 65,
+        "lessonNumber": 3,
+        "radical": "支",
+        "variants": "支",
+        "nameZh": "支部",
+        "nameVi": "Bộ Chi (Cành cây / Chống đỡ)",
+        "meaningVi": "Biểu thị tay cầm cành trúc, nâng đỡ hoặc chi nhánh",
+        "strokeCount": 4,
+        "hanViet": "Chi",
+        "examples": [
+          {
+            "char": "支",
+            "zhuyin": "ㄓ",
+            "hanViet": "Chi",
+            "meaningVi": "Chi nhánh / Chống đỡ"
+          },
+          {
+            "char": "攲",
+            "zhuyin": "ㄑㄧ",
+            "hanViet": "Khi",
+            "meaningVi": "Nghiêng lệch"
+          },
+          {
+            "char": "攰",
+            "zhuyin": "ㄍㄨㄟˋ",
+            "hanViet": "Quỵ",
+            "meaningVi": "Mệt mỏi rã rời"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 4,
+    "titleZh": "第四課 · 日月水火與萬物初生",
+    "titleVi": "Bài 4 · Nhật, Nguyệt, Thủy, Hỏa & Tự nhiên",
+    "subtitleVi": "Trọn nhóm bộ thủ 4 nét cốt lõi: Nhật, Nguyệt, Mộc, Thủy, Hỏa, Văn, Phương...",
+    "strokeRangeLabel": "4 畫",
+    "radicals": [
+      {
+        "kangxiNumber": 66,
+        "lessonNumber": 4,
+        "radical": "攴",
+        "variants": "攵",
+        "nameZh": "攴部",
+        "nameVi": "Bộ Phốc (Đánh khẽ / Dạy bảo)",
+        "meaningVi": "Liên quan đến động tác cầm que gõ nhẹ, sửa chữa, dạy dỗ",
+        "strokeCount": 4,
+        "hanViet": "Phốc",
+        "examples": [
+          {
+            "char": "教",
+            "zhuyin": "ㄐㄧㄠˋ",
+            "hanViet": "Giáo",
+            "meaningVi": "Giáo dục / Dạy bảo"
+          },
+          {
+            "char": "數",
+            "zhuyin": "ㄕㄨˋ",
+            "hanViet": "Số",
+            "meaningVi": "Con số / Đếm"
+          },
+          {
+            "char": "放",
+            "zhuyin": "ㄈㄤˋ",
+            "hanViet": "Phóng",
+            "meaningVi": "Đặt / Thả ra"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 67,
+        "lessonNumber": 4,
+        "radical": "文",
+        "variants": "文",
+        "nameZh": "文部",
+        "nameVi": "Bộ Văn (Văn tự / Hoa văn)",
+        "meaningVi": "Liên quan đến chữ viết, văn chương, nét hoa văn",
+        "strokeCount": 4,
+        "hanViet": "Văn",
+        "examples": [
+          {
+            "char": "文",
+            "zhuyin": "ㄨㄣˊ",
+            "hanViet": "Văn",
+            "meaningVi": "Chữ viết / Văn hóa"
+          },
+          {
+            "char": "斑",
+            "zhuyin": "ㄅㄢ",
+            "hanViet": "Ban",
+            "meaningVi": "Đốm / Vằn"
+          },
+          {
+            "char": "斌",
+            "zhuyin": "ㄅㄧㄣ",
+            "hanViet": "Bân",
+            "meaningVi": "Văn võ song toàn"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 68,
+        "lessonNumber": 4,
+        "radical": "斗",
+        "variants": "斗",
+        "nameZh": "斗部",
+        "nameVi": "Bộ Đẩu (Cái đấu đong)",
+        "meaningVi": "Biểu thị dụng cụ đong ngũ cốc, đơn vị đo lường",
+        "strokeCount": 4,
+        "hanViet": "Đẩu",
+        "examples": [
+          {
+            "char": "料",
+            "zhuyin": "ㄌㄧㄠˋ",
+            "hanViet": "Liệu",
+            "meaningVi": "Nguyên liệu / Đoán"
+          },
+          {
+            "char": "斜",
+            "zhuyin": "ㄒㄧㄝˊ",
+            "hanViet": "Tà",
+            "meaningVi": "Nghiêng / Xiên"
+          },
+          {
+            "char": "斟",
+            "zhuyin": "ㄓㄣ",
+            "hanViet": "Châm",
+            "meaningVi": "Rót (rượu, trà)"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 69,
+        "lessonNumber": 4,
+        "radical": "斤",
+        "variants": "斤",
+        "nameZh": "斤部",
+        "nameVi": "Bộ Cân (Cái rìu / Đơn vị cân)",
+        "meaningVi": "Liên quan đến rìu chặt, cắt đứt, đơn vị trọng lượng",
+        "strokeCount": 4,
+        "hanViet": "Cân",
+        "examples": [
+          {
+            "char": "新",
+            "zhuyin": "ㄒㄧㄣ",
+            "hanViet": "Tân",
+            "meaningVi": "Mới"
+          },
+          {
+            "char": "斷",
+            "zhuyin": "ㄉㄨㄢˋ",
+            "hanViet": "Đoạn",
+            "meaningVi": "Đứt / Phán đoán"
+          },
+          {
+            "char": "斤",
+            "zhuyin": "ㄐㄧㄣ",
+            "hanViet": "Cân",
+            "meaningVi": "Cân (600g ở Đài Loan)"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 70,
+        "lessonNumber": 4,
+        "radical": "方",
+        "variants": "方",
+        "nameZh": "方部",
+        "nameVi": "Bộ Phương (Hình vuông / Phương hướng)",
+        "meaningVi": "Liên quan đến phương hướng, cờ hiệu, hình vuông",
+        "strokeCount": 4,
+        "hanViet": "Phương",
+        "examples": [
+          {
+            "char": "旅",
+            "zhuyin": "ㄌㄩˇ",
+            "hanViet": "Lữ",
+            "meaningVi": "Du lịch"
+          },
+          {
+            "char": "族",
+            "zhuyin": "ㄗㄨˊ",
+            "hanViet": "Tộc",
+            "meaningVi": "Dân tộc / Gia tộc"
+          },
+          {
+            "char": "旁",
+            "zhuyin": "ㄆㄤˊ",
+            "hanViet": "Bàng",
+            "meaningVi": "Bên cạnh"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 71,
+        "lessonNumber": 4,
+        "radical": "无",
+        "variants": "无",
+        "nameZh": "无部",
+        "nameVi": "Bộ Vô (Không có)",
+        "meaningVi": "Biểu thị không có hoặc nghẹn hơi thở",
+        "strokeCount": 4,
+        "hanViet": "Vô",
+        "examples": [
+          {
+            "char": "既",
+            "zhuyin": "ㄐㄧˋ",
+            "hanViet": "Ký",
+            "meaningVi": "Đã / Vì đã"
+          },
+          {
+            "char": "无",
+            "zhuyin": "ㄨˊ",
+            "hanViet": "Vô",
+            "meaningVi": "Không có (cổ tự)"
+          },
+          {
+            "char": "旣",
+            "zhuyin": "ㄐㄧˋ",
+            "hanViet": "Ký",
+            "meaningVi": "Đã rồi (dị thể)"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 72,
+        "lessonNumber": 4,
+        "radical": "日",
+        "variants": "日",
+        "nameZh": "日部",
+        "nameVi": "Bộ Nhật (Mặt trời / Ngày)",
+        "meaningVi": "Liên quan đến mặt trời, thời gian, ánh sáng",
+        "strokeCount": 4,
+        "hanViet": "Nhật",
+        "examples": [
+          {
+            "char": "明",
+            "zhuyin": "ㄇㄧㄥˊ",
+            "hanViet": "Minh",
+            "meaningVi": "Sáng / Ngày mai"
+          },
+          {
+            "char": "時",
+            "zhuyin": "ㄕˊ",
+            "hanViet": "Thời",
+            "meaningVi": "Giờ / Thời gian"
+          },
+          {
+            "char": "早",
+            "zhuyin": "ㄗㄠˇ",
+            "hanViet": "Tảo",
+            "meaningVi": "Sớm / Buổi sáng"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 73,
+        "lessonNumber": 4,
+        "radical": "曰",
+        "variants": "曰",
+        "nameZh": "曰部",
+        "nameVi": "Bộ Viết (Nói rằng)",
+        "meaningVi": "Biểu thị lời nói phát ra từ miệng (khác với 日 là nét dẹt)",
+        "strokeCount": 4,
+        "hanViet": "Viết",
+        "examples": [
+          {
+            "char": "會",
+            "zhuyin": "ㄏㄨㄟˋ",
+            "hanViet": "Hội",
+            "meaningVi": "Biết / Cuộc họp"
+          },
+          {
+            "char": "書",
+            "zhuyin": "ㄕㄨ",
+            "hanViet": "Thư",
+            "meaningVi": "Sách"
+          },
+          {
+            "char": "最",
+            "zhuyin": "ㄗㄨㄟˋ",
+            "hanViet": "Tối",
+            "meaningVi": "Nhất (so sánh)"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 74,
+        "lessonNumber": 4,
+        "radical": "月",
+        "variants": "月",
+        "nameZh": "月部",
+        "nameVi": "Bộ Nguyệt (Mặt trăng / Tháng)",
+        "meaningVi": "Liên quan đến mặt trăng, tháng, thời gian (chữ về cơ thể thuộc bộ Nhục)",
+        "strokeCount": 4,
+        "hanViet": "Nguyệt",
+        "examples": [
+          {
+            "char": "期",
+            "zhuyin": "ㄑㄧˊ",
+            "hanViet": "Kỳ",
+            "meaningVi": "Kỳ / Tuần"
+          },
+          {
+            "char": "朋",
+            "zhuyin": "ㄆㄥˊ",
+            "hanViet": "Bằng",
+            "meaningVi": "Bạn bè"
+          },
+          {
+            "char": "望",
+            "zhuyin": "ㄨㄤˋ",
+            "hanViet": "Vọng",
+            "meaningVi": "Ngắm nhìn / Hy vọng"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 75,
+        "lessonNumber": 4,
+        "radical": "木",
+        "variants": "木",
+        "nameZh": "木部",
+        "nameVi": "Bộ Mộc (Cây cối / Gỗ)",
+        "meaningVi": "Liên quan đến cây cối, đồ gỗ, thực vật",
+        "strokeCount": 4,
+        "hanViet": "Mộc",
+        "examples": [
+          {
+            "char": "林",
+            "zhuyin": "ㄌㄧㄣˊ",
+            "hanViet": "Lâm",
+            "meaningVi": "Rừng"
+          },
+          {
+            "char": "樹",
+            "zhuyin": "ㄕㄨˋ",
+            "hanViet": "Thụ",
+            "meaningVi": "Cây"
+          },
+          {
+            "char": "桌",
+            "zhuyin": "ㄓㄨㄛ",
+            "hanViet": "Trác",
+            "meaningVi": "Cái bàn"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 76,
+        "lessonNumber": 4,
+        "radical": "欠",
+        "variants": "欠",
+        "nameZh": "欠部",
+        "nameVi": "Bộ Khiếm (Ngáp / Thiếu)",
+        "meaningVi": "Liên quan đến hơi thở, ca hát, cảm giác thiếu thốn",
+        "strokeCount": 4,
+        "hanViet": "Khiếm",
+        "examples": [
+          {
+            "char": "歡",
+            "zhuyin": "ㄏㄨㄢ",
+            "hanViet": "Hoan",
+            "meaningVi": "Vui mừng"
+          },
+          {
+            "char": "歌",
+            "zhuyin": "ㄍㄜ",
+            "hanViet": "Ca",
+            "meaningVi": "Bài hát"
+          },
+          {
+            "char": "次",
+            "zhuyin": "ㄘˋ",
+            "hanViet": "Thứ",
+            "meaningVi": "Lần / Thứ tự"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 77,
+        "lessonNumber": 4,
+        "radical": "止",
+        "variants": "止",
+        "nameZh": "止部",
+        "nameVi": "Bộ Chỉ (Bàn chân / Dừng lại)",
+        "meaningVi": "Liên quan đến bước chân, sự di chuyển hoặc dừng lại",
+        "strokeCount": 4,
+        "hanViet": "Chỉ",
+        "examples": [
+          {
+            "char": "正",
+            "zhuyin": "ㄓㄥˋ",
+            "hanViet": "Chính",
+            "meaningVi": "Chính xác / Thẳng"
+          },
+          {
+            "char": "步",
+            "zhuyin": "ㄅㄨˋ",
+            "hanViet": "Bộ",
+            "meaningVi": "Bước đi"
+          },
+          {
+            "char": "歲",
+            "zhuyin": "ㄙㄨㄟˋ",
+            "hanViet": "Tuế",
+            "meaningVi": "Tuổi / Năm"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 78,
+        "lessonNumber": 4,
+        "radical": "歹",
+        "variants": "歹",
+        "nameZh": "歹部",
+        "nameVi": "Bộ Đãi (Xấu / Chết chóc)",
+        "meaningVi": "Liên quan đến cái chết, tai họa, điều xấu",
+        "strokeCount": 4,
+        "hanViet": "Đãi",
+        "examples": [
+          {
+            "char": "死",
+            "zhuyin": "ㄙˇ",
+            "hanViet": "Tử",
+            "meaningVi": "Chết"
+          },
+          {
+            "char": "殘",
+            "zhuyin": "ㄘㄢˊ",
+            "hanViet": "Tàn",
+            "meaningVi": "Tàn khuyết / Còn sót"
+          },
+          {
+            "char": "殊",
+            "zhuyin": "ㄕㄨ",
+            "hanViet": "Thù",
+            "meaningVi": "Đặc biệt / Khác biệt"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 79,
+        "lessonNumber": 4,
+        "radical": "殳",
+        "variants": "殳",
+        "nameZh": "殳部",
+        "nameVi": "Bộ Thù (Cây giáo / Đánh)",
+        "meaningVi": "Liên quan đến gậy gộc, đánh đập, phá hủy",
+        "strokeCount": 4,
+        "hanViet": "Thù",
+        "examples": [
+          {
+            "char": "段",
+            "zhuyin": "ㄉㄨㄢˋ",
+            "hanViet": "Đoạn",
+            "meaningVi": "Đoạn / Khúc"
+          },
+          {
+            "char": "殺",
+            "zhuyin": "ㄕㄚ",
+            "hanViet": "Sát",
+            "meaningVi": "Giết"
+          },
+          {
+            "char": "毀",
+            "zhuyin": "ㄏㄨㄟˇ",
+            "hanViet": "Hủy",
+            "meaningVi": "Phá hủy"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 80,
+        "lessonNumber": 4,
+        "radical": "毋",
+        "variants": "母",
+        "nameZh": "毋部",
+        "nameVi": "Bộ Vô (Chớ / Mẹ)",
+        "meaningVi": "Biểu thị lời răn đừng làm hoặc người mẹ nuôi con",
+        "strokeCount": 4,
+        "hanViet": "Vô",
+        "examples": [
+          {
+            "char": "母",
+            "zhuyin": "ㄇㄨˇ",
+            "hanViet": "Mẫu",
+            "meaningVi": "Mẹ"
+          },
+          {
+            "char": "每",
+            "zhuyin": "ㄇㄟˇ",
+            "hanViet": "Mỗi",
+            "meaningVi": "Mỗi / Từng"
+          },
+          {
+            "char": "毒",
+            "zhuyin": "ㄉㄨˊ",
+            "hanViet": "Độc",
+            "meaningVi": "Chất độc"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 81,
+        "lessonNumber": 4,
+        "radical": "比",
+        "variants": "比",
+        "nameZh": "比部",
+        "nameVi": "Bộ Tỷ (So sánh)",
+        "meaningVi": "Biểu thị hai người đứng cạnh nhau để so sánh",
+        "strokeCount": 4,
+        "hanViet": "Tỷ",
+        "examples": [
+          {
+            "char": "比",
+            "zhuyin": "ㄅㄧˇ",
+            "hanViet": "Tỷ",
+            "meaningVi": "So sánh"
+          },
+          {
+            "char": "毗",
+            "zhuyin": "ㄆㄧˊ",
+            "hanViet": "Tỳ",
+            "meaningVi": "Liền kề / Giúp đỡ"
+          },
+          {
+            "char": "毖",
+            "zhuyin": "ㄅㄧˋ",
+            "hanViet": "Bí",
+            "meaningVi": "Cẩn thận / Đề phòng"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 82,
+        "lessonNumber": 4,
+        "radical": "毛",
+        "variants": "毛",
+        "nameZh": "毛部",
+        "nameVi": "Bộ Mao (Lông)",
+        "meaningVi": "Liên quan đến lông chim thú, tóc, đồ len dạ",
+        "strokeCount": 4,
+        "hanViet": "Mao",
+        "examples": [
+          {
+            "char": "毛",
+            "zhuyin": "ㄇㄠˊ",
+            "hanViet": "Mao",
+            "meaningVi": "Lông / Tóc"
+          },
+          {
+            "char": "毫",
+            "zhuyin": "ㄏㄠˊ",
+            "hanViet": "Hào",
+            "meaningVi": "Chút xíu / Bút lông"
+          },
+          {
+            "char": "毯",
+            "zhuyin": "ㄊㄢˇ",
+            "hanViet": "Thảm",
+            "meaningVi": "Tấm thảm / Chăn"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 83,
+        "lessonNumber": 4,
+        "radical": "氏",
+        "variants": "氏",
+        "nameZh": "氏部",
+        "nameVi": "Bộ Thị (Họ tộc)",
+        "meaningVi": "Biểu thị dòng họ, gia tộc hoặc danh xưng",
+        "strokeCount": 4,
+        "hanViet": "Thị",
+        "examples": [
+          {
+            "char": "民",
+            "zhuyin": "ㄇㄧㄣˊ",
+            "hanViet": "Dân",
+            "meaningVi": "Nhân dân"
+          },
+          {
+            "char": "氏",
+            "zhuyin": "ㄕˋ",
+            "hanViet": "Thị",
+            "meaningVi": "Họ (họ tộc)"
+          },
+          {
+            "char": "氓",
+            "zhuyin": "ㄇㄥˊ",
+            "hanViet": "Manh",
+            "meaningVi": "Lưu manh / Dân thường"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 84,
+        "lessonNumber": 4,
+        "radical": "气",
+        "variants": "气",
+        "nameZh": "气部",
+        "nameVi": "Bộ Khí (Hơi khí)",
+        "meaningVi": "Liên quan đến không khí, hơi nước, thời tiết, chất khí",
+        "strokeCount": 4,
+        "hanViet": "Khí",
+        "examples": [
+          {
+            "char": "氣",
+            "zhuyin": "ㄑㄧˋ",
+            "hanViet": "Khí",
+            "meaningVi": "Không khí / Tức giận"
+          },
+          {
+            "char": "氧",
+            "zhuyin": "ㄧㄤˇ",
+            "hanViet": "Dưỡng",
+            "meaningVi": "Khí Oxy"
+          },
+          {
+            "char": "氫",
+            "zhuyin": "ㄑㄧㄥ",
+            "hanViet": "Khinh",
+            "meaningVi": "Khí Hydro"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 85,
+        "lessonNumber": 4,
+        "radical": "水",
+        "variants": "氵 / 氺",
+        "nameZh": "水部",
+        "nameVi": "Bộ Thủy (Nước)",
+        "meaningVi": "Liên quan đến nước, sông biển, chất lỏng",
+        "strokeCount": 4,
+        "hanViet": "Thủy",
+        "examples": [
+          {
+            "char": "河",
+            "zhuyin": "ㄏㄜˊ",
+            "hanViet": "Hà",
+            "meaningVi": "Sông"
+          },
+          {
+            "char": "海",
+            "zhuyin": "ㄏㄞˇ",
+            "hanViet": "Hải",
+            "meaningVi": "Biển"
+          },
+          {
+            "char": "洗",
+            "zhuyin": "ㄒㄧˇ",
+            "hanViet": "Tẩy",
+            "meaningVi": "Rửa / Giặt"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 86,
+        "lessonNumber": 4,
+        "radical": "火",
+        "variants": "灬",
+        "nameZh": "火部",
+        "nameVi": "Bộ Hỏa (Lửa)",
+        "meaningVi": "Liên quan đến lửa, ánh sáng, nhiệt độ, nấu nướng",
+        "strokeCount": 4,
+        "hanViet": "Hỏa",
+        "examples": [
+          {
+            "char": "熱",
+            "zhuyin": "ㄖㄜˋ",
+            "hanViet": "Nhiệt",
+            "meaningVi": "Nóng"
+          },
+          {
+            "char": "燈",
+            "zhuyin": "ㄉㄥ",
+            "hanViet": "Đăng",
+            "meaningVi": "Đèn"
+          },
+          {
+            "char": "燒",
+            "zhuyin": "ㄕㄠ",
+            "hanViet": "Thiêu",
+            "meaningVi": "Đốt / Nướng"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 87,
+        "lessonNumber": 4,
+        "radical": "爪",
+        "variants": "爫",
+        "nameZh": "爪部",
+        "nameVi": "Bộ Trảo (Móng vuốt / Bàn tay)",
+        "meaningVi": "Liên quan đến bàn tay vồ lấy, móng vuốt động vật",
+        "strokeCount": 4,
+        "hanViet": "Trảo",
+        "examples": [
+          {
+            "char": "爬",
+            "zhuyin": "ㄆㄚˊ",
+            "hanViet": "Ba",
+            "meaningVi": "Bò / Leo trèo"
+          },
+          {
+            "char": "爭",
+            "zhuyin": "ㄓㄥ",
+            "hanViet": "Tranh",
+            "meaningVi": "Tranh giành"
+          },
+          {
+            "char": "爵",
+            "zhuyin": "ㄐㄩㄝˊ",
+            "hanViet": "Tước",
+            "meaningVi": "Tước vị"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 5,
+    "titleZh": "第五課 · 田野牲畜與玉器五官",
+    "titleVi": "Bài 5 · Điền dã, Gia súc & Ngọc khí",
+    "subtitleVi": "Các bộ thủ 4–5 nét chỉ gia súc (Ngưu, Khuyển), ngọc quý, ruộng đồng, mắt và bệnh tật.",
+    "strokeRangeLabel": "4–5 畫",
+    "radicals": [
+      {
+        "kangxiNumber": 88,
+        "lessonNumber": 5,
+        "radical": "父",
+        "variants": "父",
+        "nameZh": "父部",
+        "nameVi": "Bộ Phụ (Người cha)",
+        "meaningVi": "Liên quan đến người cha, bậc trưởng bối nam",
+        "strokeCount": 4,
+        "hanViet": "Phụ",
+        "examples": [
+          {
+            "char": "爸",
+            "zhuyin": "ㄅㄚˋ",
+            "hanViet": "Ba",
+            "meaningVi": "Bố / Cha"
+          },
+          {
+            "char": "爺",
+            "zhuyin": "ㄧㄝˊ",
+            "hanViet": "Gia",
+            "meaningVi": "Ông nội"
+          },
+          {
+            "char": "爹",
+            "zhuyin": "ㄉㄧㄝ",
+            "hanViet": "Đa",
+            "meaningVi": "Cha / Bố"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 89,
+        "lessonNumber": 5,
+        "radical": "爻",
+        "variants": "爻",
+        "nameZh": "爻部",
+        "nameVi": "Bộ Hào (Vạch quẻ)",
+        "meaningVi": "Biểu thị sự đan xen âm dương trong Kinh Dịch",
+        "strokeCount": 4,
+        "hanViet": "Hào",
+        "examples": [
+          {
+            "char": "爽",
+            "zhuyin": "ㄕㄨㄤˇ",
+            "hanViet": "Sảng",
+            "meaningVi": "Sảng khoái / Dễ chịu"
+          },
+          {
+            "char": "爾",
+            "zhuyin": "ㄦˇ",
+            "hanViet": "Nhĩ",
+            "meaningVi": "Ngươi / Như thế"
+          },
+          {
+            "char": "爻",
+            "zhuyin": "ㄧㄠˊ",
+            "hanViet": "Hào",
+            "meaningVi": "Hào (trong quẻ Dịch)"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 90,
+        "lessonNumber": 5,
+        "radical": "爿",
+        "variants": "丬",
+        "nameZh": "爿部",
+        "nameVi": "Bộ Tường (Mảnh gỗ / Giường)",
+        "meaningVi": "Biểu thị nửa thân cây xẻ dọc, giường phản hoặc bức tường",
+        "strokeCount": 4,
+        "hanViet": "Tường",
+        "examples": [
+          {
+            "char": "牆",
+            "zhuyin": "ㄑㄧㄤˊ",
+            "hanViet": "Tường",
+            "meaningVi": "Bức tường"
+          },
+          {
+            "char": "牀",
+            "zhuyin": "ㄔㄨㄤˊ",
+            "hanViet": "Sàng",
+            "meaningVi": "Cái giường (dạng cổ)"
+          },
+          {
+            "char": "爿",
+            "zhuyin": "ㄆㄢˊ",
+            "hanViet": "Tường",
+            "meaningVi": "Tấm ván / Cửa hàng"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 91,
+        "lessonNumber": 5,
+        "radical": "片",
+        "variants": "片",
+        "nameZh": "片部",
+        "nameVi": "Bộ Phiến (Mảnh mỏng)",
+        "meaningVi": "Liên quan đến mảnh gỗ, tấm thẻ, lát mỏng",
+        "strokeCount": 4,
+        "hanViet": "Phiến",
+        "examples": [
+          {
+            "char": "牌",
+            "zhuyin": "ㄆㄞˊ",
+            "hanViet": "Bài",
+            "meaningVi": "Biển hiệu / Quân bài"
+          },
+          {
+            "char": "版",
+            "zhuyin": "ㄅㄢˇ",
+            "hanViet": "Bản",
+            "meaningVi": "Bản in / Phiên bản"
+          },
+          {
+            "char": "片",
+            "zhuyin": "ㄆㄧㄢˋ",
+            "hanViet": "Phiến",
+            "meaningVi": "Mảnh / Tấm / Phim"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 92,
+        "lessonNumber": 5,
+        "radical": "牙",
+        "variants": "牙",
+        "nameZh": "牙部",
+        "nameVi": "Bộ Nha (Răng nanh)",
+        "meaningVi": "Biểu thị răng hàm, ngà voi",
+        "strokeCount": 4,
+        "hanViet": "Nha",
+        "examples": [
+          {
+            "char": "牙",
+            "zhuyin": "ㄧㄚˊ",
+            "hanViet": "Nha",
+            "meaningVi": "Răng"
+          },
+          {
+            "char": "牙齒",
+            "zhuyin": "ㄧㄚˊ ㄔˇ",
+            "hanViet": "Nha xỉ",
+            "meaningVi": "Răng miệng"
+          },
+          {
+            "char": "刷牙",
+            "zhuyin": "ㄕㄨㄚ ㄧㄚˊ",
+            "hanViet": "Xoát nha",
+            "meaningVi": "Đánh răng"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 93,
+        "lessonNumber": 5,
+        "radical": "牛",
+        "variants": "牜",
+        "nameZh": "牛部",
+        "nameVi": "Bộ Ngưu (Con trâu / Bò)",
+        "meaningVi": "Liên quan đến trâu bò, gia súc và đặc tính to khỏe",
+        "strokeCount": 4,
+        "hanViet": "Ngưu",
+        "examples": [
+          {
+            "char": "物",
+            "zhuyin": "ㄨˋ",
+            "hanViet": "Vật",
+            "meaningVi": "Đồ vật / Sự vật"
+          },
+          {
+            "char": "特",
+            "zhuyin": "ㄊㄜˋ",
+            "hanViet": "Đặc",
+            "meaningVi": "Đặc biệt"
+          },
+          {
+            "char": "牽",
+            "zhuyin": "ㄑㄧㄢ",
+            "hanViet": "Khiên",
+            "meaningVi": "Dắt / Kéo"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 94,
+        "lessonNumber": 5,
+        "radical": "犬",
+        "variants": "犭",
+        "nameZh": "犬部",
+        "nameVi": "Bộ Khuyển (Con chó)",
+        "meaningVi": "Liên quan đến loài chó và các loài thú bốn chân",
+        "strokeCount": 4,
+        "hanViet": "Khuyển",
+        "examples": [
+          {
+            "char": "狗",
+            "zhuyin": "ㄍㄡˇ",
+            "hanViet": "Cẩu",
+            "meaningVi": "Con chó"
+          },
+          {
+            "char": "獲",
+            "zhuyin": "ㄏㄨㄛˋ",
+            "hanViet": "Hoạch",
+            "meaningVi": "Giành được / Thu hoạch"
+          },
+          {
+            "char": "獨",
+            "zhuyin": "ㄉㄨˊ",
+            "hanViet": "Độc",
+            "meaningVi": "Một mình / Độc lập"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 95,
+        "lessonNumber": 5,
+        "radical": "玄",
+        "variants": "玄",
+        "nameZh": "玄部",
+        "nameVi": "Bộ Huyền (Màu đen huyền / Huyền bí)",
+        "meaningVi": "Biểu thị màu đen thẫm, sâu xa, huyền ảo",
+        "strokeCount": 5,
+        "hanViet": "Huyền",
+        "examples": [
+          {
+            "char": "率",
+            "zhuyin": "ㄌㄩˋ",
+            "hanViet": "Suất",
+            "meaningVi": "Tỷ lệ / Dẫn dắt"
+          },
+          {
+            "char": "玆",
+            "zhuyin": "ㄗ",
+            "hanViet": "Tư",
+            "meaningVi": "Này / Hiện nay"
+          },
+          {
+            "char": "玅",
+            "zhuyin": "ㄇㄧㄠˋ",
+            "hanViet": "Diệu",
+            "meaningVi": "Kỳ diệu (dị thể)"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 96,
+        "lessonNumber": 5,
+        "radical": "玉",
+        "variants": "王 / ⺩",
+        "nameZh": "玉部",
+        "nameVi": "Bộ Ngọc (Đá quý / Ngọc)",
+        "meaningVi": "Liên quan đến ngọc bích, đá quý, vật báu",
+        "strokeCount": 5,
+        "hanViet": "Ngọc",
+        "examples": [
+          {
+            "char": "現",
+            "zhuyin": "ㄒㄧㄢˋ",
+            "hanViet": "Hiện",
+            "meaningVi": "Hiện tại / Xuất hiện"
+          },
+          {
+            "char": "理",
+            "zhuyin": "ㄌㄧˇ",
+            "hanViet": "Lý",
+            "meaningVi": "Đạo lý / Sắp xếp"
+          },
+          {
+            "char": "球",
+            "zhuyin": "ㄑㄧㄡˊ",
+            "hanViet": "Cầu",
+            "meaningVi": "Quả bóng / Trái đất"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 97,
+        "lessonNumber": 5,
+        "radical": "瓜",
+        "variants": "瓜",
+        "nameZh": "瓜部",
+        "nameVi": "Bộ Qua (Quả dưa)",
+        "meaningVi": "Liên quan đến các loại dưa, bầu bí dây leo",
+        "strokeCount": 5,
+        "hanViet": "Qua",
+        "examples": [
+          {
+            "char": "瓜",
+            "zhuyin": "ㄍㄨㄚ",
+            "hanViet": "Qua",
+            "meaningVi": "Quả dưa"
+          },
+          {
+            "char": "瓣",
+            "zhuyin": "ㄅㄢˋ",
+            "hanViet": "Biện",
+            "meaningVi": "Cánh hoa / Múi"
+          },
+          {
+            "char": "瓢",
+            "zhuyin": "ㄆㄧㄠˊ",
+            "hanViet": "Biều",
+            "meaningVi": "Cái gáo múc nước"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 98,
+        "lessonNumber": 5,
+        "radical": "瓦",
+        "variants": "瓦",
+        "nameZh": "瓦部",
+        "nameVi": "Bộ Ngõa (Ngói / Đồ sành)",
+        "meaningVi": "Liên quan đến ngói lợp, gốm sứ, bình lọ",
+        "strokeCount": 4,
+        "hanViet": "Ngõa",
+        "examples": [
+          {
+            "char": "瓶",
+            "zhuyin": "ㄆㄧㄥˊ",
+            "hanViet": "Bình",
+            "meaningVi": "Cái chai / Bình"
+          },
+          {
+            "char": "瓷",
+            "zhuyin": "ㄘˊ",
+            "hanViet": "Từ",
+            "meaningVi": "Đồ sứ"
+          },
+          {
+            "char": "瓦",
+            "zhuyin": "ㄨㄚˇ",
+            "hanViet": "Ngõa",
+            "meaningVi": "Ngói / Oát (đơn vị)"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 99,
+        "lessonNumber": 5,
+        "radical": "甘",
+        "variants": "甘",
+        "nameZh": "甘部",
+        "nameVi": "Bộ Cam (Vị ngọt)",
+        "meaningVi": "Liên quan đến vị ngọt ngào, sự cam lòng",
+        "strokeCount": 5,
+        "hanViet": "Cam",
+        "examples": [
+          {
+            "char": "甜",
+            "zhuyin": "ㄊㄧㄢˊ",
+            "hanViet": "Điềm",
+            "meaningVi": "Ngọt"
+          },
+          {
+            "char": "甚",
+            "zhuyin": "ㄕㄣˋ",
+            "hanViet": "Thậm",
+            "meaningVi": "Rất / Cực kỳ"
+          },
+          {
+            "char": "甘",
+            "zhuyin": "ㄍㄢ",
+            "hanViet": "Cam",
+            "meaningVi": "Ngọt / Cam tâm"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 100,
+        "lessonNumber": 5,
+        "radical": "生",
+        "variants": "生",
+        "nameZh": "生部",
+        "nameVi": "Bộ Sinh (Sinh sống / Nảy mầm)",
+        "meaningVi": "Liên quan đến sự sống, sinh đẻ, tươi mới",
+        "strokeCount": 5,
+        "hanViet": "Sinh",
+        "examples": [
+          {
+            "char": "產",
+            "zhuyin": "ㄔㄢˇ",
+            "hanViet": "Sản",
+            "meaningVi": "Sản xuất / Sinh sản"
+          },
+          {
+            "char": "甥",
+            "zhuyin": "ㄕㄥ",
+            "hanViet": "Sanh",
+            "meaningVi": "Cháu ngoại"
+          },
+          {
+            "char": "甦",
+            "zhuyin": "ㄙㄨ",
+            "hanViet": "Tô",
+            "meaningVi": "Tỉnh lại / Hồi sinh"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 101,
+        "lessonNumber": 5,
+        "radical": "用",
+        "variants": "用",
+        "nameZh": "用部",
+        "nameVi": "Bộ Dụng (Sử dụng)",
+        "meaningVi": "Biểu thị công dụng, sử dụng, thực hành",
+        "strokeCount": 5,
+        "hanViet": "Dụng",
+        "examples": [
+          {
+            "char": "用",
+            "zhuyin": "ㄩㄥˋ",
+            "hanViet": "Dụng",
+            "meaningVi": "Dùng / Sử dụng"
+          },
+          {
+            "char": "甩",
+            "zhuyin": "ㄕㄨㄞˇ",
+            "hanViet": "Suất",
+            "meaningVi": "Vung / Quăng"
+          },
+          {
+            "char": "甫",
+            "zhuyin": "ㄈㄨˇ",
+            "hanViet": "Phủ",
+            "meaningVi": "Vừa mới"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 102,
+        "lessonNumber": 5,
+        "radical": "田",
+        "variants": "田",
+        "nameZh": "田部",
+        "nameVi": "Bộ Điền (Ruộng)",
+        "meaningVi": "Liên quan đến ruộng đất, ranh giới, nông nghiệp",
+        "strokeCount": 5,
+        "hanViet": "Điền",
+        "examples": [
+          {
+            "char": "畫",
+            "zhuyin": "ㄏㄨㄚˋ",
+            "hanViet": "Họa",
+            "meaningVi": "Vẽ / Bức tranh"
+          },
+          {
+            "char": "界",
+            "zhuyin": "ㄐㄧㄝˋ",
+            "hanViet": "Giới",
+            "meaningVi": "Ranh giới / Thế giới"
+          },
+          {
+            "char": "男",
+            "zhuyin": "ㄋㄢˊ",
+            "hanViet": "Nam",
+            "meaningVi": "Con trai / Đàn ông"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 103,
+        "lessonNumber": 5,
+        "radical": "疋",
+        "variants": "⺪",
+        "nameZh": "疋部",
+        "nameVi": "Bộ Sơ / Thất (Tấm vải / Chân)",
+        "meaningVi": "Biểu thị tấm lụa hoặc bàn chân bước đi",
+        "strokeCount": 5,
+        "hanViet": "Sơ",
+        "examples": [
+          {
+            "char": "疑",
+            "zhuyin": "ㄧˊ",
+            "hanViet": "Nghi",
+            "meaningVi": "Nghi ngờ"
+          },
+          {
+            "char": "疏",
+            "zhuyin": "ㄕㄨ",
+            "hanViet": "Sơ",
+            "meaningVi": "Thưa thớt / Lơ là"
+          },
+          {
+            "char": "疋",
+            "zhuyin": "ㄆㄧˇ",
+            "hanViet": "Thất",
+            "meaningVi": "Cuộn vải"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 104,
+        "lessonNumber": 5,
+        "radical": "疒",
+        "variants": "疒",
+        "nameZh": "疒部",
+        "nameVi": "Bộ Nạch (Bệnh tật)",
+        "meaningVi": "Liên quan đến ốm đau, bệnh tật, chữa trị",
+        "strokeCount": 5,
+        "hanViet": "Nạch",
+        "examples": [
+          {
+            "char": "病",
+            "zhuyin": "ㄅㄧㄥˋ",
+            "hanViet": "Bệnh",
+            "meaningVi": "Bị bệnh"
+          },
+          {
+            "char": "痛",
+            "zhuyin": "ㄊㄨㄥˋ",
+            "hanViet": "Thống",
+            "meaningVi": "Đau"
+          },
+          {
+            "char": "療",
+            "zhuyin": "ㄌㄧㄠˊ",
+            "hanViet": "Liệu",
+            "meaningVi": "Điều trị"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 105,
+        "lessonNumber": 5,
+        "radical": "癶",
+        "variants": "癶",
+        "nameZh": "癶部",
+        "nameVi": "Bộ Bát (Hai chân bước)",
+        "meaningVi": "Biểu thị hai bàn chân bước lên, leo lên",
+        "strokeCount": 5,
+        "hanViet": "Bát",
+        "examples": [
+          {
+            "char": "發",
+            "zhuyin": "ㄈㄚ",
+            "hanViet": "Phát",
+            "meaningVi": "Phát ra / Gửi"
+          },
+          {
+            "char": "登",
+            "zhuyin": "ㄉㄥ",
+            "hanViet": "Đăng",
+            "meaningVi": "Leo lên / Đăng ký"
+          },
+          {
+            "char": "癸",
+            "zhuyin": "ㄍㄨㄟˇ",
+            "hanViet": "Quý",
+            "meaningVi": "Can Quý (thiên can thứ 10)"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 106,
+        "lessonNumber": 5,
+        "radical": "白",
+        "variants": "白",
+        "nameZh": "白部",
+        "nameVi": "Bộ Bạch (Màu trắng)",
+        "meaningVi": "Liên quan đến màu trắng, sự rõ ràng, thuần khiết",
+        "strokeCount": 5,
+        "hanViet": "Bạch",
+        "examples": [
+          {
+            "char": "的",
+            "zhuyin": "ㄉㄜ˙",
+            "hanViet": "Đích",
+            "meaningVi": "Của"
+          },
+          {
+            "char": "百",
+            "zhuyin": "ㄅㄞˇ",
+            "hanViet": "Bách",
+            "meaningVi": "Một trăm (100)"
+          },
+          {
+            "char": "皇",
+            "zhuyin": "ㄏㄨㄤˊ",
+            "hanViet": "Hoàng",
+            "meaningVi": "Hoàng đế"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 107,
+        "lessonNumber": 5,
+        "radical": "皮",
+        "variants": "皮",
+        "nameZh": "皮部",
+        "nameVi": "Bộ Bì (Da)",
+        "meaningVi": "Liên quan đến da thịt, vỏ cây, bề mặt ngoài",
+        "strokeCount": 5,
+        "hanViet": "Bì",
+        "examples": [
+          {
+            "char": "皮",
+            "zhuyin": "ㄆㄧˊ",
+            "hanViet": "Bì",
+            "meaningVi": "Da / Vỏ"
+          },
+          {
+            "char": "皺",
+            "zhuyin": "ㄓㄡˋ",
+            "hanViet": "Trứu",
+            "meaningVi": "Nhăn nheo"
+          },
+          {
+            "char": "皰",
+            "zhuyin": "ㄆㄠˋ",
+            "hanViet": "Pháo",
+            "meaningVi": "Mụn nước / Bọng"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 108,
+        "lessonNumber": 5,
+        "radical": "皿",
+        "variants": "皿",
+        "nameZh": "皿部",
+        "nameVi": "Bộ Mãnh (Bát đĩa / Đồ đựng)",
+        "meaningVi": "Liên quan đến chén bát, đĩa, mâm, đồ chứa",
+        "strokeCount": 5,
+        "hanViet": "Mãnh",
+        "examples": [
+          {
+            "char": "盤",
+            "zhuyin": "ㄆㄢˊ",
+            "hanViet": "Bàn",
+            "meaningVi": "Cái đĩa / Khay"
+          },
+          {
+            "char": "益",
+            "zhuyin": "ㄧˋ",
+            "hanViet": "Ích",
+            "meaningVi": "Lợi ích / Tăng thêm"
+          },
+          {
+            "char": "盡",
+            "zhuyin": "ㄐㄧㄣˋ",
+            "hanViet": "Tận",
+            "meaningVi": "Hết / Cố hết sức"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 109,
+        "lessonNumber": 5,
+        "radical": "目",
+        "variants": "目",
+        "nameZh": "目部",
+        "nameVi": "Bộ Mục (Đôi mắt)",
+        "meaningVi": "Liên quan đến mắt, nhìn ngắm, giấc ngủ",
+        "strokeCount": 5,
+        "hanViet": "Mục",
+        "examples": [
+          {
+            "char": "看",
+            "zhuyin": "ㄎㄢˋ",
+            "hanViet": "Khán",
+            "meaningVi": "Nhìn / Xem"
+          },
+          {
+            "char": "眼",
+            "zhuyin": "ㄧㄢˇ",
+            "hanViet": "Nhãn",
+            "meaningVi": "Con mắt"
+          },
+          {
+            "char": "睡",
+            "zhuyin": "ㄕㄨㄟˋ",
+            "hanViet": "Thụy",
+            "meaningVi": "Ngủ"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 6,
+    "titleZh": "第六課 · 禾石竹絲與身體組織",
+    "titleVi": "Bài 6 · Lúa gạo, Tre tơ & Cơ thể",
+    "subtitleVi": "Các bộ thủ 5–6 nét thường gặp trong nông nghiệp, dệt may, giác quan và chữ ghép.",
+    "strokeRangeLabel": "5–6 畫",
+    "radicals": [
+      {
+        "kangxiNumber": 110,
+        "lessonNumber": 6,
+        "radical": "矛",
+        "variants": "矛",
+        "nameZh": "矛部",
+        "nameVi": "Bộ Mâu (Cây giáo)",
+        "meaningVi": "Liên quan đến ngọn giáo, vũ khí dài",
+        "strokeCount": 5,
+        "hanViet": "Mâu",
+        "examples": [
+          {
+            "char": "矛",
+            "zhuyin": "ㄇㄠˊ",
+            "hanViet": "Mâu",
+            "meaningVi": "Cây giáo / Mâu thuẫn"
+          },
+          {
+            "char": "矜",
+            "zhuyin": "ㄐㄧㄣ",
+            "hanViet": "Căng",
+            "meaningVi": "Thương xót / Kiên trì"
+          },
+          {
+            "char": "矞",
+            "zhuyin": "ㄩˋ",
+            "hanViet": "Duật",
+            "meaningVi": "Đâm thủng / Rực rỡ"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 111,
+        "lessonNumber": 6,
+        "radical": "矢",
+        "variants": "矢",
+        "nameZh": "矢部",
+        "nameVi": "Bộ Thỉ (Mũi tên)",
+        "meaningVi": "Liên quan đến mũi tên, độ ngắn dài, thẳng thắn",
+        "strokeCount": 5,
+        "hanViet": "Thỉ",
+        "examples": [
+          {
+            "char": "知",
+            "zhuyin": "ㄓ",
+            "hanViet": "Tri",
+            "meaningVi": "Biết"
+          },
+          {
+            "char": "短",
+            "zhuyin": "ㄉㄨㄢˇ",
+            "hanViet": "Đoản",
+            "meaningVi": "Ngắn"
+          },
+          {
+            "char": "矮",
+            "zhuyin": "ㄞˇ",
+            "hanViet": "Ải",
+            "meaningVi": "Thấp / Lùn"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 112,
+        "lessonNumber": 6,
+        "radical": "石",
+        "variants": "石",
+        "nameZh": "石部",
+        "nameVi": "Bộ Thạch (Đá)",
+        "meaningVi": "Liên quan đến đá, khoáng sản, đồ cứng, nghiền nát",
+        "strokeCount": 5,
+        "hanViet": "Thạch",
+        "examples": [
+          {
+            "char": "研",
+            "zhuyin": "ㄧㄢˊ",
+            "hanViet": "Nghiên",
+            "meaningVi": "Nghiên cứu / Nghiền"
+          },
+          {
+            "char": "破",
+            "zhuyin": "ㄆㄛˋ",
+            "hanViet": "Phá",
+            "meaningVi": "Vỡ / Phá hỏng"
+          },
+          {
+            "char": "硬",
+            "zhuyin": "ㄧㄥˋ",
+            "hanViet": "Ngạnh",
+            "meaningVi": "Cứng"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 113,
+        "lessonNumber": 6,
+        "radical": "示",
+        "variants": "礻",
+        "nameZh": "示部",
+        "nameVi": "Bộ Thị (Thần linh / Tế lễ)",
+        "meaningVi": "Liên quan đến thần thánh, lễ nghi, chúc phúc, bày tỏ",
+        "strokeCount": 5,
+        "hanViet": "Thị",
+        "examples": [
+          {
+            "char": "神",
+            "zhuyin": "ㄕㄣˊ",
+            "hanViet": "Thần",
+            "meaningVi": "Thần linh / Tinh thần"
+          },
+          {
+            "char": "社",
+            "zhuyin": "ㄕㄜˋ",
+            "hanViet": "Xã",
+            "meaningVi": "Xã hội / Công xã"
+          },
+          {
+            "char": "視",
+            "zhuyin": "ㄕˋ",
+            "hanViet": "Thị",
+            "meaningVi": "Nhìn / Xem"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 114,
+        "lessonNumber": 6,
+        "radical": "禸",
+        "variants": "禸",
+        "nameZh": "禸部",
+        "nameVi": "Bộ Nhựu (Dấu chân thú)",
+        "meaningVi": "Biểu thị vết chân muông thú giẫm lên đất",
+        "strokeCount": 5,
+        "hanViet": "Nhựu",
+        "examples": [
+          {
+            "char": "禹",
+            "zhuyin": "ㄩˇ",
+            "hanViet": "Vũ",
+            "meaningVi": "Vua Vũ (họ Vũ)"
+          },
+          {
+            "char": "禽",
+            "zhuyin": "ㄑㄧㄣˊ",
+            "hanViet": "Cầm",
+            "meaningVi": "Loài chim / Bắt giữ"
+          },
+          {
+            "char": "禺",
+            "zhuyin": "ㄩˊ",
+            "hanViet": "Ngu",
+            "meaningVi": "Con khỉ / Góc"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 115,
+        "lessonNumber": 6,
+        "radical": "禾",
+        "variants": "禾",
+        "nameZh": "禾部",
+        "nameVi": "Bộ Hòa (Cây lúa)",
+        "meaningVi": "Liên quan đến lúa gạo, ngũ cốc, mùa màng, phân chia",
+        "strokeCount": 5,
+        "hanViet": "Hòa",
+        "examples": [
+          {
+            "char": "種",
+            "zhuyin": "ㄓㄨㄥˇ",
+            "hanViet": "Chủng",
+            "meaningVi": "Hạt giống / Trồng trọt"
+          },
+          {
+            "char": "秋",
+            "zhuyin": "ㄑㄧㄡ",
+            "hanViet": "Thu",
+            "meaningVi": "Mùa thu"
+          },
+          {
+            "char": "科",
+            "zhuyin": "ㄎㄜ",
+            "hanViet": "Khoa",
+            "meaningVi": "Khoa học / Môn học"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 116,
+        "lessonNumber": 6,
+        "radical": "穴",
+        "variants": "穴",
+        "nameZh": "穴部",
+        "nameVi": "Bộ Huyệt (Hang động)",
+        "meaningVi": "Liên quan đến hang động, lỗ hổng, khoảng trống",
+        "strokeCount": 5,
+        "hanViet": "Huyệt",
+        "examples": [
+          {
+            "char": "空",
+            "zhuyin": "ㄎㄨㄥ",
+            "hanViet": "Không",
+            "meaningVi": "Trống rỗng / Bầu trời"
+          },
+          {
+            "char": "窗",
+            "zhuyin": "ㄔㄨㄤ",
+            "hanViet": "Song",
+            "meaningVi": "Cửa sổ"
+          },
+          {
+            "char": "究",
+            "zhuyin": "ㄐㄧㄡˋ",
+            "hanViet": "Cứu",
+            "meaningVi": "Nghiên cứu / Rốt cuộc"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 117,
+        "lessonNumber": 6,
+        "radical": "立",
+        "variants": "立",
+        "nameZh": "立部",
+        "nameVi": "Bộ Lập (Đứng thẳng)",
+        "meaningVi": "Liên quan đến đứng lên, thiết lập, ngay thẳng",
+        "strokeCount": 5,
+        "hanViet": "Lập",
+        "examples": [
+          {
+            "char": "站",
+            "zhuyin": "ㄓㄢˋ",
+            "hanViet": "Trạm",
+            "meaningVi": "Đứng / Trạm xe"
+          },
+          {
+            "char": "童",
+            "zhuyin": "ㄊㄨㄥˊ",
+            "hanViet": "Đồng",
+            "meaningVi": "Trẻ em"
+          },
+          {
+            "char": "端",
+            "zhuyin": "ㄉㄨㄢ",
+            "hanViet": "Đoan",
+            "meaningVi": "Đầu mối / Đoan chính"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 118,
+        "lessonNumber": 6,
+        "radical": "竹",
+        "variants": "⺮",
+        "nameZh": "竹部",
+        "nameVi": "Bộ Trúc (Tre trúc)",
+        "meaningVi": "Liên quan đến tre nứa, bút, sách, đồ đan lát",
+        "strokeCount": 6,
+        "hanViet": "Trúc",
+        "examples": [
+          {
+            "char": "筆",
+            "zhuyin": "ㄅㄧˇ",
+            "hanViet": "Bút",
+            "meaningVi": "Cây bút"
+          },
+          {
+            "char": "笑",
+            "zhuyin": "ㄒㄧㄠˋ",
+            "hanViet": "Tiếu",
+            "meaningVi": "Cười"
+          },
+          {
+            "char": "第",
+            "zhuyin": "ㄉㄧˋ",
+            "hanViet": "Đệ",
+            "meaningVi": "Thứ (số thứ tự)"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 119,
+        "lessonNumber": 6,
+        "radical": "米",
+        "variants": "米",
+        "nameZh": "米部",
+        "nameVi": "Bộ Mễ (Gạo)",
+        "meaningVi": "Liên quan đến hạt gạo, lương thực, tinh túy",
+        "strokeCount": 6,
+        "hanViet": "Mễ",
+        "examples": [
+          {
+            "char": "米",
+            "zhuyin": "ㄇㄧˇ",
+            "hanViet": "Mễ",
+            "meaningVi": "Gạo / Mét"
+          },
+          {
+            "char": "粉",
+            "zhuyin": "ㄈㄣˇ",
+            "hanViet": "Phấn",
+            "meaningVi": "Bột / Phấn / Màu hồng"
+          },
+          {
+            "char": "糖",
+            "zhuyin": "ㄊㄤˊ",
+            "hanViet": "Đường",
+            "meaningVi": "Đường / Kẹo"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 120,
+        "lessonNumber": 6,
+        "radical": "糸",
+        "variants": "糹",
+        "nameZh": "糸部",
+        "nameVi": "Bộ Mịch (Sợi tơ)",
+        "meaningVi": "Liên quan đến sợi chỉ, tơ lụa, dây buộc, kết nối",
+        "strokeCount": 6,
+        "hanViet": "Mịch",
+        "examples": [
+          {
+            "char": "紅",
+            "zhuyin": "ㄏㄨㄥˊ",
+            "hanViet": "Hồng",
+            "meaningVi": "Màu đỏ"
+          },
+          {
+            "char": "紙",
+            "zhuyin": "ㄓˇ",
+            "hanViet": "Chỉ",
+            "meaningVi": "Giấy"
+          },
+          {
+            "char": "結",
+            "zhuyin": "ㄐㄧㄝˊ",
+            "hanViet": "Kết",
+            "meaningVi": "Kết nối / Kết quả"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 121,
+        "lessonNumber": 6,
+        "radical": "缶",
+        "variants": "缶",
+        "nameZh": "缶部",
+        "nameVi": "Bộ Phẫu (Vò sành)",
+        "meaningVi": "Liên quan đến bình vò bằng đất nung, đồ đựng",
+        "strokeCount": 6,
+        "hanViet": "Phẫu",
+        "examples": [
+          {
+            "char": "缺",
+            "zhuyin": "ㄑㄩㄝ",
+            "hanViet": "Khuyết",
+            "meaningVi": "Thiếu / Khiếm khuyết"
+          },
+          {
+            "char": "缸",
+            "zhuyin": "ㄍㄤ",
+            "hanViet": "Hang",
+            "meaningVi": "Cái chum / Vại"
+          },
+          {
+            "char": "罐",
+            "zhuyin": "ㄍㄨㄢˋ",
+            "hanViet": "Quán",
+            "meaningVi": "Cái bình / Lon hộp"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 122,
+        "lessonNumber": 6,
+        "radical": "网",
+        "variants": "罒 / 罓",
+        "nameZh": "网部",
+        "nameVi": "Bộ Võng (Cái lưới)",
+        "meaningVi": "Liên quan đến lưới đánh cá, giăng bẫy, sắp đặt",
+        "strokeCount": 6,
+        "hanViet": "Võng",
+        "examples": [
+          {
+            "char": "置",
+            "zhuyin": "ㄓˋ",
+            "hanViet": "Trí",
+            "meaningVi": "Đặt / Bố trí"
+          },
+          {
+            "char": "罪",
+            "zhuyin": "ㄗㄨㄟˋ",
+            "hanViet": "Tội",
+            "meaningVi": "Tội lỗi"
+          },
+          {
+            "char": "羅",
+            "zhuyin": "ㄌㄨㄛˊ",
+            "hanViet": "La",
+            "meaningVi": "Lưới chim / Thu thập"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 123,
+        "lessonNumber": 6,
+        "radical": "羊",
+        "variants": "⺶",
+        "nameZh": "羊部",
+        "nameVi": "Bộ Dương (Con dê / Cừu)",
+        "meaningVi": "Liên quan đến loài dê cừu, vẻ đẹp, điều tốt lành",
+        "strokeCount": 6,
+        "hanViet": "Dương",
+        "examples": [
+          {
+            "char": "美",
+            "zhuyin": "ㄇㄟˇ",
+            "hanViet": "Mỹ",
+            "meaningVi": "Đẹp / Tuyệt vời"
+          },
+          {
+            "char": "義",
+            "zhuyin": "ㄧˋ",
+            "hanViet": "Nghĩa",
+            "meaningVi": "Ý nghĩa / Chính nghĩa"
+          },
+          {
+            "char": "群",
+            "zhuyin": "ㄑㄩㄣˊ",
+            "hanViet": "Quần",
+            "meaningVi": "Đàn / Nhóm"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 124,
+        "lessonNumber": 6,
+        "radical": "羽",
+        "variants": "羽",
+        "nameZh": "羽部",
+        "nameVi": "Bộ Vũ (Lông cánh)",
+        "meaningVi": "Liên quan đến cánh chim, lông vũ, bay lượn",
+        "strokeCount": 6,
+        "hanViet": "Vũ",
+        "examples": [
+          {
+            "char": "習",
+            "zhuyin": "ㄒㄧˊ",
+            "hanViet": "Tập",
+            "meaningVi": "Học tập / Ôn tập"
+          },
+          {
+            "char": "翻",
+            "zhuyin": "ㄈㄢ",
+            "hanViet": "Phiên",
+            "meaningVi": "Lật / Dịch thuật"
+          },
+          {
+            "char": "翼",
+            "zhuyin": "ㄧˋ",
+            "hanViet": "Dực",
+            "meaningVi": "Đôi cánh"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 125,
+        "lessonNumber": 6,
+        "radical": "老",
+        "variants": "耂",
+        "nameZh": "老部",
+        "nameVi": "Bộ Lão (Người già)",
+        "meaningVi": "Liên quan đến tuổi già, bậc thầy, sự lâu năm",
+        "strokeCount": 6,
+        "hanViet": "Lão",
+        "examples": [
+          {
+            "char": "老",
+            "zhuyin": "ㄌㄠˇ",
+            "hanViet": "Lão",
+            "meaningVi": "Già / Thầy cô"
+          },
+          {
+            "char": "考",
+            "zhuyin": "ㄎㄠˇ",
+            "hanViet": "Khảo",
+            "meaningVi": "Thi cử / Suy xét"
+          },
+          {
+            "char": "者",
+            "zhuyin": "ㄓㄜˇ",
+            "hanViet": "Giả",
+            "meaningVi": "Người (hậu tố chỉ người)"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 126,
+        "lessonNumber": 6,
+        "radical": "而",
+        "variants": "而",
+        "nameZh": "而部",
+        "nameVi": "Bộ Nhi (Râu cằm / Mà)",
+        "meaningVi": "Biểu thị chòm râu hoặc liên từ nối câu",
+        "strokeCount": 6,
+        "hanViet": "Nhi",
+        "examples": [
+          {
+            "char": "而",
+            "zhuyin": "ㄦˊ",
+            "hanViet": "Nhi",
+            "meaningVi": "Mà / Và"
+          },
+          {
+            "char": "耐",
+            "zhuyin": "ㄋㄞˋ",
+            "hanViet": "Nại",
+            "meaningVi": "Chịu đựng / Bền bỉ"
+          },
+          {
+            "char": "耍",
+            "zhuyin": "ㄕㄨㄚˇ",
+            "hanViet": "Sái",
+            "meaningVi": "Chơi đùa"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 127,
+        "lessonNumber": 6,
+        "radical": "耒",
+        "variants": "耒",
+        "nameZh": "耒部",
+        "nameVi": "Bộ Lôi (Cái cày)",
+        "meaningVi": "Liên quan đến cày bừa, làm ruộng",
+        "strokeCount": 6,
+        "hanViet": "Lôi",
+        "examples": [
+          {
+            "char": "耕",
+            "zhuyin": "ㄍㄥ",
+            "hanViet": "Canh",
+            "meaningVi": "Cày ruộng"
+          },
+          {
+            "char": "耗",
+            "zhuyin": "ㄏㄠˋ",
+            "hanViet": "Hao",
+            "meaningVi": "Tiêu hao / Tốn"
+          },
+          {
+            "char": "耘",
+            "zhuyin": "ㄩㄣˊ",
+            "hanViet": "Vân",
+            "meaningVi": "Làm cỏ"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 128,
+        "lessonNumber": 6,
+        "radical": "耳",
+        "variants": "耳",
+        "nameZh": "耳部",
+        "nameVi": "Bộ Nhĩ (Cái tai)",
+        "meaningVi": "Liên quan đến tai, nghe ngóng, âm thanh",
+        "strokeCount": 6,
+        "hanViet": "Nhĩ",
+        "examples": [
+          {
+            "char": "聽",
+            "zhuyin": "ㄊㄧㄥ",
+            "hanViet": "Thính",
+            "meaningVi": "Nghe"
+          },
+          {
+            "char": "聲",
+            "zhuyin": "ㄕㄥ",
+            "hanViet": "Thanh",
+            "meaningVi": "Âm thanh / Tiếng"
+          },
+          {
+            "char": "職",
+            "zhuyin": "ㄓˊ",
+            "hanViet": "Chức",
+            "meaningVi": "Nghề nghiệp / Chức vụ"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 129,
+        "lessonNumber": 6,
+        "radical": "聿",
+        "variants": "肀",
+        "nameZh": "聿部",
+        "nameVi": "Bộ Duật (Cây bút)",
+        "meaningVi": "Biểu thị tay cầm bút lông viết chữ",
+        "strokeCount": 6,
+        "hanViet": "Duật",
+        "examples": [
+          {
+            "char": "肆",
+            "zhuyin": "ㄙˋ",
+            "hanViet": "Tứ",
+            "meaningVi": "Số bốn (viết hoa) / Tự do"
+          },
+          {
+            "char": "肅",
+            "zhuyin": "ㄙㄨˋ",
+            "hanViet": "Túc",
+            "meaningVi": "Nghiêm trang / Kính cẩn"
+          },
+          {
+            "char": "肇",
+            "zhuyin": "ㄓㄠˋ",
+            "hanViet": "Triệu",
+            "meaningVi": "Khởi đầu / Gây ra"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 130,
+        "lessonNumber": 6,
+        "radical": "肉",
+        "variants": "月",
+        "nameZh": "肉部",
+        "nameVi": "Bộ Nhục (Thịt / Cơ thể)",
+        "meaningVi": "Liên quan đến thịt, các bộ phận cơ thể người (khi ghép bên trái viết giống 月)",
+        "strokeCount": 6,
+        "hanViet": "Nhục",
+        "examples": [
+          {
+            "char": "臉",
+            "zhuyin": "ㄌㄧㄢˇ",
+            "hanViet": "Kiểm",
+            "meaningVi": "Khuôn mặt"
+          },
+          {
+            "char": "腦",
+            "zhuyin": "ㄋㄠˇ",
+            "hanViet": "Não",
+            "meaningVi": "Bộ não"
+          },
+          {
+            "char": "肚",
+            "zhuyin": "ㄉㄨˋ",
+            "hanViet": "Đỗ",
+            "meaningVi": "Cái bụng"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 7,
+    "titleZh": "第七課 · 草蟲衣行與言談辨識",
+    "titleVi": "Bài 7 · Thảo mộc, Côn trùng & Ngôn ngữ",
+    "subtitleVi": "Các bộ thủ 6–7 nét cực kỳ thông dụng: Thảo (艹), Trùng, Y, Ngôn, Kiến...",
+    "strokeRangeLabel": "6–7 畫",
+    "radicals": [
+      {
+        "kangxiNumber": 131,
+        "lessonNumber": 7,
+        "radical": "臣",
+        "variants": "臣",
+        "nameZh": "臣部",
+        "nameVi": "Bộ Thần (Bề tôi)",
+        "meaningVi": "Biểu thị bề tôi cúi đầu hoặc mắt nhìn xuống",
+        "strokeCount": 6,
+        "hanViet": "Thần",
+        "examples": [
+          {
+            "char": "臨",
+            "zhuyin": "ㄌㄧㄣˊ",
+            "hanViet": "Lâm",
+            "meaningVi": "Đến gần / Đối mặt"
+          },
+          {
+            "char": "臥",
+            "zhuyin": "ㄨㄛˋ",
+            "hanViet": "Ngọa",
+            "meaningVi": "Nằm xuống"
+          },
+          {
+            "char": "臣",
+            "zhuyin": "ㄔㄣˊ",
+            "hanViet": "Thần",
+            "meaningVi": "Bề tôi / Quan lại"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 132,
+        "lessonNumber": 7,
+        "radical": "自",
+        "variants": "自",
+        "nameZh": "自部",
+        "nameVi": "Bộ Tự (Cái mũi / Tự mình)",
+        "meaningVi": "Biểu thị chiếc mũi và đại từ chỉ bản thân",
+        "strokeCount": 6,
+        "hanViet": "Tự",
+        "examples": [
+          {
+            "char": "自",
+            "zhuyin": "ㄗˋ",
+            "hanViet": "Tự",
+            "meaningVi": "Tự mình"
+          },
+          {
+            "char": "臭",
+            "zhuyin": "ㄔㄡˋ",
+            "hanViet": "Xú",
+            "meaningVi": "Hôi thối / Mùi"
+          },
+          {
+            "char": "臬",
+            "zhuyin": "ㄋㄧㄝˋ",
+            "hanViet": "Nghiệt",
+            "meaningVi": "Chuẩn mực / Bia bắn"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 133,
+        "lessonNumber": 7,
+        "radical": "至",
+        "variants": "至",
+        "nameZh": "至部",
+        "nameVi": "Bộ Chí (Đến nơi)",
+        "meaningVi": "Biểu thị mũi tên bay cắm xuống đất, đạt tới đích",
+        "strokeCount": 6,
+        "hanViet": "Chí",
+        "examples": [
+          {
+            "char": "至",
+            "zhuyin": "ㄓˋ",
+            "hanViet": "Chí",
+            "meaningVi": "Đến / Tối đa"
+          },
+          {
+            "char": "臺",
+            "zhuyin": "ㄊㄞˊ",
+            "hanViet": "Đài",
+            "meaningVi": "Đài (Đài Loan) / Bục"
+          },
+          {
+            "char": "臻",
+            "zhuyin": "ㄓㄣ",
+            "hanViet": "Trăn",
+            "meaningVi": "Đạt tới mức hoàn thiện"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 134,
+        "lessonNumber": 7,
+        "radical": "臼",
+        "variants": "臼",
+        "nameZh": "臼部",
+        "nameVi": "Bộ Cữu (Cối giã)",
+        "meaningVi": "Liên quan đến cái cối giã gạo hoặc hai tay nâng",
+        "strokeCount": 6,
+        "hanViet": "Cữu",
+        "examples": [
+          {
+            "char": "與",
+            "zhuyin": "ㄩˇ",
+            "hanViet": "Dữ",
+            "meaningVi": "Và / Cùng với"
+          },
+          {
+            "char": "舉",
+            "zhuyin": "ㄐㄩˇ",
+            "hanViet": "Cử",
+            "meaningVi": "Giơ lên / Cử hành"
+          },
+          {
+            "char": "興",
+            "zhuyin": "ㄒㄧㄥˋ",
+            "hanViet": "Hứng",
+            "meaningVi": "Hứng thú / Hưng thịnh"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 135,
+        "lessonNumber": 7,
+        "radical": "舌",
+        "variants": "舌",
+        "nameZh": "舌部",
+        "nameVi": "Bộ Thiệt (Cái lưỡi)",
+        "meaningVi": "Liên quan đến lưỡi, nếm vị, nói năng",
+        "strokeCount": 6,
+        "hanViet": "Thiệt",
+        "examples": [
+          {
+            "char": "舌",
+            "zhuyin": "ㄕㄜˊ",
+            "hanViet": "Thiệt",
+            "meaningVi": "Cái lưỡi"
+          },
+          {
+            "char": "舒",
+            "zhuyin": "ㄕㄨ",
+            "hanViet": "Thư",
+            "meaningVi": "Thoải mái (trong 舒服)"
+          },
+          {
+            "char": "舔",
+            "zhuyin": "ㄊㄧㄢˇ",
+            "hanViet": "Thiểm",
+            "meaningVi": "Liếm"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 136,
+        "lessonNumber": 7,
+        "radical": "舛",
+        "variants": "舛",
+        "nameZh": "舛部",
+        "nameVi": "Bộ Suyễn (Trái ngược)",
+        "meaningVi": "Biểu thị hai bàn chân quay ngược chiều nhau",
+        "strokeCount": 6,
+        "hanViet": "Suyễn",
+        "examples": [
+          {
+            "char": "舞",
+            "zhuyin": "ㄨˇ",
+            "hanViet": "Vũ",
+            "meaningVi": "Nhảy múa"
+          },
+          {
+            "char": "舜",
+            "zhuyin": "ㄕㄨㄣˋ",
+            "hanViet": "Thuấn",
+            "meaningVi": "Vua Thuấn"
+          },
+          {
+            "char": "舛",
+            "zhuyin": "ㄔㄨㄢˇ",
+            "hanViet": "Suyễn",
+            "meaningVi": "Sai lệch / Trái ngược"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 137,
+        "lessonNumber": 7,
+        "radical": "舟",
+        "variants": "舟",
+        "nameZh": "舟部",
+        "nameVi": "Bộ Chu (Con thuyền)",
+        "meaningVi": "Liên quan đến thuyền bè, hàng hải",
+        "strokeCount": 6,
+        "hanViet": "Chu",
+        "examples": [
+          {
+            "char": "船",
+            "zhuyin": "ㄔㄨㄢˊ",
+            "hanViet": "Thuyền",
+            "meaningVi": "Con tàu / Thuyền"
+          },
+          {
+            "char": "航",
+            "zhuyin": "ㄏㄤˊ",
+            "hanViet": "Hàng",
+            "meaningVi": "Hàng hải / Hàng không"
+          },
+          {
+            "char": "般",
+            "zhuyin": "ㄅㄢ",
+            "hanViet": "Ban",
+            "meaningVi": "Loại / Nói chung"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 138,
+        "lessonNumber": 7,
+        "radical": "艮",
+        "variants": "艮",
+        "nameZh": "艮部",
+        "nameVi": "Bộ Cấn (Quẻ Cấn / Cứng)",
+        "meaningVi": "Biểu thị sự dừng lại, cứng rắn, ngoái nhìn",
+        "strokeCount": 6,
+        "hanViet": "Cấn",
+        "examples": [
+          {
+            "char": "良",
+            "zhuyin": "ㄌㄧㄤˊ",
+            "hanViet": "Lương",
+            "meaningVi": "Tốt lành / Lương thiện"
+          },
+          {
+            "char": "艱",
+            "zhuyin": "ㄐㄧㄢ",
+            "hanViet": "Gian",
+            "meaningVi": "Gian nan / Khó khăn"
+          },
+          {
+            "char": "艮",
+            "zhuyin": "ㄍㄣˋ",
+            "hanViet": "Cấn",
+            "meaningVi": "Quẻ Cấn / Dai cứng"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 139,
+        "lessonNumber": 7,
+        "radical": "色",
+        "variants": "色",
+        "nameZh": "色部",
+        "nameVi": "Bộ Sắc (Màu sắc / Vẻ mặt)",
+        "meaningVi": "Liên quan đến màu sắc, sắc thái, dung mạo",
+        "strokeCount": 6,
+        "hanViet": "Sắc",
+        "examples": [
+          {
+            "char": "色",
+            "zhuyin": "ㄙㄜˋ",
+            "hanViet": "Sắc",
+            "meaningVi": "Màu sắc"
+          },
+          {
+            "char": "艷",
+            "zhuyin": "ㄧㄢˋ",
+            "hanViet": "Diễm",
+            "meaningVi": "Rực rỡ / Diễm lệ"
+          },
+          {
+            "char": "色盲",
+            "zhuyin": "ㄙㄜˋ ㄇㄤˊ",
+            "hanViet": "Sắc manh",
+            "meaningVi": "Mù màu"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 140,
+        "lessonNumber": 7,
+        "radical": "艸",
+        "variants": "艹",
+        "nameZh": "艸部",
+        "nameVi": "Bộ Thảo (Cỏ / Hoa lá)",
+        "meaningVi": "Liên quan đến hoa cỏ, rau quả, trà",
+        "strokeCount": 6,
+        "hanViet": "Thảo",
+        "examples": [
+          {
+            "char": "花",
+            "zhuyin": "ㄏㄨㄚ",
+            "hanViet": "Hoa",
+            "meaningVi": "Hoa"
+          },
+          {
+            "char": "茶",
+            "zhuyin": "ㄔㄚˊ",
+            "hanViet": "Trà",
+            "meaningVi": "Trà"
+          },
+          {
+            "char": "菜",
+            "zhuyin": "ㄘㄞˋ",
+            "hanViet": "Thái",
+            "meaningVi": "Rau / Món ăn"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 141,
+        "lessonNumber": 7,
+        "radical": "虍",
+        "variants": "虍",
+        "nameZh": "虍部",
+        "nameVi": "Bộ Hô (Vằn con hổ)",
+        "meaningVi": "Liên quan đến loài hổ, vẻ uy nghiêm, trống rỗng",
+        "strokeCount": 6,
+        "hanViet": "Hô",
+        "examples": [
+          {
+            "char": "虎",
+            "zhuyin": "ㄏㄨˇ",
+            "hanViet": "Hổ",
+            "meaningVi": "Con hổ"
+          },
+          {
+            "char": "處",
+            "zhuyin": "ㄔㄨˋ",
+            "hanViet": "Xứ",
+            "meaningVi": "Nơi chốn / Xử lý"
+          },
+          {
+            "char": "號",
+            "zhuyin": "ㄏㄠˋ",
+            "hanViet": "Hiệu",
+            "meaningVi": "Số hiệu / Ký hiệu"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 142,
+        "lessonNumber": 7,
+        "radical": "虫",
+        "variants": "虫",
+        "nameZh": "虫部",
+        "nameVi": "Bộ Trùng (Côn trùng / Rắn)",
+        "meaningVi": "Liên quan đến sâu bọ, côn trùng, bò sát",
+        "strokeCount": 6,
+        "hanViet": "Trùng",
+        "examples": [
+          {
+            "char": "蛋",
+            "zhuyin": "ㄉㄢˋ",
+            "hanViet": "Đản",
+            "meaningVi": "Quả trứng"
+          },
+          {
+            "char": "蜜",
+            "zhuyin": "ㄇㄧˋ",
+            "hanViet": "Mật",
+            "meaningVi": "Mật ong"
+          },
+          {
+            "char": "蟲",
+            "zhuyin": "ㄔㄨㄥˊ",
+            "hanViet": "Trùng",
+            "meaningVi": "Sâu bọ / Côn trùng"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 143,
+        "lessonNumber": 7,
+        "radical": "血",
+        "variants": "血",
+        "nameZh": "血部",
+        "nameVi": "Bộ Huyết (Máu)",
+        "meaningVi": "Liên quan đến máu huyết, lễ tế",
+        "strokeCount": 6,
+        "hanViet": "Huyết",
+        "examples": [
+          {
+            "char": "血",
+            "zhuyin": "ㄒㄧㄝˇ",
+            "hanViet": "Huyết",
+            "meaningVi": "Máu"
+          },
+          {
+            "char": "衆",
+            "zhuyin": "ㄓㄨㄥˋ",
+            "hanViet": "Chúng",
+            "meaningVi": "Đông đảo / Công chúng"
+          },
+          {
+            "char": "衊",
+            "zhuyin": "ㄇㄧㄝˋ",
+            "hanViet": "Miệt",
+            "meaningVi": "Bôi nhọ / Vu khống"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 144,
+        "lessonNumber": 7,
+        "radical": "行",
+        "variants": "行",
+        "nameZh": "行部",
+        "nameVi": "Bộ Hành (Đi lại / Ngã tư)",
+        "meaningVi": "Liên quan đến đường phố, giao thông, hành động",
+        "strokeCount": 6,
+        "hanViet": "Hành",
+        "examples": [
+          {
+            "char": "街",
+            "zhuyin": "ㄐㄧㄝ",
+            "hanViet": "Nhai",
+            "meaningVi": "Đường phố"
+          },
+          {
+            "char": "術",
+            "zhuyin": "ㄕㄨˋ",
+            "hanViet": "Thuật",
+            "meaningVi": "Kỹ thuật / Nghệ thuật"
+          },
+          {
+            "char": "衝",
+            "zhuyin": "ㄔㄨㄥ",
+            "hanViet": "Xung",
+            "meaningVi": "Xông lên / Va chạm"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 145,
+        "lessonNumber": 7,
+        "radical": "衣",
+        "variants": "衤",
+        "nameZh": "衣部",
+        "nameVi": "Bộ Y (Quần áo)",
+        "meaningVi": "Liên quan đến trang phục, vải vóc",
+        "strokeCount": 6,
+        "hanViet": "Y",
+        "examples": [
+          {
+            "char": "襯",
+            "zhuyin": "ㄔㄣˋ",
+            "hanViet": "Sấn",
+            "meaningVi": "Áo sơ mi"
+          },
+          {
+            "char": "褲",
+            "zhuyin": "ㄎㄨˋ",
+            "hanViet": "Khố",
+            "meaningVi": "Cái quần"
+          },
+          {
+            "char": "被",
+            "zhuyin": "ㄅㄟˋ",
+            "hanViet": "Bị",
+            "meaningVi": "Chăn / Mền"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 146,
+        "lessonNumber": 7,
+        "radical": "襾",
+        "variants": "覀",
+        "nameZh": "襾部",
+        "nameVi": "Bộ Á (Che đậy)",
+        "meaningVi": "Biểu thị vật đậy lên trên, hướng Tây",
+        "strokeCount": 6,
+        "hanViet": "Á",
+        "examples": [
+          {
+            "char": "西",
+            "zhuyin": "ㄒㄧ",
+            "hanViet": "Tây",
+            "meaningVi": "Phương Tây"
+          },
+          {
+            "char": "要",
+            "zhuyin": "ㄧㄠˋ",
+            "hanViet": "Yếu",
+            "meaningVi": "Cần / Muốn / Quan trọng"
+          },
+          {
+            "char": "覃",
+            "zhuyin": "ㄊㄢˊ",
+            "hanViet": "Đàm",
+            "meaningVi": "Sâu rộng / Lan tỏa"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 147,
+        "lessonNumber": 7,
+        "radical": "見",
+        "variants": "見",
+        "nameZh": "見部",
+        "nameVi": "Bộ Kiến (Nhìn thấy)",
+        "meaningVi": "Liên quan đến quan sát, gặp gỡ, ý kiến",
+        "strokeCount": 7,
+        "hanViet": "Kiến",
+        "examples": [
+          {
+            "char": "見",
+            "zhuyin": "ㄐㄧㄢˋ",
+            "hanViet": "Kiến",
+            "meaningVi": "Gặp / Thấy"
+          },
+          {
+            "char": "覺",
+            "zhuyin": "ㄐㄩㄝˊ",
+            "hanViet": "Giác",
+            "meaningVi": "Cảm thấy / Ngủ"
+          },
+          {
+            "char": "觀",
+            "zhuyin": "ㄍㄨㄢ",
+            "hanViet": "Quan",
+            "meaningVi": "Quan sát / Tham quan"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 148,
+        "lessonNumber": 7,
+        "radical": "角",
+        "variants": "角",
+        "nameZh": "角部",
+        "nameVi": "Bộ Giác (Sừng / Góc)",
+        "meaningVi": "Liên quan đến sừng động vật, góc cạnh, vai diễn",
+        "strokeCount": 7,
+        "hanViet": "Giác",
+        "examples": [
+          {
+            "char": "角",
+            "zhuyin": "ㄐㄧㄠˇ",
+            "hanViet": "Giác",
+            "meaningVi": "Góc / Sừng / Đồng xu"
+          },
+          {
+            "char": "解",
+            "zhuyin": "ㄐㄧㄝˇ",
+            "hanViet": "Giải",
+            "meaningVi": "Giải thích / Cởi bỏ"
+          },
+          {
+            "char": "觸",
+            "zhuyin": "ㄔㄨˋ",
+            "hanViet": "Xúc",
+            "meaningVi": "Chạm vào / Tiếp xúc"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 149,
+        "lessonNumber": 7,
+        "radical": "言",
+        "variants": "訁",
+        "nameZh": "言部",
+        "nameVi": "Bộ Ngôn (Lời nói)",
+        "meaningVi": "Liên quan đến ngôn ngữ, nói chuyện, lời hứa",
+        "strokeCount": 7,
+        "hanViet": "Ngôn",
+        "examples": [
+          {
+            "char": "說",
+            "zhuyin": "ㄕㄨㄛ",
+            "hanViet": "Thuyết",
+            "meaningVi": "Nói"
+          },
+          {
+            "char": "話",
+            "zhuyin": "ㄏㄨㄚˋ",
+            "hanViet": "Thoại",
+            "meaningVi": "Lời nói"
+          },
+          {
+            "char": "謝",
+            "zhuyin": "ㄒㄧㄝˋ",
+            "hanViet": "Tạ",
+            "meaningVi": "Cảm ơn"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 150,
+        "lessonNumber": 7,
+        "radical": "谷",
+        "variants": "谷",
+        "nameZh": "谷部",
+        "nameVi": "Bộ Cốc (Thung lũng)",
+        "meaningVi": "Liên quan đến khe núi, thung lũng, khoảng trống",
+        "strokeCount": 7,
+        "hanViet": "Cốc",
+        "examples": [
+          {
+            "char": "谷",
+            "zhuyin": "ㄍㄨˇ",
+            "hanViet": "Cốc",
+            "meaningVi": "Thung lũng"
+          },
+          {
+            "char": "豁",
+            "zhuyin": "ㄏㄨㄛˋ",
+            "hanViet": "Khoát",
+            "meaningVi": "Rộng mở / Miễn trừ"
+          },
+          {
+            "char": "谿",
+            "zhuyin": "ㄒㄧ",
+            "hanViet": "Khê",
+            "meaningVi": "Khe suối"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 151,
+        "lessonNumber": 7,
+        "radical": "豆",
+        "variants": "豆",
+        "nameZh": "豆部",
+        "nameVi": "Bộ Đậu (Hạt đậu / Đồ tế)",
+        "meaningVi": "Liên quan đến cây đậu, chén cao chân cổ",
+        "strokeCount": 7,
+        "hanViet": "Đậu",
+        "examples": [
+          {
+            "char": "豆",
+            "zhuyin": "ㄉㄡˋ",
+            "hanViet": "Đậu",
+            "meaningVi": "Hạt đậu"
+          },
+          {
+            "char": "豐",
+            "zhuyin": "ㄈㄥ",
+            "hanViet": "Phong",
+            "meaningVi": "Phong phú / Dồi dào"
+          },
+          {
+            "char": "豎",
+            "zhuyin": "ㄕㄨˋ",
+            "hanViet": "Thụ",
+            "meaningVi": "Dựng thẳng đứng"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 152,
+        "lessonNumber": 7,
+        "radical": "豕",
+        "variants": "豕",
+        "nameZh": "豕部",
+        "nameVi": "Bộ Thỉ (Con lợn)",
+        "meaningVi": "Liên quan đến loài lợn, rừng núi",
+        "strokeCount": 7,
+        "hanViet": "Thỉ",
+        "examples": [
+          {
+            "char": "象",
+            "zhuyin": "ㄒㄧㄤˋ",
+            "hanViet": "Tượng",
+            "meaningVi": "Con voi / Hình tượng"
+          },
+          {
+            "char": "豬",
+            "zhuyin": "ㄓㄨ",
+            "hanViet": "Trư",
+            "meaningVi": "Con lợn / Heo"
+          },
+          {
+            "char": "豪",
+            "zhuyin": "ㄏㄠˊ",
+            "hanViet": "Hào",
+            "meaningVi": "Hào phóng / Anh hùng"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 8,
+    "titleZh": "第八課 · 財貝車足與金門雨青",
+    "titleVi": "Bài 8 · Tiền bạc, Di chuyển & Kim Môn Vũ",
+    "subtitleVi": "Các bộ thủ 7–8 nét thiết yếu: Bối, Tẩu, Túc, Xa, Sước (辶), Kim, Môn, Vũ.",
+    "strokeRangeLabel": "7–8 畫",
+    "radicals": [
+      {
+        "kangxiNumber": 153,
+        "lessonNumber": 8,
+        "radical": "豸",
+        "variants": "豸",
+        "nameZh": "豸部",
+        "nameVi": "Bộ Trĩ (Thú ăn thịt)",
+        "meaningVi": "Liên quan đến loài thú mình dài như mèo, báo, chồn",
+        "strokeCount": 7,
+        "hanViet": "Trĩ",
+        "examples": [
+          {
+            "char": "貓",
+            "zhuyin": "ㄇㄠ",
+            "hanViet": "Miêu",
+            "meaningVi": "Con mèo"
+          },
+          {
+            "char": "貌",
+            "zhuyin": "ㄇㄠˋ",
+            "hanViet": "Mạo",
+            "meaningVi": "Diện mạo / Vẻ ngoài"
+          },
+          {
+            "char": "豹",
+            "zhuyin": "ㄅㄠˋ",
+            "hanViet": "Báo",
+            "meaningVi": "Con báo"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 154,
+        "lessonNumber": 8,
+        "radical": "貝",
+        "variants": "貝",
+        "nameZh": "貝部",
+        "nameVi": "Bộ Bối (Vỏ sò / Tiền bạc)",
+        "meaningVi": "Liên quan đến tiền tệ, giá trị, mua bán, tài sản",
+        "strokeCount": 7,
+        "hanViet": "Bối",
+        "examples": [
+          {
+            "char": "貴",
+            "zhuyin": "ㄍㄨㄟˋ",
+            "hanViet": "Quý",
+            "meaningVi": "Đắt / Quý giá"
+          },
+          {
+            "char": "買",
+            "zhuyin": "ㄇㄞˇ",
+            "hanViet": "Mãi",
+            "meaningVi": "Mua"
+          },
+          {
+            "char": "費",
+            "zhuyin": "ㄈㄟˋ",
+            "hanViet": "Phí",
+            "meaningVi": "Chi phí / Tốn"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 155,
+        "lessonNumber": 8,
+        "radical": "赤",
+        "variants": "赤",
+        "nameZh": "赤部",
+        "nameVi": "Bộ Xích (Màu đỏ rực)",
+        "meaningVi": "Liên quan đến màu đỏ tươi, trần trụi, chân thành",
+        "strokeCount": 7,
+        "hanViet": "Xích",
+        "examples": [
+          {
+            "char": "赤",
+            "zhuyin": "ㄔˋ",
+            "hanViet": "Xích",
+            "meaningVi": "Màu đỏ / Xích đạo"
+          },
+          {
+            "char": "赫",
+            "zhuyin": "ㄏㄜˋ",
+            "hanViet": "Hách",
+            "meaningVi": "Hiển hách / Rực rỡ"
+          },
+          {
+            "char": "赦",
+            "zhuyin": "ㄕㄜˋ",
+            "hanViet": "Xá",
+            "meaningVi": "Ân xá / Tha thứ"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 156,
+        "lessonNumber": 8,
+        "radical": "走",
+        "variants": "走",
+        "nameZh": "走部",
+        "nameVi": "Bộ Tẩu (Chạy / Đi)",
+        "meaningVi": "Liên quan đến bước đi, chạy nhảy, vượt qua",
+        "strokeCount": 7,
+        "hanViet": "Tẩu",
+        "examples": [
+          {
+            "char": "起",
+            "zhuyin": "ㄑㄧˇ",
+            "hanViet": "Khởi",
+            "meaningVi": "Đứng dậy / Bắt đầu"
+          },
+          {
+            "char": "超",
+            "zhuyin": "ㄔㄠ",
+            "hanViet": "Siêu",
+            "meaningVi": "Siêu / Vượt quá"
+          },
+          {
+            "char": "越",
+            "zhuyin": "ㄩㄝˋ",
+            "hanViet": "Việt",
+            "meaningVi": "Vượt qua / Việt Nam"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 157,
+        "lessonNumber": 8,
+        "radical": "足",
+        "variants": "⻊",
+        "nameZh": "足部",
+        "nameVi": "Bộ Túc (Bàn chân)",
+        "meaningVi": "Liên quan đến chân, bước đi, đá, nhảy",
+        "strokeCount": 7,
+        "hanViet": "Túc",
+        "examples": [
+          {
+            "char": "跑",
+            "zhuyin": "ㄆㄠˇ",
+            "hanViet": "Bào",
+            "meaningVi": "Chạy"
+          },
+          {
+            "char": "路",
+            "zhuyin": "ㄌㄨˋ",
+            "hanViet": "Lộ",
+            "meaningVi": "Con đường"
+          },
+          {
+            "char": "跳",
+            "zhuyin": "ㄊㄧㄠˋ",
+            "hanViet": "Khiêu",
+            "meaningVi": "Nhảy"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 158,
+        "lessonNumber": 8,
+        "radical": "身",
+        "variants": "身",
+        "nameZh": "身部",
+        "nameVi": "Bộ Thân (Thân thể)",
+        "meaningVi": "Liên quan đến cơ thể, vóc dáng, bản thân",
+        "strokeCount": 7,
+        "hanViet": "Thân",
+        "examples": [
+          {
+            "char": "身",
+            "zhuyin": "ㄕㄣ",
+            "hanViet": "Thân",
+            "meaningVi": "Cơ thể / Thân mình"
+          },
+          {
+            "char": "躺",
+            "zhuyin": "ㄊㄤˇ",
+            "hanViet": "Thảng",
+            "meaningVi": "Nằm dài"
+          },
+          {
+            "char": "躲",
+            "zhuyin": "ㄉㄨㄛˇ",
+            "hanViet": "Đóa",
+            "meaningVi": "Trốn / Né tránh"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 159,
+        "lessonNumber": 8,
+        "radical": "車",
+        "variants": "車",
+        "nameZh": "車部",
+        "nameVi": "Bộ Xa (Xe cộ)",
+        "meaningVi": "Liên quan đến xe cộ, bánh xe, vận chuyển",
+        "strokeCount": 7,
+        "hanViet": "Xa",
+        "examples": [
+          {
+            "char": "車",
+            "zhuyin": "ㄔㄜ",
+            "hanViet": "Xa",
+            "meaningVi": "Xe cộ"
+          },
+          {
+            "char": "輕",
+            "zhuyin": "ㄑㄧㄥ",
+            "hanViet": "Khinh",
+            "meaningVi": "Nhẹ"
+          },
+          {
+            "char": "轉",
+            "zhuyin": "ㄓㄨㄢˇ",
+            "hanViet": "Chuyển",
+            "meaningVi": "Xoay / Chuyển hướng"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 160,
+        "lessonNumber": 8,
+        "radical": "辛",
+        "variants": "辛",
+        "nameZh": "辛部",
+        "nameVi": "Bộ Tân (Cay / Vất vả)",
+        "meaningVi": "Liên quan đến vị cay, lao khổ, phân biệt",
+        "strokeCount": 7,
+        "hanViet": "Tân",
+        "examples": [
+          {
+            "char": "辣",
+            "zhuyin": "ㄌㄚˋ",
+            "hanViet": "Lạt",
+            "meaningVi": "Cay"
+          },
+          {
+            "char": "辦",
+            "zhuyin": "ㄅㄢˋ",
+            "hanViet": "Biện",
+            "meaningVi": "Làm / Giải quyết"
+          },
+          {
+            "char": "辭",
+            "zhuyin": "ㄘˊ",
+            "hanViet": "Từ",
+            "meaningVi": "Từ ngữ / Từ chức"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 161,
+        "lessonNumber": 8,
+        "radical": "辰",
+        "variants": "辰",
+        "nameZh": "辰部",
+        "nameVi": "Bộ Thần (Tháng năm / Nông nghiệp)",
+        "meaningVi": "Liên quan đến thời gian, sao Thần, nghề nông",
+        "strokeCount": 7,
+        "hanViet": "Thần",
+        "examples": [
+          {
+            "char": "農",
+            "zhuyin": "ㄋㄨㄥˊ",
+            "hanViet": "Nông",
+            "meaningVi": "Nông nghiệp"
+          },
+          {
+            "char": "辱",
+            "zhuyin": "ㄖㄨˇ",
+            "hanViet": "Nhục",
+            "meaningVi": "Sỉ nhục / Xấu hổ"
+          },
+          {
+            "char": "辰",
+            "zhuyin": "ㄔㄣˊ",
+            "hanViet": "Thần",
+            "meaningVi": "Giờ Thìn / Ngôi sao"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 162,
+        "lessonNumber": 8,
+        "radical": "辵",
+        "variants": "辶",
+        "nameZh": "辵部",
+        "nameVi": "Bộ Sước (Đi lại / Đường xá)",
+        "meaningVi": "Liên quan đến di chuyển, đi lại, khoảng cách",
+        "strokeCount": 7,
+        "hanViet": "Sước",
+        "examples": [
+          {
+            "char": "進",
+            "zhuyin": "ㄐㄧㄣˋ",
+            "hanViet": "Tiến",
+            "meaningVi": "Bước vào"
+          },
+          {
+            "char": "遠",
+            "zhuyin": "ㄩㄢˇ",
+            "hanViet": "Viễn",
+            "meaningVi": "Xa"
+          },
+          {
+            "char": "道",
+            "zhuyin": "ㄉㄠˋ",
+            "hanViet": "Đạo",
+            "meaningVi": "Con đường"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 163,
+        "lessonNumber": 8,
+        "radical": "邑",
+        "variants": "阝(右)",
+        "nameZh": "邑部",
+        "nameVi": "Bộ Ấp (Vùng đất / Đô thị)",
+        "meaningVi": "Khi ghép nằm bên PHẢI (阝), chỉ thành thị, làng xóm, địa danh",
+        "strokeCount": 7,
+        "hanViet": "Ấp",
+        "examples": [
+          {
+            "char": "都",
+            "zhuyin": "ㄉㄡ",
+            "hanViet": "Đô",
+            "meaningVi": "Đều (cả hai / tất cả)"
+          },
+          {
+            "char": "部",
+            "zhuyin": "ㄅㄨˋ",
+            "hanViet": "Bộ",
+            "meaningVi": "Bộ phận / Phần"
+          },
+          {
+            "char": "鄉",
+            "zhuyin": "ㄒㄧㄤ",
+            "hanViet": "Hương",
+            "meaningVi": "Quê hương"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 164,
+        "lessonNumber": 8,
+        "radical": "酉",
+        "variants": "酉",
+        "nameZh": "酉部",
+        "nameVi": "Bộ Dậu (Bình rượu)",
+        "meaningVi": "Liên quan đến rượu, men ủ, vị chua, y dược",
+        "strokeCount": 7,
+        "hanViet": "Dậu",
+        "examples": [
+          {
+            "char": "酒",
+            "zhuyin": "ㄐㄧㄡˇ",
+            "hanViet": "Tửu",
+            "meaningVi": "Rượu"
+          },
+          {
+            "char": "醫",
+            "zhuyin": "ㄧ",
+            "hanViet": "Y",
+            "meaningVi": "Y học / Bác sĩ"
+          },
+          {
+            "char": "酸",
+            "zhuyin": "ㄙㄨㄢ",
+            "hanViet": "Toan",
+            "meaningVi": "Chua / Axit"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 165,
+        "lessonNumber": 8,
+        "radical": "釆",
+        "variants": "釆",
+        "nameZh": "釆部",
+        "nameVi": "Bộ Biện (Phân biệt)",
+        "meaningVi": "Biểu thị dấu chân thú giúp phân biệt rõ ràng",
+        "strokeCount": 7,
+        "hanViet": "Biện",
+        "examples": [
+          {
+            "char": "釋",
+            "zhuyin": "ㄕˋ",
+            "hanViet": "Thích",
+            "meaningVi": "Giải thích / Thả ra"
+          },
+          {
+            "char": "釉",
+            "zhuyin": "ㄧㄡˋ",
+            "hanViet": "Dứu",
+            "meaningVi": "Men gốm"
+          },
+          {
+            "char": "釆",
+            "zhuyin": "ㄅㄧㄢˋ",
+            "hanViet": "Biện",
+            "meaningVi": "Phân biệt rõ"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 166,
+        "lessonNumber": 8,
+        "radical": "里",
+        "variants": "里",
+        "nameZh": "里部",
+        "nameVi": "Bộ Lý (Làng xóm / Dặm)",
+        "meaningVi": "Liên quan đến làng mạc, khoảng cách, cân nặng",
+        "strokeCount": 7,
+        "hanViet": "Lý",
+        "examples": [
+          {
+            "char": "里",
+            "zhuyin": "ㄌㄧˇ",
+            "hanViet": "Lý",
+            "meaningVi": "Làng quê / Dặm"
+          },
+          {
+            "char": "重",
+            "zhuyin": "ㄓㄨㄥˋ",
+            "hanViet": "Trọng",
+            "meaningVi": "Nặng / Quan trọng"
+          },
+          {
+            "char": "量",
+            "zhuyin": "ㄌㄧㄤˊ",
+            "hanViet": "Lượng",
+            "meaningVi": "Đo lường / Số lượng"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 167,
+        "lessonNumber": 8,
+        "radical": "金",
+        "variants": "釒",
+        "nameZh": "金部",
+        "nameVi": "Bộ Kim (Vàng / Kim loại)",
+        "meaningVi": "Liên quan đến kim loại, tiền bạc, dụng cụ bằng sắt",
+        "strokeCount": 8,
+        "hanViet": "Kim",
+        "examples": [
+          {
+            "char": "錢",
+            "zhuyin": "ㄑㄧㄢˊ",
+            "hanViet": "Tiền",
+            "meaningVi": "Tiền"
+          },
+          {
+            "char": "銀",
+            "zhuyin": "ㄧㄣˊ",
+            "hanViet": "Ngân",
+            "meaningVi": "Bạc / Ngân hàng"
+          },
+          {
+            "char": "錯",
+            "zhuyin": "ㄘㄨㄛˋ",
+            "hanViet": "Thác",
+            "meaningVi": "Sai"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 168,
+        "lessonNumber": 8,
+        "radical": "長",
+        "variants": "镸",
+        "nameZh": "長部",
+        "nameVi": "Bộ Trường (Dài / Lớn lên)",
+        "meaningVi": "Biểu thị chiều dài, thời gian lâu hoặc người đứng đầu",
+        "strokeCount": 8,
+        "hanViet": "Trường",
+        "examples": [
+          {
+            "char": "長",
+            "zhuyin": "ㄔㄤˊ",
+            "hanViet": "Trường",
+            "meaningVi": "Dài / Trưởng thành"
+          },
+          {
+            "char": "長大",
+            "zhuyin": "ㄔㄤˊ ㄉㄚˋ",
+            "hanViet": "Trường đại",
+            "meaningVi": "Lớn lên"
+          },
+          {
+            "char": "班長",
+            "zhuyin": "ㄅㄢ ㄓㄤˇ",
+            "hanViet": "Ban trưởng",
+            "meaningVi": "Lớp trưởng"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 169,
+        "lessonNumber": 8,
+        "radical": "門",
+        "variants": "門",
+        "nameZh": "門部",
+        "nameVi": "Bộ Môn (Cổng / Cửa)",
+        "meaningVi": "Liên quan đến cửa, mở đóng, không gian",
+        "strokeCount": 8,
+        "hanViet": "Môn",
+        "examples": [
+          {
+            "char": "開",
+            "zhuyin": "ㄎㄞ",
+            "hanViet": "Khai",
+            "meaningVi": "Mở"
+          },
+          {
+            "char": "關",
+            "zhuyin": "ㄍㄨㄢ",
+            "hanViet": "Quan",
+            "meaningVi": "Đóng"
+          },
+          {
+            "char": "間",
+            "zhuyin": "ㄐㄧㄢ",
+            "hanViet": "Gian",
+            "meaningVi": "Khoảng / Giữa"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 170,
+        "lessonNumber": 8,
+        "radical": "阜",
+        "variants": "阝(左)",
+        "nameZh": "阜部",
+        "nameVi": "Bộ Phụ (Gò đất / Bậc thang)",
+        "meaningVi": "Khi ghép nằm bên TRÁI (阝), chỉ đồi núi, bậc thang, phòng tuyến",
+        "strokeCount": 8,
+        "hanViet": "Phụ",
+        "examples": [
+          {
+            "char": "院",
+            "zhuyin": "ㄩㄢˋ",
+            "hanViet": "Viện",
+            "meaningVi": "Bệnh viện / Sân"
+          },
+          {
+            "char": "隊",
+            "zhuyin": "ㄉㄨㄟˋ",
+            "hanViet": "Đội",
+            "meaningVi": "Đội ngũ / Xếp hàng"
+          },
+          {
+            "char": "陰",
+            "zhuyin": "ㄧㄣ",
+            "hanViet": "Âm",
+            "meaningVi": "Âm u / Bóng râm"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 171,
+        "lessonNumber": 8,
+        "radical": "隶",
+        "variants": "隶",
+        "nameZh": "隶部",
+        "nameVi": "Bộ Đãi (Theo kịp / Phụ thuộc)",
+        "meaningVi": "Biểu thị bàn tay nắm lấy đuôi, kịp thời hoặc lệ thuộc",
+        "strokeCount": 8,
+        "hanViet": "Đãi",
+        "examples": [
+          {
+            "char": "隸",
+            "zhuyin": "ㄌㄧˋ",
+            "hanViet": "Lệ",
+            "meaningVi": "Thuộc về / Chữ Lệ"
+          },
+          {
+            "char": "隶",
+            "zhuyin": "ㄉㄞˋ",
+            "hanViet": "Đãi",
+            "meaningVi": "Theo kịp (chữ cổ)"
+          },
+          {
+            "char": "隷",
+            "zhuyin": "ㄌㄧˋ",
+            "hanViet": "Lệ",
+            "meaningVi": "Nô lệ / Phụ thuộc"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 172,
+        "lessonNumber": 8,
+        "radical": "隹",
+        "variants": "隹",
+        "nameZh": "隹部",
+        "nameVi": "Bộ Chuy (Chim đuôi ngắn)",
+        "meaningVi": "Liên quan đến các loài chim nhỏ",
+        "strokeCount": 8,
+        "hanViet": "Chuy",
+        "examples": [
+          {
+            "char": "難",
+            "zhuyin": "ㄋㄢˊ",
+            "hanViet": "Nan",
+            "meaningVi": "Khó khăn"
+          },
+          {
+            "char": "離",
+            "zhuyin": "ㄌㄧˊ",
+            "hanViet": "Ly",
+            "meaningVi": "Rời xa"
+          },
+          {
+            "char": "雙",
+            "zhuyin": "ㄕㄨㄤ",
+            "hanViet": "Song",
+            "meaningVi": "Đôi / Cặp"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 173,
+        "lessonNumber": 8,
+        "radical": "雨",
+        "variants": "雨",
+        "nameZh": "雨部",
+        "nameVi": "Bộ Vũ (Mưa / Thời tiết)",
+        "meaningVi": "Liên quan đến mưa, tuyết, mây, hiện tượng thời tiết",
+        "strokeCount": 8,
+        "hanViet": "Vũ",
+        "examples": [
+          {
+            "char": "雪",
+            "zhuyin": "ㄒㄩㄝˇ",
+            "hanViet": "Tuyết",
+            "meaningVi": "Tuyết"
+          },
+          {
+            "char": "雲",
+            "zhuyin": "ㄩㄣˊ",
+            "hanViet": "Vân",
+            "meaningVi": "Mây"
+          },
+          {
+            "char": "電",
+            "zhuyin": "ㄉㄧㄢˋ",
+            "hanViet": "Điện",
+            "meaningVi": "Điện / Chớp"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 174,
+        "lessonNumber": 8,
+        "radical": "青",
+        "variants": "靑",
+        "nameZh": "青部",
+        "nameVi": "Bộ Thanh (Màu xanh)",
+        "meaningVi": "Liên quan đến màu xanh lục, xanh lam, tuổi trẻ",
+        "strokeCount": 8,
+        "hanViet": "Thanh",
+        "examples": [
+          {
+            "char": "青",
+            "zhuyin": "ㄑㄧㄥ",
+            "hanViet": "Thanh",
+            "meaningVi": "Màu xanh / Thanh niên"
+          },
+          {
+            "char": "靜",
+            "zhuyin": "ㄐㄧㄥˋ",
+            "hanViet": "Tĩnh",
+            "meaningVi": "Yên tĩnh"
+          },
+          {
+            "char": "靛",
+            "zhuyin": "ㄉㄧㄢˋ",
+            "hanViet": "Điện",
+            "meaningVi": "Màu chàm"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 9,
+    "titleZh": "第九課 · 頁風飲食與馬骨鬼高",
+    "titleVi": "Bài 9 · Đầu mặt, Ẩm thực, Ngựa & Âm thanh",
+    "subtitleVi": "Các bộ thủ 8–10 nét: Diện, Âm, Hiệt, Phong, Thực, Mã, Cốt, Quỷ.",
+    "strokeRangeLabel": "8–10 畫",
+    "radicals": [
+      {
+        "kangxiNumber": 175,
+        "lessonNumber": 9,
+        "radical": "非",
+        "variants": "非",
+        "nameZh": "非部",
+        "nameVi": "Bộ Phi (Không phải / Sai)",
+        "meaningVi": "Biểu thị đôi cánh hướng ngược nhau, phủ định",
+        "strokeCount": 8,
+        "hanViet": "Phi",
+        "examples": [
+          {
+            "char": "非",
+            "zhuyin": "ㄈㄟ",
+            "hanViet": "Phi",
+            "meaningVi": "Không phải / Phi thường"
+          },
+          {
+            "char": "靠",
+            "zhuyin": "ㄎㄠˋ",
+            "hanViet": "Kháo",
+            "meaningVi": "Tựa vào / Dựa vào"
+          },
+          {
+            "char": "靡",
+            "zhuyin": "ㄇㄧˊ",
+            "hanViet": "Mỹ",
+            "meaningVi": "Lãng phí / Ngả rạp"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 176,
+        "lessonNumber": 9,
+        "radical": "面",
+        "variants": "面",
+        "nameZh": "面部",
+        "nameVi": "Bộ Diện (Khuôn mặt / Bề mặt)",
+        "meaningVi": "Liên quan đến mặt mũi, bề mặt, phương diện",
+        "strokeCount": 9,
+        "hanViet": "Diện",
+        "examples": [
+          {
+            "char": "面",
+            "zhuyin": "ㄇㄧㄢˋ",
+            "hanViet": "Diện",
+            "meaningVi": "Mặt / Bề mặt / Phía"
+          },
+          {
+            "char": "靦",
+            "zhuyin": "ㄊㄧㄢˇ",
+            "hanViet": "Thiển",
+            "meaningVi": "Ngượng ngùng / E thẹn"
+          },
+          {
+            "char": "靨",
+            "zhuyin": "ㄧㄝˋ",
+            "hanViet": "Yếp",
+            "meaningVi": "Lúm đồng tiền"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 177,
+        "lessonNumber": 9,
+        "radical": "革",
+        "variants": "革",
+        "nameZh": "革部",
+        "nameVi": "Bộ Cách (Da thuộc / Thay đổi)",
+        "meaningVi": "Liên quan đến đồ da, giày dép, cải cách",
+        "strokeCount": 9,
+        "hanViet": "Cách",
+        "examples": [
+          {
+            "char": "鞋",
+            "zhuyin": "ㄒㄧㄝˊ",
+            "hanViet": "Hài",
+            "meaningVi": "Giày"
+          },
+          {
+            "char": "革",
+            "zhuyin": "ㄍㄜˊ",
+            "hanViet": "Cách",
+            "meaningVi": "Da thuộc / Cải cách"
+          },
+          {
+            "char": "鞭",
+            "zhuyin": "ㄅㄧㄢ",
+            "hanViet": "Tiên",
+            "meaningVi": "Cái roi / Pháo"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 178,
+        "lessonNumber": 9,
+        "radical": "韋",
+        "variants": "韋",
+        "nameZh": "韋部",
+        "nameVi": "Bộ Vi (Da mềm)",
+        "meaningVi": "Liên quan đến da thuộc mềm, bao quanh",
+        "strokeCount": 9,
+        "hanViet": "Vi",
+        "examples": [
+          {
+            "char": "韓",
+            "zhuyin": "ㄏㄢˊ",
+            "hanViet": "Hàn",
+            "meaningVi": "Hàn Quốc / Họ Hàn"
+          },
+          {
+            "char": "韌",
+            "zhuyin": "ㄖㄣˋ",
+            "hanViet": "Nhận",
+            "meaningVi": "Dẻo dai / Bền bỉ"
+          },
+          {
+            "char": "韜",
+            "zhuyin": "ㄊㄠ",
+            "hanViet": "Thao",
+            "meaningVi": "Bao kiếm / Mưu lược"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 179,
+        "lessonNumber": 9,
+        "radical": "韭",
+        "variants": "韭",
+        "nameZh": "韭部",
+        "nameVi": "Bộ Cửu (Cây hẹ)",
+        "meaningVi": "Biểu thị cây rau hẹ mọc trên mặt đất",
+        "strokeCount": 9,
+        "hanViet": "Cửu",
+        "examples": [
+          {
+            "char": "韭",
+            "zhuyin": "ㄐㄧㄡˇ",
+            "hanViet": "Cửu",
+            "meaningVi": "Rau hẹ"
+          },
+          {
+            "char": "韭菜",
+            "zhuyin": "ㄐㄧㄡˇ ㄘㄞˋ",
+            "hanViet": "Cửu thái",
+            "meaningVi": "Rau hẹ (món ăn)"
+          },
+          {
+            "char": "韲",
+            "zhuyin": "ㄐㄧ",
+            "hanViet": "Tê",
+            "meaningVi": "Gừng hẹ giã nhỏ"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 180,
+        "lessonNumber": 9,
+        "radical": "音",
+        "variants": "音",
+        "nameZh": "音部",
+        "nameVi": "Bộ Âm (Âm thanh)",
+        "meaningVi": "Liên quan đến tiếng động, âm nhạc, giai điệu",
+        "strokeCount": 9,
+        "hanViet": "Âm",
+        "examples": [
+          {
+            "char": "音",
+            "zhuyin": "ㄧㄣ",
+            "hanViet": "Âm",
+            "meaningVi": "Âm thanh"
+          },
+          {
+            "char": "響",
+            "zhuyin": "ㄒㄧㄤˇ",
+            "hanViet": "Hưởng",
+            "meaningVi": "Vang lên / Âm vang"
+          },
+          {
+            "char": "韻",
+            "zhuyin": "ㄩㄣˋ",
+            "hanViet": "Vận",
+            "meaningVi": "Vần điệu / Phong vận"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 181,
+        "lessonNumber": 9,
+        "radical": "頁",
+        "variants": "頁",
+        "nameZh": "頁部",
+        "nameVi": "Bộ Hiệt (Đầu người / Trang giấy)",
+        "meaningVi": "Liên quan đến phần đầu, cổ, mặt và trang sách",
+        "strokeCount": 9,
+        "hanViet": "Hiệt",
+        "examples": [
+          {
+            "char": "頭",
+            "zhuyin": "ㄊㄡˊ",
+            "hanViet": "Đầu",
+            "meaningVi": "Cái đầu"
+          },
+          {
+            "char": "題",
+            "zhuyin": "ㄊㄧˊ",
+            "hanViet": "Đề",
+            "meaningVi": "Câu hỏi / Đề mục"
+          },
+          {
+            "char": "類",
+            "zhuyin": "ㄌㄟˋ",
+            "hanViet": "Loại",
+            "meaningVi": "Loại / Phân loại"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 182,
+        "lessonNumber": 9,
+        "radical": "風",
+        "variants": "風",
+        "nameZh": "風部",
+        "nameVi": "Bộ Phong (Gió)",
+        "meaningVi": "Liên quan đến gió bão, phong cảnh, phong cách",
+        "strokeCount": 9,
+        "hanViet": "Phong",
+        "examples": [
+          {
+            "char": "風",
+            "zhuyin": "ㄈㄥ",
+            "hanViet": "Phong",
+            "meaningVi": "Gió"
+          },
+          {
+            "char": "颱",
+            "zhuyin": "ㄊㄞˊ",
+            "hanViet": "Thai",
+            "meaningVi": "Bão (颱風)"
+          },
+          {
+            "char": "飄",
+            "zhuyin": "ㄆㄧㄠ",
+            "hanViet": "Phiêu",
+            "meaningVi": "Bay phấp phới"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 183,
+        "lessonNumber": 9,
+        "radical": "飛",
+        "variants": "飛",
+        "nameZh": "飛部",
+        "nameVi": "Bộ Phi (Bay lượn)",
+        "meaningVi": "Biểu thị đôi cánh chim dang rộng bay trên trời",
+        "strokeCount": 9,
+        "hanViet": "Phi",
+        "examples": [
+          {
+            "char": "飛",
+            "zhuyin": "ㄈㄟ",
+            "hanViet": "Phi",
+            "meaningVi": "Bay"
+          },
+          {
+            "char": "飛機",
+            "zhuyin": "ㄈㄟ ㄐㄧ",
+            "hanViet": "Phi cơ",
+            "meaningVi": "Máy bay"
+          },
+          {
+            "char": "飜",
+            "zhuyin": "ㄈㄢ",
+            "hanViet": "Phiên",
+            "meaningVi": "Lật tung / Bay lượn"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 184,
+        "lessonNumber": 9,
+        "radical": "食",
+        "variants": "飠",
+        "nameZh": "食部",
+        "nameVi": "Bộ Thực (Thức ăn)",
+        "meaningVi": "Liên quan đến đồ ăn, bữa ăn, cảm giác đói no",
+        "strokeCount": 9,
+        "hanViet": "Thực",
+        "examples": [
+          {
+            "char": "飯",
+            "zhuyin": "ㄈㄢˋ",
+            "hanViet": "Phạn",
+            "meaningVi": "Cơm"
+          },
+          {
+            "char": "飲",
+            "zhuyin": "ㄧㄣˇ",
+            "hanViet": "Ẩm",
+            "meaningVi": "Đồ uống"
+          },
+          {
+            "char": "餓",
+            "zhuyin": "ㄜˋ",
+            "hanViet": "Ngạ",
+            "meaningVi": "Đói"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 185,
+        "lessonNumber": 9,
+        "radical": "首",
+        "variants": "首",
+        "nameZh": "首部",
+        "nameVi": "Bộ Thủ (Cái đầu / Đứng đầu)",
+        "meaningVi": "Liên quan đến đầu, mở đầu, đứng đầu",
+        "strokeCount": 9,
+        "hanViet": "Thủ",
+        "examples": [
+          {
+            "char": "首",
+            "zhuyin": "ㄕㄡˇ",
+            "hanViet": "Thủ",
+            "meaningVi": "Đầu tiên / Thủ đô"
+          },
+          {
+            "char": "馗",
+            "zhuyin": "ㄎㄨㄟˊ",
+            "hanViet": "Quỳ",
+            "meaningVi": "Đường lớn (Chung Quỳ)"
+          },
+          {
+            "char": "馘",
+            "zhuyin": "ㄍㄨㄛˊ",
+            "hanViet": "Quắc",
+            "meaningVi": "Cắt tai (từ cổ)"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 186,
+        "lessonNumber": 9,
+        "radical": "香",
+        "variants": "香",
+        "nameZh": "香部",
+        "nameVi": "Bộ Hương (Mùi thơm)",
+        "meaningVi": "Liên quan đến hương thơm, hoa cỏ thơm ngát",
+        "strokeCount": 9,
+        "hanViet": "Hương",
+        "examples": [
+          {
+            "char": "香",
+            "zhuyin": "ㄒㄧㄤ",
+            "hanViet": "Hương",
+            "meaningVi": "Thơm"
+          },
+          {
+            "char": "馨",
+            "zhuyin": "ㄒㄧㄣ",
+            "hanViet": "Hinh",
+            "meaningVi": "Thơm ngát / Ấm áp"
+          },
+          {
+            "char": "馥",
+            "zhuyin": "ㄈㄨˋ",
+            "hanViet": "Phức",
+            "meaningVi": "Mùi thơm nồng nàn"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 187,
+        "lessonNumber": 9,
+        "radical": "馬",
+        "variants": "馬",
+        "nameZh": "馬部",
+        "nameVi": "Bộ Mã (Ngựa)",
+        "meaningVi": "Liên quan đến ngựa, xe cộ, chạy nhảy",
+        "strokeCount": 10,
+        "hanViet": "Mã",
+        "examples": [
+          {
+            "char": "騎",
+            "zhuyin": "ㄑㄧˊ",
+            "hanViet": "Kỵ",
+            "meaningVi": "Cưỡi / Đi xe"
+          },
+          {
+            "char": "驗",
+            "zhuyin": "ㄧㄢˋ",
+            "hanViet": "Nghiệm",
+            "meaningVi": "Kiểm tra"
+          },
+          {
+            "char": "驚",
+            "zhuyin": "ㄐㄧㄥ",
+            "hanViet": "Kinh",
+            "meaningVi": "Kinh ngạc"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 188,
+        "lessonNumber": 9,
+        "radical": "骨",
+        "variants": "骨",
+        "nameZh": "骨部",
+        "nameVi": "Bộ Cốt (Xương)",
+        "meaningVi": "Liên quan đến xương cốt, thân thể, khí chất",
+        "strokeCount": 9,
+        "hanViet": "Cốt",
+        "examples": [
+          {
+            "char": "體",
+            "zhuyin": "ㄊㄧˇ",
+            "hanViet": "Thể",
+            "meaningVi": "Cơ thể / Thể dục"
+          },
+          {
+            "char": "骨",
+            "zhuyin": "ㄍㄨˇ",
+            "hanViet": "Cốt",
+            "meaningVi": "Xương"
+          },
+          {
+            "char": "髓",
+            "zhuyin": "ㄙㄨㄟˇ",
+            "hanViet": "Tủy",
+            "meaningVi": "Tủy xương / Tinh túy"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 189,
+        "lessonNumber": 9,
+        "radical": "高",
+        "variants": "高",
+        "nameZh": "高部",
+        "nameVi": "Bộ Cao (Cao lớn)",
+        "meaningVi": "Biểu thị lầu cao, chiều cao, mức độ cao",
+        "strokeCount": 10,
+        "hanViet": "Cao",
+        "examples": [
+          {
+            "char": "高",
+            "zhuyin": "ㄍㄠ",
+            "hanViet": "Cao",
+            "meaningVi": "Cao"
+          },
+          {
+            "char": "高興",
+            "zhuyin": "ㄍㄠ ㄒㄧㄥˋ",
+            "hanViet": "Cao hứng",
+            "meaningVi": "Vui vẻ"
+          },
+          {
+            "char": "高山",
+            "zhuyin": "ㄍㄠ ㄕㄢ",
+            "hanViet": "Cao sơn",
+            "meaningVi": "Núi cao"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 190,
+        "lessonNumber": 9,
+        "radical": "髟",
+        "variants": "髟",
+        "nameZh": "髟部",
+        "nameVi": "Bộ Bưu (Tóc dài)",
+        "meaningVi": "Liên quan đến tóc, râu, lông bờm",
+        "strokeCount": 10,
+        "hanViet": "Bưu",
+        "examples": [
+          {
+            "char": "髮",
+            "zhuyin": "ㄈㄚˇ",
+            "hanViet": "Phát",
+            "meaningVi": "Mái tóc"
+          },
+          {
+            "char": "鬆",
+            "zhuyin": "ㄙㄨㄥ",
+            "hanViet": "Tùng",
+            "meaningVi": "Lỏng lẻo / Thư giãn"
+          },
+          {
+            "char": "鬍",
+            "zhuyin": "ㄏㄨˊ",
+            "hanViet": "Hồ",
+            "meaningVi": "Bộ râu"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 191,
+        "lessonNumber": 9,
+        "radical": "鬥",
+        "variants": "鬥",
+        "nameZh": "鬥部",
+        "nameVi": "Bộ Đấu (Đánh nhau / Thi đấu)",
+        "meaningVi": "Liên quan đến giao tranh, thi thố, ồn ào",
+        "strokeCount": 10,
+        "hanViet": "Đấu",
+        "examples": [
+          {
+            "char": "鬧",
+            "zhuyin": "ㄋㄠˋ",
+            "hanViet": "Náo",
+            "meaningVi": "Ồn ào / Náo nhiệt"
+          },
+          {
+            "char": "鬥",
+            "zhuyin": "ㄉㄡˋ",
+            "hanViet": "Đấu",
+            "meaningVi": "Chiến đấu / Thi đấu"
+          },
+          {
+            "char": "鬨",
+            "zhuyin": "ㄏㄨㄥˋ",
+            "hanViet": "Hống",
+            "meaningVi": "Hò hét / Náo loạn"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 192,
+        "lessonNumber": 9,
+        "radical": "鬯",
+        "variants": "鬯",
+        "nameZh": "鬯部",
+        "nameVi": "Bộ Sưởng (Rượu thơm tế thần)",
+        "meaningVi": "Biểu thị bình rượu thơm cúng tế, cây cối rậm rạp",
+        "strokeCount": 10,
+        "hanViet": "Sưởng",
+        "examples": [
+          {
+            "char": "鬱",
+            "zhuyin": "ㄩˋ",
+            "hanViet": "Uất",
+            "meaningVi": "U uất / Rậm rạp"
+          },
+          {
+            "char": "鬯",
+            "zhuyin": "ㄔㄤˋ",
+            "hanViet": "Sưởng",
+            "meaningVi": "Rượu nếp thơm tế lễ"
+          },
+          {
+            "char": "鬰",
+            "zhuyin": "ㄩˋ",
+            "hanViet": "Uất",
+            "meaningVi": "Sum suê (dị thể)"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 193,
+        "lessonNumber": 9,
+        "radical": "鬲",
+        "variants": "鬲",
+        "nameZh": "鬲部",
+        "nameVi": "Bộ Cách (Cái vạc ba chân)",
+        "meaningVi": "Biểu thị chiếc vạc, nồi ba chân cổ xưa",
+        "strokeCount": 10,
+        "hanViet": "Cách",
+        "examples": [
+          {
+            "char": "鬲",
+            "zhuyin": "ㄌㄧˋ",
+            "hanViet": "Lịch",
+            "meaningVi": "Cái vạc ba chân"
+          },
+          {
+            "char": "鬻",
+            "zhuyin": "ㄩˋ",
+            "hanViet": "Chúc",
+            "meaningVi": "Bán / Nuôi dưỡng"
+          },
+          {
+            "char": "鬴",
+            "zhuyin": "ㄈㄨˇ",
+            "hanViet": "Phủ",
+            "meaningVi": "Cái nồi lớn"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 194,
+        "lessonNumber": 9,
+        "radical": "鬼",
+        "variants": "鬼",
+        "nameZh": "鬼部",
+        "nameVi": "Bộ Quỷ (Ma quỷ / Linh hồn)",
+        "meaningVi": "Liên quan đến linh hồn, thần bí, mê hoặc",
+        "strokeCount": 9,
+        "hanViet": "Quỷ",
+        "examples": [
+          {
+            "char": "鬼",
+            "zhuyin": "ㄍㄨㄟˇ",
+            "hanViet": "Quỷ",
+            "meaningVi": "Con ma / Quỷ"
+          },
+          {
+            "char": "魔",
+            "zhuyin": "ㄇㄛˊ",
+            "hanViet": "Ma",
+            "meaningVi": "Ma quỷ / Phép thuật"
+          },
+          {
+            "char": "魂",
+            "zhuyin": "ㄏㄨㄣˊ",
+            "hanViet": "Hồn",
+            "meaningVi": "Linh hồn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "lessonNumber": 10,
+    "titleZh": "第十課 · 魚鳥鹿麥與高階典籍部首",
+    "titleVi": "Bài 10 · Ngư Điểu & Bộ thủ kinh điển",
+    "subtitleVi": "Hoàn thiện trọn bộ 214 bộ thủ Khang Hy với các bộ 11–18 nét: Ngư, Điểu, Lộc, Mạch, Long, Quy...",
+    "strokeRangeLabel": "11–18 畫",
+    "radicals": [
+      {
+        "kangxiNumber": 195,
+        "lessonNumber": 10,
+        "radical": "魚",
+        "variants": "魚",
+        "nameZh": "魚部",
+        "nameVi": "Bộ Ngư (Cá)",
+        "meaningVi": "Liên quan đến cá và các loài thủy sinh",
+        "strokeCount": 11,
+        "hanViet": "Ngư",
+        "examples": [
+          {
+            "char": "鮮",
+            "zhuyin": "ㄒㄧㄢ",
+            "hanViet": "Tiên",
+            "meaningVi": "Tươi ngon"
+          },
+          {
+            "char": "鯉",
+            "zhuyin": "ㄌㄧˇ",
+            "hanViet": "Lý",
+            "meaningVi": "Cá chép"
+          },
+          {
+            "char": "鯨",
+            "zhuyin": "ㄐㄧㄥ",
+            "hanViet": "Kình",
+            "meaningVi": "Cá voi"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 196,
+        "lessonNumber": 10,
+        "radical": "鳥",
+        "variants": "鳥",
+        "nameZh": "鳥部",
+        "nameVi": "Bộ Điểu (Chim)",
+        "meaningVi": "Liên quan đến các loài chim chóc, gia cầm",
+        "strokeCount": 11,
+        "hanViet": "Điểu",
+        "examples": [
+          {
+            "char": "鳥",
+            "zhuyin": "ㄋㄧㄠˇ",
+            "hanViet": "Điểu",
+            "meaningVi": "Con chim"
+          },
+          {
+            "char": "鴨",
+            "zhuyin": "ㄧㄚ",
+            "hanViet": "Áp",
+            "meaningVi": "Con vịt"
+          },
+          {
+            "char": "鳳",
+            "zhuyin": "ㄈㄥˋ",
+            "hanViet": "Phượng",
+            "meaningVi": "Chim phượng"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 197,
+        "lessonNumber": 10,
+        "radical": "鹵",
+        "variants": "鹵",
+        "nameZh": "鹵部",
+        "nameVi": "Bộ Lỗ (Đất mặn / Muối)",
+        "meaningVi": "Liên quan đến muối mặn, đất kiềm, món kho (滷)",
+        "strokeCount": 11,
+        "hanViet": "Lỗ",
+        "examples": [
+          {
+            "char": "鹽",
+            "zhuyin": "ㄧㄢˊ",
+            "hanViet": "Diêm",
+            "meaningVi": "Muối"
+          },
+          {
+            "char": "鹹",
+            "zhuyin": "ㄒㄧㄢˊ",
+            "hanViet": "Hàm",
+            "meaningVi": "Vị mặn"
+          },
+          {
+            "char": "鹼",
+            "zhuyin": "ㄐㄧㄢˇ",
+            "hanViet": "Kiềm",
+            "meaningVi": "Chất kiềm / Xà phòng"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 198,
+        "lessonNumber": 10,
+        "radical": "鹿",
+        "variants": "鹿",
+        "nameZh": "鹿部",
+        "nameVi": "Bộ Lộc (Con hươu)",
+        "meaningVi": "Liên quan đến loài hươu nai, vẻ đẹp lộng lẫy",
+        "strokeCount": 11,
+        "hanViet": "Lộc",
+        "examples": [
+          {
+            "char": "鹿",
+            "zhuyin": "ㄌㄨˋ",
+            "hanViet": "Lộc",
+            "meaningVi": "Con hươu"
+          },
+          {
+            "char": "麗",
+            "zhuyin": "ㄌㄧˋ",
+            "hanViet": "Lệ",
+            "meaningVi": "Đẹp đẽ (美麗)"
+          },
+          {
+            "char": "麟",
+            "zhuyin": "ㄌㄧㄣˊ",
+            "hanViet": "Lân",
+            "meaningVi": "Kỳ lân"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 199,
+        "lessonNumber": 10,
+        "radical": "麥",
+        "variants": "麥",
+        "nameZh": "麥部",
+        "nameVi": "Bộ Mạch (Lúa mì / Lúa mạch)",
+        "meaningVi": "Liên quan đến lúa mì, bột mì, bánh mì",
+        "strokeCount": 11,
+        "hanViet": "Mạch",
+        "examples": [
+          {
+            "char": "麵",
+            "zhuyin": "ㄇㄧㄢˋ",
+            "hanViet": "Miến",
+            "meaningVi": "Sợi mì / Bột mì"
+          },
+          {
+            "char": "麥",
+            "zhuyin": "ㄇㄞˋ",
+            "hanViet": "Mạch",
+            "meaningVi": "Lúa mì / Yến mạch"
+          },
+          {
+            "char": "麩",
+            "zhuyin": "ㄈㄨ",
+            "hanViet": "Phu",
+            "meaningVi": "Cám lúa mì"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 200,
+        "lessonNumber": 10,
+        "radical": "麻",
+        "variants": "麻",
+        "nameZh": "麻部",
+        "nameVi": "Bộ Ma (Cây gai / Tê)",
+        "meaningVi": "Liên quan đến sợi gai, vị tê cay, phiền toái",
+        "strokeCount": 11,
+        "hanViet": "Ma",
+        "examples": [
+          {
+            "char": "麻",
+            "zhuyin": "ㄇㄚˊ",
+            "hanViet": "Ma",
+            "meaningVi": "Tê / Cây gai / Phiền"
+          },
+          {
+            "char": "麼",
+            "zhuyin": "ㄇㄜ˙",
+            "hanViet": "Ma",
+            "meaningVi": "Gì / Sao (怎麼)"
+          },
+          {
+            "char": "麾",
+            "zhuyin": "ㄏㄨㄟ",
+            "hanViet": "Huy",
+            "meaningVi": "Cờ hiệu chỉ huy"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 201,
+        "lessonNumber": 10,
+        "radical": "黃",
+        "variants": "黃",
+        "nameZh": "黃部",
+        "nameVi": "Bộ Hoàng (Màu vàng)",
+        "meaningVi": "Liên quan đến màu vàng, hoàng kim, hoàng hôn",
+        "strokeCount": 12,
+        "hanViet": "Hoàng",
+        "examples": [
+          {
+            "char": "黃",
+            "zhuyin": "ㄏㄨㄤˊ",
+            "hanViet": "Hoàng",
+            "meaningVi": "Màu vàng"
+          },
+          {
+            "char": "黌",
+            "zhuyin": "ㄏㄨㄥˊ",
+            "hanViet": "Hoành",
+            "meaningVi": "Trường học cổ"
+          },
+          {
+            "char": "黃色",
+            "zhuyin": "ㄏㄨㄤˊ ㄙㄜˋ",
+            "hanViet": "Hoàng sắc",
+            "meaningVi": "Màu vàng"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 202,
+        "lessonNumber": 10,
+        "radical": "黍",
+        "variants": "黍",
+        "nameZh": "黍部",
+        "nameVi": "Bộ Thử (Cây kê)",
+        "meaningVi": "Liên quan đến ngũ cốc nếp, chất kết dính",
+        "strokeCount": 12,
+        "hanViet": "Thử",
+        "examples": [
+          {
+            "char": "黏",
+            "zhuyin": "ㄋㄧㄢˊ",
+            "hanViet": "Niêm",
+            "meaningVi": "Dính / Bết"
+          },
+          {
+            "char": "黎",
+            "zhuyin": "ㄌㄧˊ",
+            "hanViet": "Lê",
+            "meaningVi": "Đen / Bình minh / Họ Lê"
+          },
+          {
+            "char": "黍",
+            "zhuyin": "ㄕㄨˇ",
+            "hanViet": "Thử",
+            "meaningVi": "Cây kê"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 203,
+        "lessonNumber": 10,
+        "radical": "黑",
+        "variants": "黑",
+        "nameZh": "黑部",
+        "nameVi": "Bộ Hắc (Màu đen)",
+        "meaningVi": "Liên quan đến màu đen, bóng tối, mực viết, chấm điểm",
+        "strokeCount": 12,
+        "hanViet": "Hắc",
+        "examples": [
+          {
+            "char": "黑",
+            "zhuyin": "ㄏㄟ",
+            "hanViet": "Hắc",
+            "meaningVi": "Màu đen"
+          },
+          {
+            "char": "點",
+            "zhuyin": "ㄉㄧㄢˇ",
+            "hanViet": "Điểm",
+            "meaningVi": "Chấm / Giờ / Điểm số"
+          },
+          {
+            "char": "墨",
+            "zhuyin": "ㄇㄛˋ",
+            "hanViet": "Mặc",
+            "meaningVi": "Mực tàu"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 204,
+        "lessonNumber": 10,
+        "radical": "黹",
+        "variants": "黹",
+        "nameZh": "黹部",
+        "nameVi": "Bộ Chỉ (Thêu thùa)",
+        "meaningVi": "Liên quan đến kim chỉ, hoa văn thêu trên áo lễ",
+        "strokeCount": 12,
+        "hanViet": "Chỉ",
+        "examples": [
+          {
+            "char": "黹",
+            "zhuyin": "ㄓˇ",
+            "hanViet": "Chỉ",
+            "meaningVi": "Nghề thêu thùa"
+          },
+          {
+            "char": "黼",
+            "zhuyin": "ㄈㄨˇ",
+            "hanViet": "Phủ",
+            "meaningVi": "Hoa văn thêu áo lễ"
+          },
+          {
+            "char": "黻",
+            "zhuyin": "ㄈㄨˊ",
+            "hanViet": "Phất",
+            "meaningVi": "Hoa văn hình rìu/á"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 205,
+        "lessonNumber": 10,
+        "radical": "黽",
+        "variants": "黽",
+        "nameZh": "黽部",
+        "nameVi": "Bộ Mãnh (Con ếch / Ba ba)",
+        "meaningVi": "Liên quan đến loài lưỡng cư, rùa biển, sự cố gắng",
+        "strokeCount": 13,
+        "hanViet": "Mãnh",
+        "examples": [
+          {
+            "char": "黿",
+            "zhuyin": "ㄩㄢˊ",
+            "hanViet": "Nguyên",
+            "meaningVi": "Rùa lớn / Giải"
+          },
+          {
+            "char": "鼇",
+            "zhuyin": "ㄠˊ",
+            "hanViet": "Ngao",
+            "meaningVi": "Rùa biển khổng lồ"
+          },
+          {
+            "char": "鼃",
+            "zhuyin": "ㄨㄚ",
+            "hanViet": "Oa",
+            "meaningVi": "Con ếch (chữ cổ)"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 206,
+        "lessonNumber": 10,
+        "radical": "鼎",
+        "variants": "鼎",
+        "nameZh": "鼎部",
+        "nameVi": "Bộ Đỉnh (Cái đỉnh đồng)",
+        "meaningVi": "Biểu thị cái đỉnh ba chân cổ đại, sự vững vàng",
+        "strokeCount": 12,
+        "hanViet": "Đỉnh",
+        "examples": [
+          {
+            "char": "鼎",
+            "zhuyin": "ㄉㄧㄥˇ",
+            "hanViet": "Đỉnh",
+            "meaningVi": "Cái đỉnh / Đỉnh cao"
+          },
+          {
+            "char": "鼐",
+            "zhuyin": "ㄋㄞˋ",
+            "hanViet": "Nãi",
+            "meaningVi": "Đỉnh lớn đốt hương"
+          },
+          {
+            "char": "鼏",
+            "zhuyin": "ㄇㄧˋ",
+            "hanViet": "Mịch",
+            "meaningVi": "Nắp đậy đỉnh"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 207,
+        "lessonNumber": 10,
+        "radical": "鼓",
+        "variants": "鼓",
+        "nameZh": "鼓部",
+        "nameVi": "Bộ Cổ (Cái trống)",
+        "meaningVi": "Liên quan đến cái trống, gõ nhịp, cổ vũ",
+        "strokeCount": 13,
+        "hanViet": "Cổ",
+        "examples": [
+          {
+            "char": "鼓",
+            "zhuyin": "ㄍㄨˇ",
+            "hanViet": "Cổ",
+            "meaningVi": "Cái trống / Cổ vũ"
+          },
+          {
+            "char": "鼕",
+            "zhuyin": "ㄉㄨㄥ",
+            "hanViet": "Đông",
+            "meaningVi": "Tiếng trống thùng thùng"
+          },
+          {
+            "char": "鼙",
+            "zhuyin": "ㄆㄧˊ",
+            "hanViet": "Bì",
+            "meaningVi": "Trống trận cưỡi ngựa"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 208,
+        "lessonNumber": 10,
+        "radical": "鼠",
+        "variants": "鼠",
+        "nameZh": "鼠部",
+        "nameVi": "Bộ Thử (Con chuột)",
+        "meaningVi": "Liên quan đến loài chuột và động vật gặm nhấm",
+        "strokeCount": 13,
+        "hanViet": "Thử",
+        "examples": [
+          {
+            "char": "鼠",
+            "zhuyin": "ㄕㄨˇ",
+            "hanViet": "Thử",
+            "meaningVi": "Con chuột"
+          },
+          {
+            "char": "鼬",
+            "zhuyin": "ㄧㄡˋ",
+            "hanViet": "Dứu",
+            "meaningVi": "Con chồn"
+          },
+          {
+            "char": "鼯",
+            "zhuyin": "ㄨˊ",
+            "hanViet": "Ngô",
+            "meaningVi": "Sóc bay"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 209,
+        "lessonNumber": 10,
+        "radical": "鼻",
+        "variants": "鼻",
+        "nameZh": "鼻部",
+        "nameVi": "Bộ Tỵ (Cái mũi)",
+        "meaningVi": "Liên quan đến mũi, khứu giác, hít thở",
+        "strokeCount": 14,
+        "hanViet": "Tỵ",
+        "examples": [
+          {
+            "char": "鼻",
+            "zhuyin": "ㄅㄧˊ",
+            "hanViet": "Tỵ",
+            "meaningVi": "Cái mũi"
+          },
+          {
+            "char": "鼾",
+            "zhuyin": "ㄏㄢ",
+            "hanViet": "Hãn",
+            "meaningVi": "Tiếng ngáy"
+          },
+          {
+            "char": "齁",
+            "zhuyin": "ㄏㄡ",
+            "hanViet": "Hâu",
+            "meaningVi": "Ngáy / Ngạt"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 210,
+        "lessonNumber": 10,
+        "radical": "齊",
+        "variants": "齊",
+        "nameZh": "齊部",
+        "nameVi": "Bộ Tề (Bằng nhau / Ngay ngắn)",
+        "meaningVi": "Liên quan đến sự đều đặn, chỉnh tề, ăn chay",
+        "strokeCount": 14,
+        "hanViet": "Tề",
+        "examples": [
+          {
+            "char": "齊",
+            "zhuyin": "ㄑㄧˊ",
+            "hanViet": "Tề",
+            "meaningVi": "Đều nhau / Ngay ngắn"
+          },
+          {
+            "char": "齋",
+            "zhuyin": "ㄓㄞ",
+            "hanViet": "Trai",
+            "meaningVi": "Ăn chay / Thư phòng"
+          },
+          {
+            "char": "齎",
+            "zhuyin": "ㄐㄧ",
+            "hanViet": "Tê",
+            "meaningVi": "Mang theo / Dâng tặng"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 211,
+        "lessonNumber": 10,
+        "radical": "齒",
+        "variants": "齒",
+        "nameZh": "齒部",
+        "nameVi": "Bộ Xỉ (Răng)",
+        "meaningVi": "Liên quan đến hàm răng, tuổi tác",
+        "strokeCount": 15,
+        "hanViet": "Xỉ",
+        "examples": [
+          {
+            "char": "齒",
+            "zhuyin": "ㄔˇ",
+            "hanViet": "Xỉ",
+            "meaningVi": "Răng"
+          },
+          {
+            "char": "齡",
+            "zhuyin": "ㄌㄧㄥˊ",
+            "hanViet": "Linh",
+            "meaningVi": "Tuổi tác"
+          },
+          {
+            "char": "齣",
+            "zhuyin": "ㄔㄨ",
+            "hanViet": "Xích",
+            "meaningVi": "Hồi / Vở kịch"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 212,
+        "lessonNumber": 10,
+        "radical": "龍",
+        "variants": "龍",
+        "nameZh": "龍部",
+        "nameVi": "Bộ Long (Con rồng)",
+        "meaningVi": "Liên quan đến rồng, sự cao quý, linh thiêng",
+        "strokeCount": 16,
+        "hanViet": "Long",
+        "examples": [
+          {
+            "char": "龍",
+            "zhuyin": "ㄌㄨㄥˊ",
+            "hanViet": "Long",
+            "meaningVi": "Con rồng"
+          },
+          {
+            "char": "龔",
+            "zhuyin": "ㄍㄨㄥ",
+            "hanViet": "Cung",
+            "meaningVi": "Cung kính / Họ Cung"
+          },
+          {
+            "char": "龕",
+            "zhuyin": "ㄎㄢ",
+            "hanViet": "Kham",
+            "meaningVi": "Khám thờ"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 213,
+        "lessonNumber": 10,
+        "radical": "龜",
+        "variants": "龜",
+        "nameZh": "龜部",
+        "nameVi": "Bộ Quy (Con rùa)",
+        "meaningVi": "Biểu thị con rùa, sự trường thọ",
+        "strokeCount": 18,
+        "hanViet": "Quy",
+        "examples": [
+          {
+            "char": "龜",
+            "zhuyin": "ㄍㄨㄟ",
+            "hanViet": "Quy",
+            "meaningVi": "Con rùa"
+          },
+          {
+            "char": "烏龜",
+            "zhuyin": "ㄨ ㄍㄨㄟ",
+            "hanViet": "Ô quy",
+            "meaningVi": "Con rùa"
+          },
+          {
+            "char": "龞",
+            "zhuyin": "ㄅㄧㄝ",
+            "hanViet": "Miết",
+            "meaningVi": "Con ba ba (chữ cổ)"
+          }
+        ]
+      },
+      {
+        "kangxiNumber": 214,
+        "lessonNumber": 10,
+        "radical": "龠",
+        "variants": "龠",
+        "nameZh": "龠部",
+        "nameVi": "Bộ Dược (Ống sáo cổ)",
+        "meaningVi": "Biểu thị nhạc cụ thổi nhiều ống, sự hòa hợp",
+        "strokeCount": 17,
+        "hanViet": "Dược",
+        "examples": [
+          {
+            "char": "龠",
+            "zhuyin": "ㄩㄝˋ",
+            "hanViet": "Dược",
+            "meaningVi": "Ống sáo cổ"
+          },
+          {
+            "char": "龢",
+            "zhuyin": "ㄏㄜˊ",
+            "hanViet": "Hòa",
+            "meaningVi": "Hòa hợp / Êm đềm"
+          },
+          {
+            "char": "龥",
+            "zhuyin": "ㄩˋ",
+            "hanViet": "Dụ",
+            "meaningVi": "Cầu xin / Kêu gọi"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "name": "HoaNgữ Đài",
+  "description": "Taiwan Traditional Chinese learning app for Vietnamese learners from Zhuyin to Elementary Grade 6, featuring Taiwan pronunciation and stroke order practice.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
