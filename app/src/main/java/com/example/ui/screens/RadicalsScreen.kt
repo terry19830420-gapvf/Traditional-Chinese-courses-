@@ -54,8 +54,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.data.PictographRadicalFamilyData
 import com.example.model.RadicalEntry
 import com.example.model.RadicalLesson
+import com.example.ui.components.PictographRadicalFamilyCard
 import com.example.ui.components.TtsIconButton
 import com.example.ui.components.TtsPillButton
 import com.example.ui.components.highlightBridgeText
@@ -464,6 +466,19 @@ fun RadicalsScreen(
                 }
             }
 
+            // Pictographic Radical Family Tree (我會認字) for 28 curated elementary radicals
+            val selectedFamily = PictographRadicalFamilyData.byRadical[selectedRadical.radical]
+            if (selectedFamily != null) {
+                item(key = "pictograph_${selectedFamily.radical}") {
+                    PictographRadicalFamilyCard(
+                        family = selectedFamily,
+                        activeUtteranceId = activeUtteranceId,
+                        onSpeakText = onSpeakText,
+                        utterancePrefix = "rad_fam"
+                    )
+                }
+            }
+
             // Search across all 214 radicals
             item {
                 OutlinedTextField(
@@ -508,6 +523,11 @@ fun RadicalsScreen(
                     text = sectionTitle,
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onBackground
+                )
+                Text(
+                    text = "✦ = có sơ đồ 象形部首家族 (28 bộ phổ biến) · chạm bộ thủ để xem ngay",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Spacer(modifier = Modifier.height(8.dp))
 
@@ -580,13 +600,30 @@ fun RadicalsScreen(
                                             .padding(top = 8.dp),
                                         horizontalAlignment = Alignment.CenterHorizontally
                                     ) {
-                                        Text(
-                                            text = entry.radical,
-                                            fontFamily = TraditionalChineseFontFamily,
-                                            fontSize = 26.sp,
-                                            fontWeight = FontWeight.Bold,
-                                            color = if (isSelected) MaterialTheme.colorScheme.onSecondary else MaterialTheme.colorScheme.onSurface
-                                        )
+                                        val hasPictograph = entry.radical in PictographRadicalFamilyData.byRadical
+                                        Row(
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(2.dp)
+                                        ) {
+                                            Text(
+                                                text = entry.radical,
+                                                fontFamily = TraditionalChineseFontFamily,
+                                                fontSize = 26.sp,
+                                                fontWeight = FontWeight.Bold,
+                                                color = if (isSelected) MaterialTheme.colorScheme.onSecondary else MaterialTheme.colorScheme.onSurface
+                                            )
+                                            if (hasPictograph) {
+                                                Text(
+                                                    text = "✦",
+                                                    fontSize = 9.sp,
+                                                    color = if (isSelected) {
+                                                        MaterialTheme.colorScheme.onSecondary.copy(alpha = 0.9f)
+                                                    } else {
+                                                        MaterialTheme.colorScheme.tertiary
+                                                    }
+                                                )
+                                            }
+                                        }
                                         Text(
                                             text = entry.hanViet,
                                             style = MaterialTheme.typography.labelSmall,

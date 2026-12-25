@@ -103,6 +103,40 @@ data class RadicalLesson(
     val radicals: List<RadicalEntry>
 )
 
+enum class PictographMotif {
+    RAINDROP,
+    WAVE,
+    FLAME,
+    LEAF,
+    SUN,
+    MOON,
+    MOUNTAIN,
+    SPEECH,
+    HEART,
+    ARCH,
+    BADGE
+}
+
+@Immutable
+data class RadicalFamilyChild(
+    val char: String,
+    val zhuyin: String,
+    val pictogram: String,
+    val meaningVi: String,
+    val wordExample: String = ""
+)
+
+@Immutable
+data class PictographRadicalFamily(
+    val radical: String,
+    val radicalZhuyin: String,
+    val variantHint: String,
+    val pictogram: String,
+    val motif: PictographMotif,
+    val originVi: String,
+    val children: List<RadicalFamilyChild>
+)
+
 @Immutable
 data class CharacterEntry(
     val char: String,
@@ -207,7 +241,8 @@ enum class QuizMode {
     LISTEN_AND_CHOOSE,
     MEANING_MATCH,
     VOCAB_CHALLENGE,
-    FILL_IN_BLANK
+    FILL_IN_BLANK,
+    LOOK_AND_CIRCLE
 }
 
 @Immutable
@@ -227,7 +262,29 @@ data class QuizQuestion(
 data class QuizOption(
     val id: String,
     val primaryText: String,
-    val secondaryText: String
+    val secondaryText: String,
+    val pictogram: String = "",
+    val wordZh: String = ""
+)
+
+@Immutable
+data class PictureChoice(
+    val id: String,
+    val pictogram: String,
+    val wordZh: String,
+    val zhuyin: String,
+    val meaningVi: String
+)
+
+@Immutable
+data class PictureMatchItem(
+    val id: String,
+    val lessonId: String,
+    val targetChar: String,
+    val targetZhuyin: String,
+    val correct: PictureChoice,
+    val distractor: PictureChoice,
+    val contrastNoteVi: String
 )
 
 @Immutable

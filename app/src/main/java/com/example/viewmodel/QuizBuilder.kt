@@ -3,8 +3,10 @@ package com.example.viewmodel
 import com.example.data.FillInBlankGrade1To3Data
 import com.example.data.FillInBlankGrade4To6Data
 import com.example.data.FillInBlankItem
+import com.example.data.PictureMatchGrade1To2Data
 import com.example.model.CharacterEntry
 import com.example.model.LessonEntry
+import com.example.model.PictureMatchItem
 import com.example.model.QuizMode
 import com.example.model.QuizOption
 import com.example.model.QuizQuestion
@@ -85,7 +87,17 @@ object QuizBuilder {
                         random = random
                     )
                 }
-                listenQs + meaningQs + vocabQs + fillQs
+                val pictureItems = PictureMatchGrade1To2Data.byLessonId[targetLesson.id].orEmpty()
+                val pictureQs = pictureItems.shuffled(random).take(2).mapIndexed { idx, item ->
+                    buildPictureMatchQuestion(
+                        id = "${targetLesson.id}_mix_pm_$idx",
+                        item = item,
+                        grade = grade,
+                        lessonNumber = lessonNumber,
+                        random = random
+                    )
+                }
+                listenQs + meaningQs + vocabQs + fillQs + pictureQs
             }
 
             QuizMode.LISTEN_AND_CHOOSE -> lessonChars.mapIndexed { idx, target ->
@@ -130,7 +142,51 @@ object QuizBuilder {
                     random = random
                 )
             }
+
+            QuizMode.LOOK_AND_CIRCLE -> {
+                val pictureItems = PictureMatchGrade1To2Data.byLessonId[targetLesson.id].orEmpty()
+                pictureItems.shuffled(random).mapIndexed { idx, item ->
+                    buildPictureMatchQuestion(
+                        id = "${targetLesson.id}_pm_$idx",
+                        item = item,
+                        grade = grade,
+                        lessonNumber = lessonNumber,
+                        random = random
+                    )
+                }
+            }
         }
+    }
+
+    private fun buildPictureMatchQuestion(
+        id: String,
+        item: PictureMatchItem,
+        grade: Int,
+        lessonNumber: Int,
+        random: Random
+    ): QuizQuestion {
+        val options = listOf(item.correct, item.distractor)
+            .shuffled(random)
+            .map { choice ->
+                QuizOption(
+                    id = choice.id,
+                    primaryText = choice.zhuyin,
+                    secondaryText = choice.meaningVi,
+                    pictogram = choice.pictogram,
+                    wordZh = choice.wordZh
+                )
+            }
+        return QuizQuestion(
+            id = id,
+            promptZh = item.targetChar,
+            promptZhuyin = item.targetZhuyin,
+            promptVi = "Nhìn chữ Hán và khoanh tròn hình đúng (Lớp $grade · Bài $lessonNumber)",
+            ttsText = item.correct.wordZh,
+            mode = QuizMode.LOOK_AND_CIRCLE,
+            options = options,
+            correctOptionId = item.correct.id,
+            explanationVi = "${item.targetChar} (${item.targetZhuyin}): ${item.correct.wordZh} (${item.correct.meaningVi})\n${item.contrastNoteVi}"
+        )
     }
 
     private fun getFillInBlankItemsForLesson(

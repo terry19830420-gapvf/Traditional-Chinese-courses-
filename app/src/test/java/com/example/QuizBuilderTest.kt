@@ -82,18 +82,22 @@ class QuizBuilderTest {
                 mode = QuizMode.MIXED_LESSON,
                 random = Random(100 + i)
             )
-            assertEquals("Expected 8 mixed questions for ${target.id}", 8, questions.size)
+            val expectedPictureCount = if (target.grade <= 2) 2 else 0
+            val expectedTotal = 8 + expectedPictureCount
+            assertEquals("Expected $expectedTotal mixed questions for ${target.id}", expectedTotal, questions.size)
             assertEquals(2, questions.count { it.mode == QuizMode.LISTEN_AND_CHOOSE })
             assertEquals(2, questions.count { it.mode == QuizMode.MEANING_MATCH })
             assertEquals(2, questions.count { it.mode == QuizMode.VOCAB_CHALLENGE })
             assertEquals(2, questions.count { it.mode == QuizMode.FILL_IN_BLANK })
+            assertEquals(expectedPictureCount, questions.count { it.mode == QuizMode.LOOK_AND_CIRCLE })
 
             val targetCharIds = target.characters.map { it.char }.toSet()
             val targetVocabIds = target.vocabulary.map { it.id }.toSet()
 
             questions.forEach { q ->
-                assertEquals("Each question must have 4 options", 4, q.options.size)
-                assertEquals("Option IDs must be unique", 4, q.options.map { it.id }.toSet().size)
+                val expectedOpts = if (q.mode == QuizMode.LOOK_AND_CIRCLE) 2 else 4
+                assertEquals("Each question must have $expectedOpts options for ${q.id}", expectedOpts, q.options.size)
+                assertEquals("Option IDs must be unique", expectedOpts, q.options.map { it.id }.toSet().size)
                 assertTrue(
                     "Correct option must exist in options for ${q.id}",
                     q.options.any { it.id == q.correctOptionId }
@@ -109,6 +113,10 @@ class QuizBuilderTest {
                             "Full TTS sentence must replace □ for ${q.id}",
                             "□" !in q.ttsText && q.correctOptionId in q.ttsText
                         )
+                    }
+                    QuizMode.LOOK_AND_CIRCLE -> {
+                        assertTrue("Expected Grade 1-2 lesson for ${q.id}", target.grade <= 2)
+                        assertTrue("Pictograms required for ${q.id}", q.options.all { it.pictogram.isNotBlank() && it.wordZh.isNotBlank() })
                     }
                     else -> assertTrue(
                         "Char target must belong to ${target.id}",
@@ -159,6 +167,16 @@ class QuizBuilderTest {
         )
         assertEquals(2, fillQs.size)
         assertTrue(fillQs.all { it.mode == QuizMode.FILL_IN_BLANK })
+
+        val g1Target = allLessons.first { it.id == "g1_l8" }
+        val pictureQs = QuizBuilder.buildLessonQuestions(
+            targetLesson = g1Target,
+            allLessons = allLessons,
+            mode = QuizMode.LOOK_AND_CIRCLE,
+            random = Random(42)
+        )
+        assertEquals(4, pictureQs.size)
+        assertTrue(pictureQs.all { it.mode == QuizMode.LOOK_AND_CIRCLE && it.options.size == 2 })
     }
 
     @Test

@@ -50,6 +50,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.data.PictographRadicalFamilyData
+import com.example.data.PictureMatchGrade1To2Data
 import com.example.data.UserPreferences
 import com.example.data.UserPreferencesRepository
 import com.example.model.CharacterEntry
@@ -58,7 +60,9 @@ import com.example.model.LessonEntry
 import com.example.model.VocabEntry
 import com.example.ui.components.CharacterLearningCard
 import com.example.ui.components.LessonGrammarCard
+import com.example.ui.components.LessonRadicalFamilyCard
 import com.example.ui.components.LessonReadingCard
+import com.example.ui.components.PictureMatchWorksheetCard
 import com.example.ui.components.VocabLearningCard
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -327,6 +331,34 @@ fun GradeLessonsScreen(
                                     )
                                 }
                             )
+                        }
+
+                        // Linked Pictographic Radical Family Trees (象形部首家族 · 我會認字) for Grades 1–2
+                        val lessonFamilies = PictographRadicalFamilyData.familiesForLesson(
+                            grade = activeLesson.grade,
+                            characters = activeLesson.characters
+                        )
+                        if (lessonFamilies.isNotEmpty()) {
+                            item(key = "radical_family_${activeLesson.id}") {
+                                LessonRadicalFamilyCard(
+                                    lessonId = activeLesson.id,
+                                    families = lessonFamilies,
+                                    activeUtteranceId = activeUtteranceId,
+                                    onSpeakText = { text, uttId -> onSpeakText(text, uttId, false) }
+                                )
+                            }
+                        }
+
+                        // End-of-lesson 「我會國字 · 圈圈看」 visual worksheet (Grades 1–2)
+                        val worksheetItems = PictureMatchGrade1To2Data.byLessonId[activeLesson.id].orEmpty()
+                        if (worksheetItems.isNotEmpty()) {
+                            item(key = "worksheet_${activeLesson.id}") {
+                                PictureMatchWorksheetCard(
+                                    lessonId = activeLesson.id,
+                                    items = worksheetItems,
+                                    onSpeakText = onSpeakText
+                                )
+                            }
                         }
 
                         // Previous / Next Lesson Controls

@@ -319,6 +319,11 @@ class LearningViewModel(application: Application) : AndroidViewModel(application
     ) {
         val safeGrade = grade.coerceIn(1, 6)
         val safeLessonNum = lessonNumber.coerceIn(1, 10)
+        val effectiveMode = if (mode == QuizMode.LOOK_AND_CIRCLE && safeGrade > 2) {
+            QuizMode.MIXED_LESSON
+        } else {
+            mode
+        }
         val allLessons = _lessons.value
         val targetLesson = allLessons.firstOrNull {
             it.grade == safeGrade && it.lessonNumber == safeLessonNum
@@ -328,7 +333,7 @@ class LearningViewModel(application: Application) : AndroidViewModel(application
             QuizBuilder.buildLessonQuestions(
                 targetLesson = targetLesson,
                 allLessons = allLessons,
-                mode = mode
+                mode = effectiveMode
             )
         } else {
             emptyList()
@@ -340,7 +345,7 @@ class LearningViewModel(application: Application) : AndroidViewModel(application
             activeLessonId = targetLesson?.id ?: "g${safeGrade}_l$safeLessonNum",
             activeLessonTitleVi = targetLesson?.titleVi.orEmpty(),
             activeLessonTitleZh = targetLesson?.titleZh.orEmpty(),
-            selectedMode = mode,
+            selectedMode = effectiveMode,
             questions = questions,
             currentIndex = 0,
             selectedOptionId = null,

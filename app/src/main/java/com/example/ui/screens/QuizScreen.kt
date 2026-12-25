@@ -54,7 +54,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.UserPreferencesRepository
 import com.example.model.LessonEntry
+import com.example.model.PictureChoice
 import com.example.model.QuizMode
+import com.example.ui.components.PictureChoiceSticker
 import com.example.ui.components.TtsPillButton
 import com.example.ui.theme.TraditionalChineseFontFamily
 import com.example.viewmodel.QuizSessionState
@@ -105,13 +107,18 @@ fun QuizScreen(
         lessonStripState.animateScrollToItem((quizState.selectedLessonNumber - 1).coerceIn(0, 9))
     }
 
-    val modes = listOf(
-        QuizMode.MIXED_LESSON to "Tổng hợp",
-        QuizMode.FILL_IN_BLANK to "Điền chỗ trống",
-        QuizMode.LISTEN_AND_CHOOSE to "Nghe phát âm",
-        QuizMode.MEANING_MATCH to "Nghĩa chữ Hán",
-        QuizMode.VOCAB_CHALLENGE to "Từ vựng"
-    )
+    val modes = remember(quizState.selectedGrade) {
+        buildList {
+            add(QuizMode.MIXED_LESSON to "Tổng hợp")
+            if (quizState.selectedGrade <= 2) {
+                add(QuizMode.LOOK_AND_CIRCLE to "看字選圖")
+            }
+            add(QuizMode.FILL_IN_BLANK to "Điền chỗ trống")
+            add(QuizMode.LISTEN_AND_CHOOSE to "Nghe phát âm")
+            add(QuizMode.MEANING_MATCH to "Nghĩa chữ Hán")
+            add(QuizMode.VOCAB_CHALLENGE to "Từ vựng")
+        }
+    }
 
     Box(
         modifier = modifier.fillMaxSize(),
@@ -585,6 +592,22 @@ fun QuizScreen(
                                 style = MaterialTheme.typography.labelLarge,
                                 color = MaterialTheme.colorScheme.primary
                             )
+                        } else if (q.mode == QuizMode.LOOK_AND_CIRCLE) {
+                            Text(
+                                text = q.promptZh,
+                                fontFamily = TraditionalChineseFontFamily,
+                                fontSize = 64.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.testTag("quiz_picture_prompt")
+                            )
+                            if (quizState.isCurrentAnswered) {
+                                Text(
+                                    text = q.promptZhuyin,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = MaterialTheme.colorScheme.primary
+                                )
+                            }
                         } else if (q.mode != QuizMode.LISTEN_AND_CHOOSE) {
                             Text(
                                 text = q.promptZh,
@@ -601,8 +624,8 @@ fun QuizScreen(
                         }
 
                         val qUttId = "quiz_${q.id}"
-                        // Hide audio before answering on fill-in-the-blank so TTS does not spoil the blank
-                        if (q.mode != QuizMode.FILL_IN_BLANK) {
+                        // Hide audio before answering on fill-in-the-blank and look-and-circle so TTS does not spoil the answer
+                        if (q.mode != QuizMode.FILL_IN_BLANK && q.mode != QuizMode.LOOK_AND_CIRCLE) {
                             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                                 TtsPillButton(
                                     label = "Nghe phát âm",
@@ -622,8 +645,44 @@ fun QuizScreen(
                     }
                 }
 
-                // Options (2x2 grid for Fill-in-the-Blank character choices; vertical list for others)
-                if (q.mode == QuizMode.FILL_IN_BLANK) {
+                // Options (2-choice sticker cards for Look-and-Circle; 2x2 grid for Fill-in-the-Blank; vertical list for others)
+                if (q.mode == QuizMode.LOOK_AND_CIRCLE) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        q.options.forEachIndexed { idx, opt ->
+                            val isSelected = quizState.selectedOptionId == opt.id
+                            val isCorrect = opt.id == q.correctOptionId
+                            val choice = PictureChoice(
+                                id = opt.id,
+                                pictogram = opt.pictogram,
+                                wordZh = opt.wordZh,
+                                zhuyin = opt.primaryText,
+                                meaningVi = opt.secondaryText
+                            )
+                            PictureChoiceSticker(
+                                choice = choice,
+                                isAnswered = quizState.isCurrentAnswered,
+                                isCorrect = isCorrect,
+                                isSelected = isSelected,
+                                tintSeed = idx,
+                                minHeightDp = 124,
+                                onClick = {
+                                    if (!quizState.isCurrentAnswered) {
+                                        onSelectOption(opt.id)
+                                        onSpeakText(q.ttsText, "quiz_${q.id}", false)
+                                    } else {
+                                        onSpeakText(opt.wordZh.ifBlank { q.ttsText }, "quiz_replay_${opt.id}", false)
+                                    }
+                                },
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .testTag("quiz_option_${opt.id}")
+                            )
+                        }
+                    }
+                } else if (q.mode == QuizMode.FILL_IN_BLANK) {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         q.options.chunked(2).forEach { rowOpts ->
                             Row(
@@ -796,10 +855,10 @@ fun QuizScreen(
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
-                            if (q.mode == QuizMode.FILL_IN_BLANK) {
+                            if (q.mode == QuizMode.FILL_IN_BLANK || q.mode == QuizMode.LOOK_AND_CIRCLE) {
                                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                                     TtsPillButton(
-                                        label = "Nghe câu hoàn chỉnh",
+                                        label = if (q.mode == QuizMode.LOOK_AND_CIRCLE) "Nghe từ đúng" else "Nghe câu hoàn chỉnh",
                                         isSpeaking = activeUtteranceId == qUttId,
                                         onClick = { onSpeakText(q.ttsText, qUttId, false) },
                                         testTag = "btn_quiz_play_audio"

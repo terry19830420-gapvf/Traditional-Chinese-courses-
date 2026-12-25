@@ -4,9 +4,12 @@ import com.example.data.Grade1To3CurriculumData
 import com.example.data.Grade4To6CurriculumData
 import com.example.data.LessonGrammarGrade1To3Data
 import com.example.data.LessonGrammarGrade4To6Data
+import com.example.data.PictographRadicalFamilyData
+import com.example.data.PictureMatchGrade1To2Data
 import com.example.data.RadicalsCurriculumData
 import com.example.data.TaiwanDialoguesData
 import com.example.data.ZhuyinCurriculumData
+import com.example.model.CharacterEntry
 import com.example.model.ZhuyinCategory
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -47,6 +50,101 @@ class CurriculumIntegrityTest {
         )
         return candidatePaths.firstOrNull { it.exists() }
             ?: error("Could not locate raw audio $resName.ogg in ${File(".").absolutePath}")
+    }
+
+    @Test
+    fun pictographRadicalFamiliesAreValidAndLinkedToRadicals() {
+        val families = PictographRadicalFamilyData.families
+        assertEquals("Expected 28 curated pictographic radical families", 28, families.size)
+        assertEquals("All radical family keys must be unique", 28, families.map { it.radical }.toSet().size)
+
+        val radicalLessons = parseRadicalLessonsFromJson(locateAsset("radicals_curriculum.json").readText(Charsets.UTF_8))
+        val validKangxiRadicals = radicalLessons.flatMap { it.radicals }.map { it.radical }.toSet()
+
+        val validZy = Regex("^[\\u3100-\\u312Fˊˇˋ˙]+$")
+        val trailingDot = Regex("[\\u3100-\\u312F]+˙")
+        val cjk = Regex("[\\u4E00-\\u9FFF]")
+
+        families.forEach { fam ->
+            assertTrue("Family radical ${fam.radical} must exist in Kangxi 214 list", fam.radical in validKangxiRadicals)
+            assertTrue("Invalid radical Zhuyin for ${fam.radical}: ${fam.radicalZhuyin}", validZy.matches(fam.radicalZhuyin))
+            assertTrue("Trailing neutral dot for ${fam.radical}: ${fam.radicalZhuyin}", !trailingDot.containsMatchIn(fam.radicalZhuyin))
+            assertTrue("Empty originVi for ${fam.radical}", fam.originVi.isNotBlank())
+            assertTrue("Pictogram must not be raw CJK for ${fam.radical}", !cjk.containsMatchIn(fam.pictogram))
+            assertEquals("Expected 3 derived children for ${fam.radical}", 3, fam.children.size)
+
+            fam.children.forEach { child ->
+                assertEquals("Child char must be 1 Hanzi in ${fam.radical}: ${child.char}", 1, child.char.length)
+                assertTrue("Invalid child Zhuyin in ${fam.radical}/${child.char}: ${child.zhuyin}", validZy.matches(child.zhuyin))
+                assertTrue("Trailing neutral dot in ${fam.radical}/${child.char}: ${child.zhuyin}", !trailingDot.containsMatchIn(child.zhuyin))
+                assertTrue("Child pictogram must not be raw CJK in ${fam.radical}/${child.char}", !cjk.containsMatchIn(child.pictogram))
+                assertTrue("Empty meaningVi in ${fam.radical}/${child.char}", child.meaningVi.isNotBlank())
+            }
+        }
+
+        // Spot-check classic 雨 -> 雲 / 雷 / 電 family tree
+        val rain = PictographRadicalFamilyData.byRadical["雨"]
+        assertEquals(listOf("雲", "雷", "電"), rain?.children?.map { it.char })
+
+        // Verify Grade 3+ returns empty linkage while Grade 2 returns matching families
+        val rainChar = CharacterEntry(
+            char = "雨", zhuyin = "ㄩˇ", pinyin = "yǔ", hanViet = "Vũ",
+            meaningVi = "Mưa", meaningZh = "雨", radical = "雨", strokeCount = 8,
+            grade = 2, unitTitleVi = "", unitTitleZh = "",
+            exampleWord = "下雨", exampleWordZhuyin = "ㄒㄧㄚˋ ㄩˇ", exampleWordVi = "Trời mưa"
+        )
+        assertEquals(listOf("雨"), PictographRadicalFamilyData.familiesForLesson(2, listOf(rainChar)).map { it.radical })
+        assertTrue(PictographRadicalFamilyData.familiesForLesson(3, listOf(rainChar)).isEmpty())
+    }
+
+    @Test
+    fun grade1And2PictureMatchCoversAll80CharactersWithValidZhuyin() {
+        val items = PictureMatchGrade1To2Data.items
+        assertEquals("Expected 80 picture-match items for Grades 1-2", 80, items.size)
+        assertEquals("All picture-match IDs must be unique", 80, items.map { it.id }.toSet().size)
+
+        val expectedLessonIds = (1..2).flatMap { g -> (1..10).map { l -> "g${g}_l$l" } }.toSet()
+        val byLesson = PictureMatchGrade1To2Data.byLessonId
+        assertEquals("Picture-match must cover all 20 Grade 1-2 lessons", expectedLessonIds, byLesson.keys)
+
+        val raw = locateAsset("grades_curriculum.json").readText(Charsets.UTF_8)
+        val lessonIdRegex = Regex("\"id\"\\s*:\\s*\"(g\\d+_l\\d+)\"")
+        val charRegex = Regex("\"char\"\\s*:\\s*\"([^\"]+)\"")
+        val matches = lessonIdRegex.findAll(raw).toList()
+        val lessonChars = mutableMapOf<String, Set<String>>()
+        for (i in matches.indices) {
+            val start = matches[i].range.first
+            val end = if (i + 1 < matches.size) matches[i + 1].range.first else raw.length
+            val id = matches[i].groupValues[1]
+            lessonChars[id] = charRegex.findAll(raw.substring(start, end)).map { it.groupValues[1] }.toSet()
+        }
+
+        val trailingDot = Regex("[\\u3100-\\u312F]+˙")
+        val cjk = Regex("[\\u4E00-\\u9FFF]")
+        val zhuyinSyll = Regex("[˙ˊˇˋ\\u3100-\\u312F]+")
+
+        byLesson.forEach { (lessonId, lessonItems) ->
+            assertEquals("Lesson $lessonId must have 4 picture-match items", 4, lessonItems.size)
+            assertEquals(
+                "Picture-match targetChars must match lesson $lessonId characters",
+                lessonChars.getValue(lessonId),
+                lessonItems.map { it.targetChar }.toSet()
+            )
+            lessonItems.forEach { item ->
+                assertTrue("Empty contrastNoteVi in ${item.id}", item.contrastNoteVi.isNotBlank())
+                listOf(item.correct, item.distractor).forEach { choice ->
+                    assertTrue("Empty pictogram in ${choice.id}", choice.pictogram.isNotBlank())
+                    assertTrue("Pictogram must not be raw CJK in ${choice.id}: ${choice.pictogram}", !cjk.containsMatchIn(choice.pictogram))
+                    assertTrue("Empty wordZh/zhuyin/meaningVi in ${choice.id}", choice.wordZh.isNotBlank() && choice.zhuyin.isNotBlank() && choice.meaningVi.isNotBlank())
+                    assertTrue("Trailing neutral dot in ${choice.id}: ${choice.zhuyin}", !trailingDot.containsMatchIn(choice.zhuyin))
+                    assertEquals(
+                        "Zhuyin syllable count mismatch in ${choice.id}: ${choice.wordZh} | ${choice.zhuyin}",
+                        cjk.findAll(choice.wordZh).count(),
+                        zhuyinSyll.findAll(choice.zhuyin).count()
+                    )
+                }
+            }
+        }
     }
 
     @Test
