@@ -19,7 +19,8 @@
         "strokeCount": 1,
         "exampleWord": "一天",
         "exampleWordZhuyin": "ㄧˋ ㄊㄧㄢ",
-        "exampleWordVi": "Một ngày"
+        "exampleWordVi": "Một ngày",
+        "hanVietHint": "thống 〔nhất〕 (統一)"
       },
       {
         "char": "二",
@@ -32,7 +33,8 @@
         "strokeCount": 2,
         "exampleWord": "二月",
         "exampleWordZhuyin": "ㄦˋ ㄩㄝˋ",
-        "exampleWordVi": "Tháng Hai"
+        "exampleWordVi": "Tháng Hai",
+        "hanVietHint": "〔nhị〕 phân (二分)"
       },
       {
         "char": "三",
@@ -45,7 +47,8 @@
         "strokeCount": 3,
         "exampleWord": "三天",
         "exampleWordZhuyin": "ㄙㄢ ㄊㄧㄢ",
-        "exampleWordVi": "Ba ngày"
+        "exampleWordVi": "Ba ngày",
+        "hanVietHint": "〔tam〕 giác (三角)"
       },
       {
         "char": "四",
@@ -58,7 +61,8 @@
         "strokeCount": 5,
         "exampleWord": "四點",
         "exampleWordZhuyin": "ㄙˋ ㄉㄧㄢˇ",
-        "exampleWordVi": "Bốn giờ"
+        "exampleWordVi": "Bốn giờ",
+        "hanVietHint": "〔tứ〕 phương (四方)"
       }
     ],
     "vocabulary": [
@@ -73,7 +77,7 @@
         "categoryZh": "數字",
         "isIdiom": false,
         "sentenceZh": "我們一起數一二三！",
-        "sentenceZhuyin": "ㄨㄛˇ ㄇㄣ˙ ㄧˋ ㄑㄧˇ ㄕㄨˇ ㄧ ㄦˋ ㄙㄢ！",
+        "sentenceZhuyin": "ㄨㄛˇ ˙ㄇㄣ ㄧˋ ㄑㄧˇ ㄕㄨˇ ㄧ ㄦˋ ㄙㄢ！",
         "sentenceVi": "Chúng ta cùng đếm một hai ba nhé!"
       },
       {
@@ -152,7 +156,7 @@
             ],
             [
               "們",
-              "ㄇㄣ˙"
+              "˙ㄇㄣ"
             ],
             [
               "一",
@@ -248,7 +252,7 @@
             ],
             [
               "個",
-              "ㄍㄜ˙"
+              "˙ㄍㄜ"
             ],
             [
               "人",
@@ -283,7 +287,8 @@
         "strokeCount": 4,
         "exampleWord": "五月",
         "exampleWordZhuyin": "ㄨˇ ㄩㄝˋ",
-        "exampleWordVi": "Tháng Năm"
+        "exampleWordVi": "Tháng Năm",
+        "hanVietHint": "〔ngũ〕 sắc (五色)"
       },
       {
         "char": "六",
@@ -296,7 +301,8 @@
         "strokeCount": 4,
         "exampleWord": "六點",
         "exampleWordZhuyin": "ㄌㄧㄡˋ ㄉㄧㄢˇ",
-        "exampleWordVi": "Sáu giờ"
+        "exampleWordVi": "Sáu giờ",
+        "hanVietHint": "〔lục〕 địa (陸地)"
       },
       {
         "char": "八",
@@ -309,7 +315,8 @@
         "strokeCount": 2,
         "exampleWord": "八月",
         "exampleWordZhuyin": "ㄅㄚ ㄩㄝˋ",
-        "exampleWordVi": "Tháng Tám"
+        "exampleWordVi": "Tháng Tám",
+        "hanVietHint": "〔bát〕 tiên (八仙)"
       },
       {
         "char": "十",
@@ -322,7 +329,8 @@
         "strokeCount": 2,
         "exampleWord": "十元",
         "exampleWordZhuyin": "ㄕˊ ㄩㄢˊ",
-        "exampleWordVi": "Mười Đài tệ"
+        "exampleWordVi": "Mười Đài tệ",
+        "hanVietHint": "〔thập〕 phân (十分)"
       }
     ],
     "vocabulary": [
@@ -512,7 +520,7 @@
             ],
             [
               "們",
-              "ㄇㄣ˙"
+              "˙ㄇㄣ"
             ],
             [
               "去",
@@ -563,7 +571,8 @@
         "strokeCount": 2,
         "exampleWord": "台灣人",
         "exampleWordZhuyin": "ㄊㄞˊ ㄨㄢ ㄖㄣˊ",
-        "exampleWordVi": "Người Đài Loan"
+        "exampleWordVi": "Người Đài Loan",
+        "hanVietHint": "cá 〔nhân〕 (個人)"
       },
       {
         "char": "大",
@@ -576,7 +585,8 @@
         "strokeCount": 3,
         "exampleWord": "大家",
         "exampleWordZhuyin": "ㄉㄚˋ ㄐㄧㄚ",
-        "exampleWordVi": "Mọi người"
+        "exampleWordVi": "Mọi người",
+        "hanVietHint": "〔đại〕 học (大學)"
       },
       {
         "char": "小",
@@ -589,7 +599,8 @@
         "strokeCount": 3,
         "exampleWord": "小學",
         "exampleWordZhuyin": "ㄒㄧㄠˇ ㄒㄩㄝˊ",
-        "exampleWordVi": "Tiểu học"
+        "exampleWordVi": "Tiểu học",
+        "hanVietHint": "〔tiểu〕 học (小學)"
       },
       {
         "char": "口",
@@ -602,7 +613,8 @@
         "strokeCount": 3,
         "exampleWord": "人口",
         "exampleWordZhuyin": "ㄖㄣˊ ㄎㄡˇ",
-        "exampleWordVi": "Dân số"
+        "exampleWordVi": "Dân số",
+        "hanVietHint": "nhân 〔khẩu〕 (人口)"
       }
     ],
     "vocabulary": [
@@ -696,7 +708,7 @@
             ],
             [
               "著",
-              "ㄓㄜ˙"
+              "˙ㄓㄜ"
             ],
             [
               "小",
@@ -708,7 +720,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "手",
@@ -805,7 +817,8 @@
         "strokeCount": 10,
         "exampleWord": "家人",
         "exampleWordZhuyin": "ㄐㄧㄚ ㄖㄣˊ",
-        "exampleWordVi": "Người thân trong nhà"
+        "exampleWordVi": "Người thân trong nhà",
+        "hanVietHint": "〔gia〕 đình (家庭)"
       },
       {
         "char": "爸",
@@ -817,8 +830,9 @@
         "radical": "父",
         "strokeCount": 8,
         "exampleWord": "爸爸",
-        "exampleWordZhuyin": "ㄅㄚˋ ㄅㄚ˙",
-        "exampleWordVi": "Bố"
+        "exampleWordZhuyin": "ㄅㄚˋ ˙ㄅㄚ",
+        "exampleWordVi": "Bố",
+        "hanVietHint": "〔ba〕 má (爸媽)"
       },
       {
         "char": "媽",
@@ -830,8 +844,9 @@
         "radical": "女",
         "strokeCount": 13,
         "exampleWord": "媽媽",
-        "exampleWordZhuyin": "ㄇㄚ ㄇㄚ˙",
-        "exampleWordVi": "Mẹ"
+        "exampleWordZhuyin": "ㄇㄚ ˙ㄇㄚ",
+        "exampleWordVi": "Mẹ",
+        "hanVietHint": "ít ghép Hán-Việt (nghĩa: mẹ / má)"
       },
       {
         "char": "愛",
@@ -844,14 +859,15 @@
         "strokeCount": 13,
         "exampleWord": "愛心",
         "exampleWordZhuyin": "ㄞˋ ㄒㄧㄣ",
-        "exampleWordVi": "Tấm lòng nhân ái"
+        "exampleWordVi": "Tấm lòng nhân ái",
+        "hanVietHint": "〔ái〕 quốc (愛國)"
       }
     ],
     "vocabulary": [
       {
         "id": "g1_l4_v1",
         "word": "爸爸媽媽",
-        "zhuyin": "ㄅㄚˋ ㄅㄚ˙ ㄇㄚ ㄇㄚ˙",
+        "zhuyin": "ㄅㄚˋ ˙ㄅㄚ ㄇㄚ ˙ㄇㄚ",
         "pinyin": "bà ba mā ma",
         "hanViet": "Ba ba ma ma",
         "meaningVi": "Bố và mẹ",
@@ -859,7 +875,7 @@
         "categoryZh": "家庭",
         "isIdiom": false,
         "sentenceZh": "我很愛我的爸爸和媽媽。",
-        "sentenceZhuyin": "ㄨㄛˇ ㄏㄣˇ ㄞˋ ㄨㄛˇ ㄉㄜ˙ ㄅㄚˋ ㄅㄚ˙ ㄏㄢˋ ㄇㄚ ㄇㄚ˙。",
+        "sentenceZhuyin": "ㄨㄛˇ ㄏㄣˇ ㄞˋ ㄨㄛˇ ˙ㄉㄜ ㄅㄚˋ ˙ㄅㄚ ㄏㄢˋ ㄇㄚ ˙ㄇㄚ。",
         "sentenceVi": "Tôi rất yêu bố và mẹ của tôi."
       },
       {
@@ -873,13 +889,13 @@
         "categoryZh": "家庭",
         "isIdiom": false,
         "sentenceZh": "下課後我跟妹妹一起回家。",
-        "sentenceZhuyin": "ㄒㄧㄚˋ ㄎㄜˋ ㄏㄡˋ ㄨㄛˇ ㄍㄣ ㄇㄟˋ ㄇㄟ˙ ㄧˋ ㄑㄧˇ ㄏㄨㄟˊ ㄐㄧㄚ。",
+        "sentenceZhuyin": "ㄒㄧㄚˋ ㄎㄜˋ ㄏㄡˋ ㄨㄛˇ ㄍㄣ ㄇㄟˋ ˙ㄇㄟ ㄧˋ ㄑㄧˇ ㄏㄨㄟˊ ㄐㄧㄚ。",
         "sentenceVi": "Sau giờ tan học tôi cùng em gái về nhà."
       }
     ],
     "reading": {
       "titleZh": "我愛我的家",
-      "titleZhuyin": "ㄨㄛˇ ㄞˋ ㄨㄛˇ ㄉㄜ˙ ㄐㄧㄚ",
+      "titleZhuyin": "ㄨㄛˇ ㄞˋ ㄨㄛˇ ˙ㄉㄜ ㄐㄧㄚ",
       "titleVi": "Em yêu gia đình của em",
       "sentences": [
         {
@@ -908,7 +924,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "家",
@@ -942,7 +958,7 @@
             ],
             [
               "爸",
-              "ㄅㄚ˙"
+              "˙ㄅㄚ"
             ],
             [
               "，",
@@ -962,7 +978,7 @@
             ],
             [
               "媽",
-              "ㄇㄚ˙"
+              "˙ㄇㄚ"
             ],
             [
               "。",
@@ -980,7 +996,7 @@
             ],
             [
               "爸",
-              "ㄅㄚ˙"
+              "˙ㄅㄚ"
             ],
             [
               "媽",
@@ -988,7 +1004,7 @@
             ],
             [
               "媽",
-              "ㄇㄚ˙"
+              "˙ㄇㄚ"
             ],
             [
               "很",
@@ -1073,7 +1089,8 @@
         "strokeCount": 7,
         "exampleWord": "你好",
         "exampleWordZhuyin": "ㄋㄧˇ ㄏㄠˇ",
-        "exampleWordVi": "Xin chào"
+        "exampleWordVi": "Xin chào",
+        "hanVietHint": "hiếm dùng tiếng Việt (chỉ \"bạn\")"
       },
       {
         "char": "好",
@@ -1086,7 +1103,8 @@
         "strokeCount": 6,
         "exampleWord": "很好",
         "exampleWordZhuyin": "ㄏㄣˇ ㄏㄠˇ",
-        "exampleWordVi": "Rất tốt"
+        "exampleWordVi": "Rất tốt",
+        "hanVietHint": "〔hảo〕 hữu (好友)"
       },
       {
         "char": "早",
@@ -1099,7 +1117,8 @@
         "strokeCount": 6,
         "exampleWord": "早安",
         "exampleWordZhuyin": "ㄗㄠˇ ㄢ",
-        "exampleWordVi": "Chào buổi sáng"
+        "exampleWordVi": "Chào buổi sáng",
+        "hanVietHint": "〔tảo〕 niên (早年)"
       },
       {
         "char": "謝",
@@ -1111,8 +1130,9 @@
         "radical": "言",
         "strokeCount": 17,
         "exampleWord": "謝謝",
-        "exampleWordZhuyin": "ㄒㄧㄝˋ ㄒㄧㄝ˙",
-        "exampleWordVi": "Cảm ơn"
+        "exampleWordZhuyin": "ㄒㄧㄝˋ ˙ㄒㄧㄝ",
+        "exampleWordVi": "Cảm ơn",
+        "hanVietHint": "cảm 〔tạ〕 (感謝)"
       }
     ],
     "vocabulary": [
@@ -1127,7 +1147,7 @@
         "categoryZh": "問候",
         "isIdiom": false,
         "sentenceZh": "你好，請問你是越南人嗎？",
-        "sentenceZhuyin": "ㄋㄧˇ ㄏㄠˇ，ㄑㄧㄥˇ ㄨㄣˋ ㄋㄧˇ ㄕˋ ㄩㄝˋ ㄋㄢˊ ㄖㄣˊ ㄇㄚ˙？",
+        "sentenceZhuyin": "ㄋㄧˇ ㄏㄠˇ，ㄑㄧㄥˇ ㄨㄣˋ ㄋㄧˇ ㄕˋ ㄩㄝˋ ㄋㄢˊ ㄖㄣˊ ˙ㄇㄚ？",
         "sentenceVi": "Xin chào, xin hỏi bạn là người Việt Nam phải không?"
       },
       {
@@ -1147,7 +1167,7 @@
       {
         "id": "g1_l5_v3",
         "word": "謝謝",
-        "zhuyin": "ㄒㄧㄝˋ ㄒㄧㄝ˙",
+        "zhuyin": "ㄒㄧㄝˋ ˙ㄒㄧㄝ",
         "pinyin": "xiè xie",
         "hanViet": "Tạ tạ",
         "meaningVi": "Cảm ơn",
@@ -1155,7 +1175,7 @@
         "categoryZh": "禮貌",
         "isIdiom": false,
         "sentenceZh": "謝謝你的幫忙！",
-        "sentenceZhuyin": "ㄒㄧㄝˋ ㄒㄧㄝ˙ ㄋㄧˇ ㄉㄜ˙ ㄅㄤ ㄇㄤˊ！",
+        "sentenceZhuyin": "ㄒㄧㄝˋ ˙ㄒㄧㄝ ㄋㄧˇ ˙ㄉㄜ ㄅㄤ ㄇㄤˊ！",
         "sentenceVi": "Cảm ơn sự giúp đỡ của bạn!"
       }
     ],
@@ -1202,7 +1222,7 @@
             ],
             [
               "了",
-              "ㄌㄜ˙"
+              "˙ㄌㄜ"
             ],
             [
               "。",
@@ -1314,7 +1334,7 @@
             ],
             [
               "嗎",
-              "ㄇㄚ˙"
+              "˙ㄇㄚ"
             ],
             [
               "？",
@@ -1376,7 +1396,7 @@
             ],
             [
               "謝",
-              "ㄒㄧㄝ˙"
+              "˙ㄒㄧㄝ"
             ],
             [
               "你",
@@ -1414,8 +1434,9 @@
         "radical": "戈",
         "strokeCount": 7,
         "exampleWord": "我們",
-        "exampleWordZhuyin": "ㄨㄛˇ ㄇㄣ˙",
-        "exampleWordVi": "Chúng tôi"
+        "exampleWordZhuyin": "ㄨㄛˇ ˙ㄇㄣ",
+        "exampleWordVi": "Chúng tôi",
+        "hanVietHint": "bản 〔ngã〕 (本我)"
       },
       {
         "char": "是",
@@ -1427,8 +1448,9 @@
         "radical": "日",
         "strokeCount": 9,
         "exampleWord": "是的",
-        "exampleWordZhuyin": "ㄕˋ ㄉㄜ˙",
-        "exampleWordVi": "Vâng, đúng vậy"
+        "exampleWordZhuyin": "ㄕˋ ˙ㄉㄜ",
+        "exampleWordVi": "Vâng, đúng vậy",
+        "hanVietHint": "chỉ 〔thị〕 (只是)"
       },
       {
         "char": "叫",
@@ -1441,7 +1463,8 @@
         "strokeCount": 5,
         "exampleWord": "叫作",
         "exampleWordZhuyin": "ㄐㄧㄠˋ ㄗㄨㄛˋ",
-        "exampleWordVi": "Được gọi là"
+        "exampleWordVi": "Được gọi là",
+        "hanVietHint": "gọi/kêu (hiếm ghép)"
       },
       {
         "char": "名",
@@ -1453,15 +1476,16 @@
         "radical": "口",
         "strokeCount": 6,
         "exampleWord": "名字",
-        "exampleWordZhuyin": "ㄇㄧㄥˊ ㄗ˙",
-        "exampleWordVi": "Tên gọi"
+        "exampleWordZhuyin": "ㄇㄧㄥˊ ˙ㄗ",
+        "exampleWordVi": "Tên gọi",
+        "hanVietHint": "〔danh〕 tiếng (名聲)"
       }
     ],
     "vocabulary": [
       {
         "id": "g1_l6_v1",
         "word": "名字",
-        "zhuyin": "ㄇㄧㄥˊ ㄗ˙",
+        "zhuyin": "ㄇㄧㄥˊ ˙ㄗ",
         "pinyin": "míng zi",
         "hanViet": "Danh tự",
         "meaningVi": "Tên gọi",
@@ -1469,7 +1493,7 @@
         "categoryZh": "自我介紹",
         "isIdiom": false,
         "sentenceZh": "請問你的名字怎麼寫？",
-        "sentenceZhuyin": "ㄑㄧㄥˇ ㄨㄣˋ ㄋㄧˇ ㄉㄜ˙ ㄇㄧㄥˊ ㄗ˙ ㄗㄣˇ ㄇㄜ˙ ㄒㄧㄝˇ？",
+        "sentenceZhuyin": "ㄑㄧㄥˇ ㄨㄣˋ ㄋㄧˇ ˙ㄉㄜ ㄇㄧㄥˊ ˙ㄗ ㄗㄣˇ ˙ㄇㄜ ㄒㄧㄝˇ？",
         "sentenceVi": "Xin hỏi tên của bạn viết như thế nào?"
       },
       {
@@ -1489,7 +1513,7 @@
     ],
     "reading": {
       "titleZh": "我的名字",
-      "titleZhuyin": "ㄨㄛˇ ㄉㄜ˙ ㄇㄧㄥˊ ㄗˋ",
+      "titleZhuyin": "ㄨㄛˇ ˙ㄉㄜ ㄇㄧㄥˊ ㄗˋ",
       "titleVi": "Tên của tôi",
       "sentences": [
         {
@@ -1598,7 +1622,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "中",
@@ -1652,7 +1676,7 @@
             ],
             [
               "麼",
-              "ㄇㄜ˙"
+              "˙ㄇㄜ"
             ],
             [
               "名",
@@ -1664,7 +1688,7 @@
             ],
             [
               "呢",
-              "ㄋㄜ˙"
+              "˙ㄋㄜ"
             ],
             [
               "？",
@@ -1695,7 +1719,8 @@
         "strokeCount": 4,
         "exampleWord": "今天",
         "exampleWordZhuyin": "ㄐㄧㄣ ㄊㄧㄢ",
-        "exampleWordVi": "Hôm nay"
+        "exampleWordVi": "Hôm nay",
+        "hanVietHint": "〔thiên〕 nhiên (天然)"
       },
       {
         "char": "日",
@@ -1708,7 +1733,8 @@
         "strokeCount": 4,
         "exampleWord": "生日",
         "exampleWordZhuyin": "ㄕㄥ ㄖˋ",
-        "exampleWordVi": "Sinh nhật"
+        "exampleWordVi": "Sinh nhật",
+        "hanVietHint": "〔nhật〕 ký (日記)"
       },
       {
         "char": "月",
@@ -1721,7 +1747,8 @@
         "strokeCount": 4,
         "exampleWord": "月亮",
         "exampleWordZhuyin": "ㄩㄝˋ ㄌㄧㄤˋ",
-        "exampleWordVi": "Mặt trăng"
+        "exampleWordVi": "Mặt trăng",
+        "hanVietHint": "〔nguyệt〕 thực (月食)"
       },
       {
         "char": "星",
@@ -1733,8 +1760,9 @@
         "radical": "日",
         "strokeCount": 9,
         "exampleWord": "星星",
-        "exampleWordZhuyin": "ㄒㄧㄥ ㄒㄧㄥ˙",
-        "exampleWordVi": "Ngôi sao"
+        "exampleWordZhuyin": "ㄒㄧㄥ ˙ㄒㄧㄥ",
+        "exampleWordVi": "Ngôi sao",
+        "hanVietHint": "hành 〔tinh〕 (行星)"
       }
     ],
     "vocabulary": [
@@ -1749,7 +1777,7 @@
         "categoryZh": "自然",
         "isIdiom": false,
         "sentenceZh": "晚上的月亮又圓又亮。",
-        "sentenceZhuyin": "ㄨㄢˇ ㄕㄤˋ ㄉㄜ˙ ㄩㄝˋ ㄌㄧㄤˋ ㄧㄡˋ ㄩㄢˊ ㄧㄡˋ ㄌㄧㄤˋ。",
+        "sentenceZhuyin": "ㄨㄢˇ ㄕㄤˋ ˙ㄉㄜ ㄩㄝˋ ㄌㄧㄤˋ ㄧㄡˋ ㄩㄢˊ ㄧㄡˋ ㄌㄧㄤˋ。",
         "sentenceVi": "Mặt trăng buổi tối vừa tròn vừa sáng."
       },
       {
@@ -1769,7 +1797,7 @@
     ],
     "reading": {
       "titleZh": "日月和星星",
-      "titleZhuyin": "ㄖˋ ㄩㄝˋ ㄏㄢˋ ㄒㄧㄥ ㄒㄧㄥ˙",
+      "titleZhuyin": "ㄖˋ ㄩㄝˋ ㄏㄢˋ ㄒㄧㄥ ˙ㄒㄧㄥ",
       "titleVi": "Mặt trời, Mặt trăng và Ngôi sao",
       "sentences": [
         {
@@ -1810,7 +1838,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "太",
@@ -1860,7 +1888,7 @@
             ],
             [
               "了",
-              "ㄌㄜ˙"
+              "˙ㄌㄜ"
             ],
             [
               "，",
@@ -1898,7 +1926,7 @@
             ],
             [
               "星",
-              "ㄒㄧㄥ˙"
+              "˙ㄒㄧㄥ"
             ],
             [
               "，",
@@ -1944,7 +1972,7 @@
             ],
             [
               "地",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "發",
@@ -1983,7 +2011,8 @@
         "strokeCount": 3,
         "exampleWord": "爬山",
         "exampleWordZhuyin": "ㄆㄚˊ ㄕㄢ",
-        "exampleWordVi": "Leo núi"
+        "exampleWordVi": "Leo núi",
+        "hanVietHint": "〔sơn〕 hà (山河)"
       },
       {
         "char": "水",
@@ -1996,7 +2025,8 @@
         "strokeCount": 4,
         "exampleWord": "喝水",
         "exampleWordZhuyin": "ㄏㄜ ㄕㄨㄟˇ",
-        "exampleWordVi": "Uống nước"
+        "exampleWordVi": "Uống nước",
+        "hanVietHint": "〔thủy〕 sản (水產)"
       },
       {
         "char": "火",
@@ -2009,7 +2039,8 @@
         "strokeCount": 4,
         "exampleWord": "火車",
         "exampleWordZhuyin": "ㄏㄨㄛˇ ㄔㄜ",
-        "exampleWordVi": "Tàu hỏa"
+        "exampleWordVi": "Tàu hỏa",
+        "hanVietHint": "〔hỏa〕 hoạn (火災)"
       },
       {
         "char": "土",
@@ -2022,7 +2053,8 @@
         "strokeCount": 3,
         "exampleWord": "土地",
         "exampleWordZhuyin": "ㄊㄨˇ ㄉㄧˋ",
-        "exampleWordVi": "Đất đai"
+        "exampleWordVi": "Đất đai",
+        "hanVietHint": "lãnh 〔thổ〕 (領土)"
       }
     ],
     "vocabulary": [
@@ -2051,13 +2083,13 @@
         "categoryZh": "交通",
         "isIdiom": false,
         "sentenceZh": "我們搭火車去花蓮玩。",
-        "sentenceZhuyin": "ㄨㄛˇ ㄇㄣ˙ ㄉㄚ ㄏㄨㄛˇ ㄔㄜ ㄑㄩˋ ㄏㄨㄚ ㄌㄧㄢˊ ㄨㄢˊ。",
+        "sentenceZhuyin": "ㄨㄛˇ ˙ㄇㄣ ㄉㄚ ㄏㄨㄛˇ ㄔㄜ ㄑㄩˋ ㄏㄨㄚ ㄌㄧㄢˊ ㄨㄢˊ。",
         "sentenceVi": "Chúng tôi đi tàu hỏa đến Hoa Liên chơi."
       }
     ],
     "reading": {
       "titleZh": "美麗的台灣山海",
-      "titleZhuyin": "ㄇㄟˇ ㄌㄧˋ ㄉㄜ˙ ㄊㄞˊ ㄨㄢ ㄕㄢ ㄏㄞˇ",
+      "titleZhuyin": "ㄇㄟˇ ㄌㄧˋ ˙ㄉㄜ ㄊㄞˊ ㄨㄢ ㄕㄢ ㄏㄞˇ",
       "titleVi": "Núi sông tươi đẹp của Đài Loan",
       "sentences": [
         {
@@ -2086,7 +2118,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "山",
@@ -2114,7 +2146,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "水",
@@ -2174,7 +2206,7 @@
             ],
             [
               "們",
-              "ㄇㄣ˙"
+              "˙ㄇㄣ"
             ],
             [
               "搭",
@@ -2182,7 +2214,7 @@
             ],
             [
               "著",
-              "ㄓㄜ˙"
+              "˙ㄓㄜ"
             ],
             [
               "火",
@@ -2232,7 +2264,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "山",
@@ -2291,7 +2323,8 @@
         "strokeCount": 4,
         "exampleWord": "木頭",
         "exampleWordZhuyin": "ㄇㄨˋ ㄊㄡˊ",
-        "exampleWordVi": "Gỗ"
+        "exampleWordVi": "Gỗ",
+        "hanVietHint": "thảo 〔mộc〕 (草木)"
       },
       {
         "char": "花",
@@ -2304,7 +2337,8 @@
         "strokeCount": 7,
         "exampleWord": "開花",
         "exampleWordZhuyin": "ㄎㄞ ㄏㄨㄚ",
-        "exampleWordVi": "Nở hoa"
+        "exampleWordVi": "Nở hoa",
+        "hanVietHint": "〔hoa〕 văn (花紋)"
       },
       {
         "char": "草",
@@ -2317,7 +2351,8 @@
         "strokeCount": 9,
         "exampleWord": "草地",
         "exampleWordZhuyin": "ㄘㄠˇ ㄉㄧˋ",
-        "exampleWordVi": "Bãi cỏ"
+        "exampleWordVi": "Bãi cỏ",
+        "hanVietHint": "〔thảo〕 nguyên (草原)"
       },
       {
         "char": "樹",
@@ -2330,7 +2365,8 @@
         "strokeCount": 16,
         "exampleWord": "大樹",
         "exampleWordZhuyin": "ㄉㄚˋ ㄕㄨˋ",
-        "exampleWordVi": "Cây to"
+        "exampleWordVi": "Cây to",
+        "hanVietHint": "cổ 〔thụ〕 (古樹)"
       }
     ],
     "vocabulary": [
@@ -2345,7 +2381,7 @@
         "categoryZh": "自然",
         "isIdiom": false,
         "sentenceZh": "學校的花園裡有很多花。",
-        "sentenceZhuyin": "ㄒㄩㄝˊ ㄒㄧㄠˋ ㄉㄜ˙ ㄏㄨㄚ ㄩㄢˊ ㄌㄧˇ ㄧㄡˇ ㄏㄣˇ ㄉㄨㄛ ㄏㄨㄚ。",
+        "sentenceZhuyin": "ㄒㄩㄝˊ ㄒㄧㄠˋ ˙ㄉㄜ ㄏㄨㄚ ㄩㄢˊ ㄌㄧˇ ㄧㄡˇ ㄏㄣˇ ㄉㄨㄛ ㄏㄨㄚ。",
         "sentenceVi": "Trong vườn hoa của trường có rất nhiều hoa."
       },
       {
@@ -2365,7 +2401,7 @@
     ],
     "reading": {
       "titleZh": "學校的花園",
-      "titleZhuyin": "ㄒㄩㄝˊ ㄒㄧㄠˋ ㄉㄜ˙ ㄏㄨㄚ ㄩㄢˊ",
+      "titleZhuyin": "ㄒㄩㄝˊ ㄒㄧㄠˋ ˙ㄉㄜ ㄏㄨㄚ ㄩㄢˊ",
       "titleVi": "Vườn hoa của trường",
       "sentences": [
         {
@@ -2386,7 +2422,7 @@
             ],
             [
               "了",
-              "ㄌㄜ˙"
+              "˙ㄌㄜ"
             ],
             [
               "，",
@@ -2402,7 +2438,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "花",
@@ -2444,7 +2480,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "草",
@@ -2506,7 +2542,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "木",
@@ -2611,7 +2647,8 @@
         "strokeCount": 10,
         "exampleWord": "騎馬",
         "exampleWordZhuyin": "ㄑㄧˊ ㄇㄚˇ",
-        "exampleWordVi": "Cưỡi ngựa"
+        "exampleWordVi": "Cưỡi ngựa",
+        "hanVietHint": "〔mã〕 thượng (馬上)"
       },
       {
         "char": "魚",
@@ -2624,7 +2661,8 @@
         "strokeCount": 11,
         "exampleWord": "金魚",
         "exampleWordZhuyin": "ㄐㄧㄣ ㄩˊ",
-        "exampleWordVi": "Cá vàng"
+        "exampleWordVi": "Cá vàng",
+        "hanVietHint": "〔ngư〕 nghiệp (漁業)"
       },
       {
         "char": "鳥",
@@ -2637,7 +2675,8 @@
         "strokeCount": 11,
         "exampleWord": "小鳥",
         "exampleWordZhuyin": "ㄒㄧㄠˇ ㄋㄧㄠˇ",
-        "exampleWordVi": "Chim nhỏ"
+        "exampleWordVi": "Chim nhỏ",
+        "hanVietHint": "chim (hiếm ghép hiện đại)"
       },
       {
         "char": "貓",
@@ -2650,7 +2689,8 @@
         "strokeCount": 15,
         "exampleWord": "小貓",
         "exampleWordZhuyin": "ㄒㄧㄠˇ ㄇㄠ",
-        "exampleWordVi": "Mèo con"
+        "exampleWordVi": "Mèo con",
+        "hanVietHint": "linh 〔miêu〕 (靈貓)"
       }
     ],
     "vocabulary": [
@@ -2679,7 +2719,7 @@
         "categoryZh": "台灣生態",
         "isIdiom": false,
         "sentenceZh": "台灣藍鵲是台灣特有的美麗鳥類。",
-        "sentenceZhuyin": "ㄊㄞˊ ㄨㄢ ㄌㄢˊ ㄑㄩㄝˋ ㄕˋ ㄊㄞˊ ㄨㄢ ㄊㄜˋ ㄧㄡˇ ㄉㄜ˙ ㄇㄟˇ ㄌㄧˋ ㄋㄧㄠˇ ㄌㄟˋ。",
+        "sentenceZhuyin": "ㄊㄞˊ ㄨㄢ ㄌㄢˊ ㄑㄩㄝˋ ㄕˋ ㄊㄞˊ ㄨㄢ ㄊㄜˋ ㄧㄡˇ ˙ㄉㄜ ㄇㄟˇ ㄌㄧˋ ㄋㄧㄠˇ ㄌㄟˋ。",
         "sentenceVi": "Chim giẻ cùi lam là loài chim xinh đẹp đặc hữu của Đài Loan."
       }
     ],
@@ -2726,7 +2766,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "小",
@@ -2768,7 +2808,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "金",
@@ -2830,7 +2870,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "台",
@@ -2908,7 +2948,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "小",
@@ -2947,7 +2987,8 @@
         "strokeCount": 16,
         "exampleWord": "學校",
         "exampleWordZhuyin": "ㄒㄩㄝˊ ㄒㄧㄠˋ",
-        "exampleWordVi": "Trường học"
+        "exampleWordVi": "Trường học",
+        "hanVietHint": "〔học〕 sinh (學生)"
       },
       {
         "char": "生",
@@ -2960,7 +3001,8 @@
         "strokeCount": 5,
         "exampleWord": "學生",
         "exampleWordZhuyin": "ㄒㄩㄝˊ ㄕㄥ",
-        "exampleWordVi": "Học sinh"
+        "exampleWordVi": "Học sinh",
+        "hanVietHint": "〔sinh〕 hoạt (生活)"
       },
       {
         "char": "校",
@@ -2973,7 +3015,8 @@
         "strokeCount": 10,
         "exampleWord": "校園",
         "exampleWordZhuyin": "ㄒㄩㄝˊ ㄒㄧㄠˋ",
-        "exampleWordVi": "Khuôn viên trường"
+        "exampleWordVi": "Khuôn viên trường",
+        "hanVietHint": "〔hiệu〕 trưởng (校長)"
       },
       {
         "char": "師",
@@ -2986,7 +3029,8 @@
         "strokeCount": 10,
         "exampleWord": "老師",
         "exampleWordZhuyin": "ㄌㄠˇ ㄕ",
-        "exampleWordVi": "Thầy cô giáo"
+        "exampleWordVi": "Thầy cô giáo",
+        "hanVietHint": "giáo 〔sư〕 (教師)"
       }
     ],
     "vocabulary": [
@@ -3015,7 +3059,7 @@
         "categoryZh": "校園",
         "isIdiom": false,
         "sentenceZh": "我的同學從各地來到台灣。",
-        "sentenceZhuyin": "ㄨㄛˇ ㄉㄜ˙ ㄊㄨㄥˊ ㄒㄩㄝˊ ㄘㄨㄥˊ ㄍㄜˋ ㄉㄧˋ ㄌㄞˊ ㄉㄠˋ ㄊㄞˊ ㄨㄢ。",
+        "sentenceZhuyin": "ㄨㄛˇ ˙ㄉㄜ ㄊㄨㄥˊ ㄒㄩㄝˊ ㄘㄨㄥˊ ㄍㄜˋ ㄉㄧˋ ㄌㄞˊ ㄉㄠˋ ㄊㄞˊ ㄨㄢ。",
         "sentenceVi": "Các bạn học của tôi đến Đài Loan từ khắp mọi nơi."
       }
     ],
@@ -3062,7 +3106,7 @@
             ],
             [
               "著",
-              "ㄓㄜ˙"
+              "˙ㄓㄜ"
             ],
             [
               "書",
@@ -3120,7 +3164,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "老",
@@ -3162,7 +3206,7 @@
             ],
             [
               "們",
-              "ㄇㄣ˙"
+              "˙ㄇㄣ"
             ],
             [
               "一",
@@ -3216,7 +3260,7 @@
             ],
             [
               "個",
-              "ㄍㄜ˙"
+              "˙ㄍㄜ"
             ],
             [
               "認",
@@ -3228,7 +3272,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "好",
@@ -3271,7 +3315,8 @@
         "strokeCount": 10,
         "exampleWord": "看書",
         "exampleWordZhuyin": "ㄎㄢˋ ㄕㄨ",
-        "exampleWordVi": "Đọc sách"
+        "exampleWordVi": "Đọc sách",
+        "hanVietHint": "〔thư〕 pháp (書法)"
       },
       {
         "char": "筆",
@@ -3284,7 +3329,8 @@
         "strokeCount": 12,
         "exampleWord": "鉛筆",
         "exampleWordZhuyin": "ㄑㄧㄢ ㄅㄧˇ",
-        "exampleWordVi": "Bút chì"
+        "exampleWordVi": "Bút chì",
+        "hanVietHint": "〔bút〕 ký (筆記)"
       },
       {
         "char": "字",
@@ -3297,7 +3343,8 @@
         "strokeCount": 6,
         "exampleWord": "寫字",
         "exampleWordZhuyin": "ㄒㄧㄝˇ ㄗˋ",
-        "exampleWordVi": "Viết chữ"
+        "exampleWordVi": "Viết chữ",
+        "hanVietHint": "văn 〔tự〕 (文字)"
       },
       {
         "char": "寫",
@@ -3310,7 +3357,8 @@
         "strokeCount": 15,
         "exampleWord": "寫功課",
         "exampleWordZhuyin": "ㄒㄧㄝˇ ㄍㄨㄥ ㄎㄜˋ",
-        "exampleWordVi": "Làm bài tập"
+        "exampleWordVi": "Làm bài tập",
+        "hanVietHint": "miêu 〔tả〕 (描寫)"
       }
     ],
     "vocabulary": [
@@ -3325,7 +3373,7 @@
         "categoryZh": "文具",
         "isIdiom": false,
         "sentenceZh": "我的書包裡面有一個鉛筆盒。",
-        "sentenceZhuyin": "ㄨㄛˇ ㄉㄜ˙ ㄕㄨ ㄅㄠ ㄌㄧˇ ㄇㄧㄢˋ ㄧㄡˇ ㄧˊ ㄍㄜ˙ ㄑㄧㄢ ㄅㄧˇ ㄏㄜˊ。",
+        "sentenceZhuyin": "ㄨㄛˇ ˙ㄉㄜ ㄕㄨ ㄅㄠ ㄌㄧˇ ㄇㄧㄢˋ ㄧㄡˇ ㄧˊ ˙ㄍㄜ ㄑㄧㄢ ㄅㄧˇ ㄏㄜˊ。",
         "sentenceVi": "Trong cặp sách của tôi có một hộp bút chì."
       },
       {
@@ -3345,7 +3393,7 @@
     ],
     "reading": {
       "titleZh": "我的鉛筆盒",
-      "titleZhuyin": "ㄨㄛˇ ㄉㄜ˙ ㄑㄧㄢ ㄅㄧˇ ㄏㄜˊ",
+      "titleZhuyin": "ㄨㄛˇ ˙ㄉㄜ ㄑㄧㄢ ㄅㄧˇ ㄏㄜˊ",
       "titleVi": "Hộp bút chì của em",
       "sentences": [
         {
@@ -3556,7 +3604,7 @@
             ],
             [
               "得",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "整",
@@ -3603,7 +3651,8 @@
         "strokeCount": 9,
         "exampleWord": "紅茶",
         "exampleWordZhuyin": "ㄏㄨㄥˊ ㄔㄚˊ",
-        "exampleWordVi": "Hồng trà"
+        "exampleWordVi": "Hồng trà",
+        "hanVietHint": "〔hồng〕 hào (紅潤)"
       },
       {
         "char": "藍",
@@ -3616,7 +3665,8 @@
         "strokeCount": 17,
         "exampleWord": "藍天",
         "exampleWordZhuyin": "ㄌㄢˊ ㄊㄧㄢ",
-        "exampleWordVi": "Bầu trời xanh"
+        "exampleWordVi": "Bầu trời xanh",
+        "hanVietHint": "〔lam〕 ngọc (藍寶石)"
       },
       {
         "char": "白",
@@ -3629,7 +3679,8 @@
         "strokeCount": 5,
         "exampleWord": "白雲",
         "exampleWordZhuyin": "ㄅㄞˊ ㄩㄣˊ",
-        "exampleWordVi": "Mây trắng"
+        "exampleWordVi": "Mây trắng",
+        "hanVietHint": "minh 〔bạch〕 (明白)"
       },
       {
         "char": "黑",
@@ -3642,7 +3693,8 @@
         "strokeCount": 12,
         "exampleWord": "黑板",
         "exampleWordZhuyin": "ㄏㄟ ㄅㄢˇ",
-        "exampleWordVi": "Bảng đen"
+        "exampleWordVi": "Bảng đen",
+        "hanVietHint": "〔hắc〕 bạch (黑白)"
       }
     ],
     "vocabulary": [
@@ -3657,7 +3709,7 @@
         "categoryZh": "自然",
         "isIdiom": false,
         "sentenceZh": "今天是藍天白雲的好天氣。",
-        "sentenceZhuyin": "ㄐㄧㄣ ㄊㄧㄢ ㄕˋ ㄌㄢˊ ㄊㄧㄢ ㄅㄞˊ ㄩㄣˊ ㄉㄜ˙ ㄏㄠˇ ㄊㄧㄢ ㄑㄧˋ。",
+        "sentenceZhuyin": "ㄐㄧㄣ ㄊㄧㄢ ㄕˋ ㄌㄢˊ ㄊㄧㄢ ㄅㄞˊ ㄩㄣˊ ˙ㄉㄜ ㄏㄠˇ ㄊㄧㄢ ㄑㄧˋ。",
         "sentenceVi": "Hôm nay là ngày đẹp trời xanh mây trắng."
       },
       {
@@ -3671,13 +3723,13 @@
         "categoryZh": "教室",
         "isIdiom": false,
         "sentenceZh": "老師在黑板上寫了五個生字。",
-        "sentenceZhuyin": "ㄌㄠˇ ㄕ ㄗㄞˋ ㄏㄟ ㄅㄢˇ ㄕㄤˋ ㄒㄧㄝˇ ㄌㄜ˙ ㄨˇ ㄍㄜ˙ ㄕㄥ ㄗˋ。",
+        "sentenceZhuyin": "ㄌㄠˇ ㄕ ㄗㄞˋ ㄏㄟ ㄅㄢˇ ㄕㄤˋ ㄒㄧㄝˇ ˙ㄌㄜ ㄨˇ ˙ㄍㄜ ㄕㄥ ㄗˋ。",
         "sentenceVi": "Thầy cô đã viết năm chữ mới lên bảng đen."
       }
     ],
     "reading": {
       "titleZh": "彩色的畫布",
-      "titleZhuyin": "ㄘㄞˇ ㄙㄜˋ ㄉㄜ˙ ㄏㄨㄚˋ ㄅㄨˋ",
+      "titleZhuyin": "ㄘㄞˇ ㄙㄜˋ ˙ㄉㄜ ㄏㄨㄚˋ ㄅㄨˋ",
       "titleVi": "Bức tranh đầy màu sắc",
       "sentences": [
         {
@@ -3694,7 +3746,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "天",
@@ -3730,7 +3782,7 @@
             ],
             [
               "著",
-              "ㄓㄜ˙"
+              "˙ㄓㄜ"
             ],
             [
               "白",
@@ -3872,7 +3924,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "圖",
@@ -3943,7 +3995,8 @@
         "strokeCount": 6,
         "exampleWord": "吃飯",
         "exampleWordZhuyin": "ㄔ ㄈㄢˋ",
-        "exampleWordVi": "Ăn cơm"
+        "exampleWordVi": "Ăn cơm",
+        "hanVietHint": "ăn (hiếm ghép Hán-Việt)"
       },
       {
         "char": "喝",
@@ -3956,7 +4009,8 @@
         "strokeCount": 12,
         "exampleWord": "喝茶",
         "exampleWordZhuyin": "ㄏㄜ ㄔㄚˊ",
-        "exampleWordVi": "Uống trà"
+        "exampleWordVi": "Uống trà",
+        "hanVietHint": "uống (khẩu ngữ, ít ghép)"
       },
       {
         "char": "飯",
@@ -3969,7 +4023,8 @@
         "strokeCount": 12,
         "exampleWord": "午飯",
         "exampleWordZhuyin": "ㄨˇ ㄈㄢˋ",
-        "exampleWordVi": "Cơm trưa"
+        "exampleWordVi": "Cơm trưa",
+        "hanVietHint": "cơm (hiếm ghép Hán-Việt)"
       },
       {
         "char": "麵",
@@ -3982,7 +4037,8 @@
         "strokeCount": 20,
         "exampleWord": "牛肉麵",
         "exampleWordZhuyin": "ㄋㄧㄡˊ ㄖㄡˋ ㄇㄧㄢˋ",
-        "exampleWordVi": "Mì bò"
+        "exampleWordVi": "Mì bò",
+        "hanVietHint": "mì (hiếm ghép)"
       }
     ],
     "vocabulary": [
@@ -3997,7 +4053,7 @@
         "categoryZh": "台灣美食",
         "isIdiom": false,
         "sentenceZh": "這家店的牛肉麵非常好吃！",
-        "sentenceZhuyin": "ㄓㄜˋ ㄐㄧㄚ ㄉㄧㄢˋ ㄉㄜ˙ ㄋㄧㄡˊ ㄖㄡˋ ㄇㄧㄢˋ ㄈㄟ ㄔㄤˊ ㄏㄠˇ ㄔ！",
+        "sentenceZhuyin": "ㄓㄜˋ ㄐㄧㄚ ㄉㄧㄢˋ ˙ㄉㄜ ㄋㄧㄡˊ ㄖㄡˋ ㄇㄧㄢˋ ㄈㄟ ㄔㄤˊ ㄏㄠˇ ㄔ！",
         "sentenceVi": "Mì bò của tiệm này rất ngon!"
       },
       {
@@ -4011,7 +4067,7 @@
         "categoryZh": "台灣美食",
         "isIdiom": false,
         "sentenceZh": "一碗香噴噴的魯肉飯只要四十元。",
-        "sentenceZhuyin": "ㄧˋ ㄨㄢˇ ㄒㄧㄤ ㄆㄣ ㄆㄣ ㄉㄜ˙ ㄌㄨˇ ㄖㄡˋ ㄈㄢˋ ㄓˇ ㄧㄠˋ ㄙˋ ㄕˊ ㄩㄢˊ。",
+        "sentenceZhuyin": "ㄧˋ ㄨㄢˇ ㄒㄧㄤ ㄆㄣ ㄆㄣ ˙ㄉㄜ ㄌㄨˇ ㄖㄡˋ ㄈㄢˋ ㄓˇ ㄧㄠˋ ㄙˋ ㄕˊ ㄩㄢˊ。",
         "sentenceVi": "Một bát cơm thịt kho thơm lừng chỉ tốn 40 Đài tệ."
       }
     ],
@@ -4034,7 +4090,7 @@
             ],
             [
               "了",
-              "ㄌㄜ˙"
+              "˙ㄌㄜ"
             ],
             [
               "，",
@@ -4046,7 +4102,7 @@
             ],
             [
               "子",
-              "ㄗ˙"
+              "˙ㄗ"
             ],
             [
               "好",
@@ -4066,7 +4122,7 @@
             ],
             [
               "們",
-              "ㄇㄣ˙"
+              "˙ㄇㄣ"
             ],
             [
               "去",
@@ -4086,7 +4142,7 @@
             ],
             [
               "吧",
-              "ㄅㄚ˙"
+              "˙ㄅㄚ"
             ],
             [
               "！",
@@ -4108,7 +4164,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "牛",
@@ -4283,7 +4339,8 @@
         "strokeCount": 10,
         "exampleWord": "奶茶",
         "exampleWordZhuyin": "ㄋㄞˇ ㄔㄚˊ",
-        "exampleWordVi": "Trà sữa"
+        "exampleWordVi": "Trà sữa",
+        "hanVietHint": "〔trà〕 xanh (綠茶)"
       },
       {
         "char": "奶",
@@ -4296,7 +4353,8 @@
         "strokeCount": 5,
         "exampleWord": "牛奶",
         "exampleWordZhuyin": "ㄋㄧㄡˊ ㄋㄞˇ",
-        "exampleWordVi": "Sữa bò"
+        "exampleWordVi": "Sữa bò",
+        "hanVietHint": "ít ghép Hán-Việt (nghĩa: sữa)"
       },
       {
         "char": "冰",
@@ -4309,7 +4367,8 @@
         "strokeCount": 6,
         "exampleWord": "少冰",
         "exampleWordZhuyin": "ㄕㄠˇ ㄅㄧㄥ",
-        "exampleWordVi": "Ít đá"
+        "exampleWordVi": "Ít đá",
+        "hanVietHint": "〔băng〕 phiến (冰片)"
       },
       {
         "char": "甜",
@@ -4322,7 +4381,8 @@
         "strokeCount": 11,
         "exampleWord": "甜點",
         "exampleWordZhuyin": "ㄊㄧㄢˊ ㄉㄧㄢˇ",
-        "exampleWordVi": "Món tráng miệng"
+        "exampleWordVi": "Món tráng miệng",
+        "hanVietHint": "ngọt (hiếm ghép Hán-Việt)"
       }
     ],
     "vocabulary": [
@@ -4374,7 +4434,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "手",
@@ -4476,7 +4536,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "奶",
@@ -4530,7 +4590,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "珍",
@@ -4647,7 +4707,8 @@
         "strokeCount": 11,
         "exampleWord": "青菜",
         "exampleWordZhuyin": "ㄑㄧㄥ ㄘㄞˋ",
-        "exampleWordVi": "Rau xanh"
+        "exampleWordVi": "Rau xanh",
+        "hanVietHint": "rau (hiếm ghép Hán-Việt)"
       },
       {
         "char": "果",
@@ -4660,7 +4721,8 @@
         "strokeCount": 8,
         "exampleWord": "水果",
         "exampleWordZhuyin": "ㄕㄨㄟˇ ㄍㄨㄛˇ",
-        "exampleWordVi": "Trái cây"
+        "exampleWordVi": "Trái cây",
+        "hanVietHint": "hoa 〔quả〕 (花果)"
       },
       {
         "char": "瓜",
@@ -4673,7 +4735,8 @@
         "strokeCount": 5,
         "exampleWord": "西瓜",
         "exampleWordZhuyin": "ㄒㄧ ㄍㄨㄚ",
-        "exampleWordVi": "Dưa hấu"
+        "exampleWordVi": "Dưa hấu",
+        "hanVietHint": "dưa (vd: 〔qua〕 hồ; hiếm)"
       },
       {
         "char": "豆",
@@ -4686,7 +4749,8 @@
         "strokeCount": 7,
         "exampleWord": "豆漿",
         "exampleWordZhuyin": "ㄉㄡˋ ㄐㄧㄤ",
-        "exampleWordVi": "Sữa đậu nành"
+        "exampleWordVi": "Sữa đậu nành",
+        "hanVietHint": "〔đậu〕 nành (黃豆)"
       }
     ],
     "vocabulary": [
@@ -4701,7 +4765,7 @@
         "categoryZh": "飲食",
         "isIdiom": false,
         "sentenceZh": "台灣夏天的芒果和西瓜都很甜。",
-        "sentenceZhuyin": "ㄊㄞˊ ㄨㄢ ㄒㄧㄚˋ ㄊㄧㄢ ㄉㄜ˙ ㄇㄤˊ ㄍㄨㄛˇ ㄏㄢˋ ㄒㄧ ㄍㄨㄚ ㄉㄡ ㄏㄣˇ ㄊㄧㄢˊ。",
+        "sentenceZhuyin": "ㄊㄞˊ ㄨㄢ ㄒㄧㄚˋ ㄊㄧㄢ ˙ㄉㄜ ㄇㄤˊ ㄍㄨㄛˇ ㄏㄢˋ ㄒㄧ ㄍㄨㄚ ㄉㄡ ㄏㄣˇ ㄊㄧㄢˊ。",
         "sentenceVi": "Xoài và dưa hấu mùa hè ở Đài Loan đều rất ngọt."
       },
       {
@@ -4721,7 +4785,7 @@
     ],
     "reading": {
       "titleZh": "台灣的水果王國",
-      "titleZhuyin": "ㄊㄞˊ ㄨㄢ ㄉㄜ˙ ㄕㄨㄟˇ ㄍㄨㄛˇ ㄨㄤˊ ㄍㄨㄛˊ",
+      "titleZhuyin": "ㄊㄞˊ ㄨㄢ ˙ㄉㄜ ㄕㄨㄟˇ ㄍㄨㄛˇ ㄨㄤˊ ㄍㄨㄛˊ",
       "titleVi": "Vương quốc trái cây Đài Loan",
       "sentences": [
         {
@@ -4734,7 +4798,7 @@
             ],
             [
               "媽",
-              "ㄇㄚ˙"
+              "˙ㄇㄚ"
             ],
             [
               "帶",
@@ -4770,7 +4834,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "青",
@@ -4812,7 +4876,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "西",
@@ -4882,7 +4946,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "豆",
@@ -4983,7 +5047,8 @@
         "strokeCount": 4,
         "exampleWord": "今天",
         "exampleWordZhuyin": "ㄐㄧㄣ ㄊㄧㄢ",
-        "exampleWordVi": "Hôm nay"
+        "exampleWordVi": "Hôm nay",
+        "hanVietHint": "cổ 〔kim〕 (古今)"
       },
       {
         "char": "明",
@@ -4996,7 +5061,8 @@
         "strokeCount": 8,
         "exampleWord": "明天",
         "exampleWordZhuyin": "ㄇㄧㄥˊ ㄊㄧㄢ",
-        "exampleWordVi": "Ngày mai"
+        "exampleWordVi": "Ngày mai",
+        "hanVietHint": "văn 〔minh〕 (文明)"
       },
       {
         "char": "昨",
@@ -5009,7 +5075,8 @@
         "strokeCount": 9,
         "exampleWord": "昨天",
         "exampleWordZhuyin": "ㄗㄨㄛˊ ㄊㄧㄢ",
-        "exampleWordVi": "Hôm qua"
+        "exampleWordVi": "Hôm qua",
+        "hanVietHint": "〔tạc〕 dạ (昨夜)"
       },
       {
         "char": "午",
@@ -5022,7 +5089,8 @@
         "strokeCount": 4,
         "exampleWord": "中午",
         "exampleWordZhuyin": "ㄓㄨㄥ ㄨˇ",
-        "exampleWordVi": "Buổi trưa"
+        "exampleWordVi": "Buổi trưa",
+        "hanVietHint": "chính 〔ngọ〕 (正午)"
       }
     ],
     "vocabulary": [
@@ -5051,7 +5119,7 @@
         "categoryZh": "時間",
         "isIdiom": false,
         "sentenceZh": "台灣的小學生中午會在教室吃營養午餐。",
-        "sentenceZhuyin": "ㄊㄞˊ ㄨㄢ ㄉㄜ˙ ㄒㄧㄠˇ ㄒㄩㄝˊ ㄕㄥ ㄓㄨㄥ ㄨˇ ㄏㄨㄟˋ ㄗㄞˋ ㄐㄧㄠˋ ㄕˋ ㄔ ㄧㄥˊ ㄧㄤˇ ㄨˇ ㄘㄢ。",
+        "sentenceZhuyin": "ㄊㄞˊ ㄨㄢ ˙ㄉㄜ ㄒㄧㄠˇ ㄒㄩㄝˊ ㄕㄥ ㄓㄨㄥ ㄨˇ ㄏㄨㄟˋ ㄗㄞˋ ㄐㄧㄠˋ ㄕˋ ㄔ ㄧㄥˊ ㄧㄤˇ ㄨˇ ㄘㄢ。",
         "sentenceVi": "Học sinh tiểu học Đài Loan buổi trưa ăn cơm trưa dinh dưỡng ngay tại lớp."
       }
     ],
@@ -5160,7 +5228,7 @@
             ],
             [
               "們",
-              "ㄇㄣ˙"
+              "˙ㄇㄣ"
             ],
             [
               "在",
@@ -5234,7 +5302,7 @@
             ],
             [
               "爸",
-              "ㄅㄚ˙"
+              "˙ㄅㄚ"
             ],
             [
               "要",
@@ -5292,7 +5360,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "計",
@@ -5312,7 +5380,7 @@
             ],
             [
               "得",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "真",
@@ -5355,7 +5423,8 @@
         "strokeCount": 17,
         "exampleWord": "幾點",
         "exampleWordZhuyin": "ㄐㄧˇ ㄉㄧㄢˇ",
-        "exampleWordVi": "Mấy giờ?"
+        "exampleWordVi": "Mấy giờ?",
+        "hanVietHint": "địa 〔điểm〕 (地點)"
       },
       {
         "char": "分",
@@ -5368,7 +5437,8 @@
         "strokeCount": 4,
         "exampleWord": "十分鐘",
         "exampleWordZhuyin": "ㄕˊ ㄈㄣ ㄓㄨㄥ",
-        "exampleWordVi": "Mười phút"
+        "exampleWordVi": "Mười phút",
+        "hanVietHint": "〔phân〕 số (分數)"
       },
       {
         "char": "年",
@@ -5381,7 +5451,8 @@
         "strokeCount": 6,
         "exampleWord": "今年",
         "exampleWordZhuyin": "ㄐㄧㄣ ㄋㄧㄢˊ",
-        "exampleWordVi": "Năm nay"
+        "exampleWordVi": "Năm nay",
+        "hanVietHint": "thanh 〔niên〕 (青年)"
       },
       {
         "char": "週",
@@ -5394,7 +5465,8 @@
         "strokeCount": 11,
         "exampleWord": "週末",
         "exampleWordZhuyin": "ㄓㄡ ㄇㄛˋ",
-        "exampleWordVi": "Cuối tuần"
+        "exampleWordVi": "Cuối tuần",
+        "hanVietHint": "〔chu〕 kỳ (週期)"
       }
     ],
     "vocabulary": [
@@ -5429,7 +5501,7 @@
     ],
     "reading": {
       "titleZh": "幾點幾分了？",
-      "titleZhuyin": "ㄐㄧˇ ㄉㄧㄢˇ ㄐㄧˇ ㄈㄣ ㄌㄜ˙",
+      "titleZhuyin": "ㄐㄧˇ ㄉㄧㄢˇ ㄐㄧˇ ㄈㄣ ˙ㄌㄜ",
       "titleVi": "Mấy giờ mấy phút rồi?",
       "sentences": [
         {
@@ -5548,7 +5620,7 @@
             ],
             [
               "了",
-              "ㄌㄜ˙"
+              "˙ㄌㄜ"
             ],
             [
               "。",
@@ -5578,7 +5650,7 @@
             ],
             [
               "們",
-              "ㄇㄣ˙"
+              "˙ㄇㄣ"
             ],
             [
               "每",
@@ -5586,7 +5658,7 @@
             ],
             [
               "個",
-              "ㄍㄜ˙"
+              "˙ㄍㄜ"
             ],
             [
               "星",
@@ -5644,7 +5716,7 @@
             ],
             [
               "了",
-              "ㄌㄜ˙"
+              "˙ㄌㄜ"
             ],
             [
               "週",
@@ -5711,7 +5783,8 @@
         "strokeCount": 9,
         "exampleWord": "大風",
         "exampleWordZhuyin": "ㄉㄚˋ ㄈㄥ",
-        "exampleWordVi": "Gió lớn"
+        "exampleWordVi": "Gió lớn",
+        "hanVietHint": "〔phong〕 trào (風潮)"
       },
       {
         "char": "雨",
@@ -5724,7 +5797,8 @@
         "strokeCount": 8,
         "exampleWord": "下雨",
         "exampleWordZhuyin": "ㄒㄧㄚˋ ㄩˇ",
-        "exampleWordVi": "Trời mưa"
+        "exampleWordVi": "Trời mưa",
+        "hanVietHint": "〔vũ〕 lượng (雨量)"
       },
       {
         "char": "雲",
@@ -5737,7 +5811,8 @@
         "strokeCount": 12,
         "exampleWord": "烏雲",
         "exampleWordZhuyin": "ㄨ ㄩㄣˊ",
-        "exampleWordVi": "Mây đen"
+        "exampleWordVi": "Mây đen",
+        "hanVietHint": "mây (hiếm ghép hiện đại)"
       },
       {
         "char": "晴",
@@ -5750,7 +5825,8 @@
         "strokeCount": 12,
         "exampleWord": "晴天",
         "exampleWordZhuyin": "ㄑㄧㄥˊ ㄊㄧㄢ",
-        "exampleWordVi": "Ngày nắng"
+        "exampleWordVi": "Ngày nắng",
+        "hanVietHint": "ít ghép Hán-Việt (nghĩa: trời nắng)"
       }
     ],
     "vocabulary": [
@@ -5779,13 +5855,13 @@
         "categoryZh": "天氣",
         "isIdiom": false,
         "sentenceZh": "下雨天出門記得帶雨傘。",
-        "sentenceZhuyin": "ㄒㄧㄚˋ ㄩˇ ㄊㄧㄢ ㄔㄨ ㄇㄣˊ ㄐㄧˋ ㄉㄜ˙ ㄉㄞˋ ㄩˇ ㄙㄢˇ。",
+        "sentenceZhuyin": "ㄒㄧㄚˋ ㄩˇ ㄊㄧㄢ ㄔㄨ ㄇㄣˊ ㄐㄧˋ ˙ㄉㄜ ㄉㄞˋ ㄩˇ ㄙㄢˇ。",
         "sentenceVi": "Ngày mưa ra ngoài nhớ mang theo ô dù."
       }
     ],
     "reading": {
       "titleZh": "多變的天氣",
-      "titleZhuyin": "ㄉㄨㄛ ㄅㄧㄢˋ ㄉㄜ˙ ㄊㄧㄢ ㄑㄧˋ",
+      "titleZhuyin": "ㄉㄨㄛ ㄅㄧㄢˋ ˙ㄉㄜ ㄊㄧㄢ ㄑㄧˋ",
       "titleVi": "Thời tiết thay đổi thất thường",
       "sentences": [
         {
@@ -5868,7 +5944,7 @@
             ],
             [
               "了",
-              "ㄌㄜ˙"
+              "˙ㄌㄜ"
             ],
             [
               "下",
@@ -5982,7 +6058,7 @@
             ],
             [
               "了",
-              "ㄌㄜ˙"
+              "˙ㄌㄜ"
             ],
             [
               "。",
@@ -6044,7 +6120,7 @@
             ],
             [
               "著",
-              "ㄓㄜ˙"
+              "˙ㄓㄜ"
             ],
             [
               "雨",
@@ -6083,7 +6159,8 @@
         "strokeCount": 11,
         "exampleWord": "眼睛",
         "exampleWordZhuyin": "ㄧㄢˇ ㄐㄧㄥ",
-        "exampleWordVi": "Đôi mắt"
+        "exampleWordVi": "Đôi mắt",
+        "hanVietHint": "〔nhãn〕 cầu (眼球)"
       },
       {
         "char": "耳",
@@ -6095,8 +6172,9 @@
         "radical": "耳",
         "strokeCount": 6,
         "exampleWord": "耳朵",
-        "exampleWordZhuyin": "ㄦˇ ㄉㄨㄛ˙",
-        "exampleWordVi": "Lỗ tai"
+        "exampleWordZhuyin": "ㄦˇ ˙ㄉㄨㄛ",
+        "exampleWordVi": "Lỗ tai",
+        "hanVietHint": "mộc 〔nhĩ〕 (木耳)"
       },
       {
         "char": "看",
@@ -6109,7 +6187,8 @@
         "strokeCount": 9,
         "exampleWord": "看書",
         "exampleWordZhuyin": "ㄎㄢˋ ㄕㄨ",
-        "exampleWordVi": "Đọc sách"
+        "exampleWordVi": "Đọc sách",
+        "hanVietHint": "〔khán〕 đài (看台)"
       },
       {
         "char": "聽",
@@ -6122,7 +6201,8 @@
         "strokeCount": 22,
         "exampleWord": "聽音樂",
         "exampleWordZhuyin": "ㄊㄧㄥ ㄧㄣ ㄩㄝˋ",
-        "exampleWordVi": "Nghe nhạc"
+        "exampleWordVi": "Nghe nhạc",
+        "hanVietHint": "〔thính〕 giác (聽覺)"
       }
     ],
     "vocabulary": [
@@ -6143,7 +6223,7 @@
       {
         "id": "g2_l10_v2",
         "word": "聽得懂",
-        "zhuyin": "ㄊㄧㄥ ㄉㄜ˙ ㄉㄨㄥˇ",
+        "zhuyin": "ㄊㄧㄥ ˙ㄉㄜ ㄉㄨㄥˇ",
         "pinyin": "tīng de dǒng",
         "hanViet": "Thính đắc đổng",
         "meaningVi": "Nghe hiểu được",
@@ -6151,7 +6231,7 @@
         "categoryZh": "溝通",
         "isIdiom": false,
         "sentenceZh": "多練習發音就能聽得懂台灣話。",
-        "sentenceZhuyin": "ㄉㄨㄛ ㄌㄧㄢˋ ㄒㄧˊ ㄈㄚ ㄧㄣ ㄐㄧㄡˋ ㄋㄥˊ ㄊㄧㄥ ㄉㄜ˙ ㄉㄨㄥˇ ㄊㄞˊ ㄨㄢ ㄏㄨㄚˋ。",
+        "sentenceZhuyin": "ㄉㄨㄛ ㄌㄧㄢˋ ㄒㄧˊ ㄈㄚ ㄧㄣ ㄐㄧㄡˋ ㄋㄥˊ ㄊㄧㄥ ˙ㄉㄜ ㄉㄨㄥˇ ㄊㄞˊ ㄨㄢ ㄏㄨㄚˋ。",
         "sentenceVi": "Luyện phát âm nhiều thì sẽ nghe hiểu được tiếng Đài Loan."
       }
     ],
@@ -6170,7 +6250,7 @@
             ],
             [
               "們",
-              "ㄇㄣ˙"
+              "˙ㄇㄣ"
             ],
             [
               "有",
@@ -6194,7 +6274,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "眼",
@@ -6222,7 +6302,7 @@
             ],
             [
               "朵",
-              "ㄉㄨㄛ˙"
+              "˙ㄉㄨㄛ"
             ],
             [
               "。",
@@ -6264,7 +6344,7 @@
             ],
             [
               "著",
-              "ㄓㄜ˙"
+              "˙ㄓㄜ"
             ],
             [
               "課",
@@ -6284,7 +6364,7 @@
             ],
             [
               "朵",
-              "ㄉㄨㄛ˙"
+              "˙ㄉㄨㄛ"
             ],
             [
               "專",
@@ -6400,7 +6480,7 @@
             ],
             [
               "得",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "懂",
@@ -6416,7 +6496,7 @@
             ],
             [
               "得",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "懂",
@@ -6424,7 +6504,7 @@
             ],
             [
               "了",
-              "ㄌㄜ˙"
+              "˙ㄌㄜ"
             ],
             [
               "。",
@@ -6455,7 +6535,8 @@
         "strokeCount": 7,
         "exampleWord": "公車",
         "exampleWordZhuyin": "ㄍㄨㄥ ㄔㄜ",
-        "exampleWordVi": "Xe buýt"
+        "exampleWordVi": "Xe buýt",
+        "hanVietHint": "〔xa〕 lộ (車路)"
       },
       {
         "char": "站",
@@ -6468,7 +6549,8 @@
         "strokeCount": 10,
         "exampleWord": "捷運站",
         "exampleWordZhuyin": "ㄐㄧㄝˊ ㄩㄣˋ ㄓㄢˋ",
-        "exampleWordVi": "Ga MRT"
+        "exampleWordVi": "Ga MRT",
+        "hanVietHint": "〔trạm〕 xe (車站)"
       },
       {
         "char": "路",
@@ -6481,7 +6563,8 @@
         "strokeCount": 13,
         "exampleWord": "馬路",
         "exampleWordZhuyin": "ㄇㄚˇ ㄌㄨˋ",
-        "exampleWordVi": "Đường cái"
+        "exampleWordVi": "Đường cái",
+        "hanVietHint": "quốc 〔lộ〕 (國路)"
       },
       {
         "char": "船",
@@ -6494,7 +6577,8 @@
         "strokeCount": 11,
         "exampleWord": "搭船",
         "exampleWordZhuyin": "ㄉㄚ ㄔㄨㄢˊ",
-        "exampleWordVi": "Đi tàu thủy"
+        "exampleWordVi": "Đi tàu thủy",
+        "hanVietHint": "chiến 〔thuyền〕 (戰船)"
       }
     ],
     "vocabulary": [
@@ -6529,7 +6613,7 @@
     ],
     "reading": {
       "titleZh": "方便的台灣交通",
-      "titleZhuyin": "ㄈㄤ ㄅㄧㄢˋ ㄉㄜ˙ ㄊㄞˊ ㄨㄢ ㄐㄧㄠ ㄊㄨㄥ",
+      "titleZhuyin": "ㄈㄤ ㄅㄧㄢˋ ˙ㄉㄜ ㄊㄞˊ ㄨㄢ ㄐㄧㄠ ㄊㄨㄥ",
       "titleVi": "Giao thông Đài Loan tiện lợi",
       "sentences": [
         {
@@ -6624,7 +6708,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "捷",
@@ -6780,7 +6864,7 @@
             ],
             [
               "呢",
-              "ㄋㄜ˙"
+              "˙ㄋㄜ"
             ],
             [
               "！",
@@ -6811,7 +6895,8 @@
         "strokeCount": 5,
         "exampleWord": "左轉",
         "exampleWordZhuyin": "ㄗㄨㄛˇ ㄓㄨㄢˇ",
-        "exampleWordVi": "Rẽ trái"
+        "exampleWordVi": "Rẽ trái",
+        "hanVietHint": "〔tả〕 hữu (左右)"
       },
       {
         "char": "右",
@@ -6824,7 +6909,8 @@
         "strokeCount": 5,
         "exampleWord": "右邊",
         "exampleWordZhuyin": "ㄧㄡˋ ㄅㄧㄢ",
-        "exampleWordVi": "Bên phải"
+        "exampleWordVi": "Bên phải",
+        "hanVietHint": "tả 〔hữu〕 (左右)"
       },
       {
         "char": "前",
@@ -6837,7 +6923,8 @@
         "strokeCount": 9,
         "exampleWord": "前面",
         "exampleWordZhuyin": "ㄑㄧㄢˊ ㄇㄧㄢˋ",
-        "exampleWordVi": "Phía trước"
+        "exampleWordVi": "Phía trước",
+        "hanVietHint": "〔tiền〕 tiến (前進)"
       },
       {
         "char": "後",
@@ -6850,7 +6937,8 @@
         "strokeCount": 9,
         "exampleWord": "後面",
         "exampleWordZhuyin": "ㄏㄡˋ ㄇㄧㄢˋ",
-        "exampleWordVi": "Phía sau"
+        "exampleWordVi": "Phía sau",
+        "hanVietHint": "〔hậu〕 quả (後果)"
       }
     ],
     "vocabulary": [
@@ -6865,7 +6953,7 @@
         "categoryZh": "問路",
         "isIdiom": false,
         "sentenceZh": "走到十字路口再往右轉就到了。",
-        "sentenceZhuyin": "ㄗㄡˇ ㄉㄠˋ ㄕˊ ㄗˋ ㄌㄨˋ ㄎㄡˇ ㄗㄞˋ ㄨㄤˇ ㄧㄡˋ ㄓㄨㄢˇ ㄐㄧㄡˋ ㄉㄠˋ ㄌㄜ˙。",
+        "sentenceZhuyin": "ㄗㄡˇ ㄉㄠˋ ㄕˊ ㄗˋ ㄌㄨˋ ㄎㄡˇ ㄗㄞˋ ㄨㄤˇ ㄧㄡˋ ㄓㄨㄢˇ ㄐㄧㄡˋ ㄉㄠˋ ˙ㄌㄜ。",
         "sentenceVi": "Đi đến ngã tư rồi rẽ phải là tới nơi."
       },
       {
@@ -6879,13 +6967,13 @@
         "categoryZh": "方位",
         "isIdiom": false,
         "sentenceZh": "過馬路要看清楚前後左右的來車。",
-        "sentenceZhuyin": "ㄍㄨㄛˋ ㄇㄚˇ ㄌㄨˋ ㄧㄠˋ ㄎㄢˋ ㄑㄧㄥ ㄔㄨˇ ㄑㄧㄢˊ ㄏㄡˋ ㄗㄨㄛˇ ㄧㄡˋ ㄉㄜ˙ ㄌㄞˊ ㄔㄜ。",
+        "sentenceZhuyin": "ㄍㄨㄛˋ ㄇㄚˇ ㄌㄨˋ ㄧㄠˋ ㄎㄢˋ ㄑㄧㄥ ㄔㄨˇ ㄑㄧㄢˊ ㄏㄡˋ ㄗㄨㄛˇ ㄧㄡˋ ˙ㄉㄜ ㄌㄞˊ ㄔㄜ。",
         "sentenceVi": "Qua đường phải quan sát kỹ xe cộ trước sau trái phải."
       }
     ],
     "reading": {
       "titleZh": "請問怎麼走？",
-      "titleZhuyin": "ㄑㄧㄥˇ ㄨㄣˋ ㄗㄣˇ ㄇㄜ˙ ㄗㄡˇ",
+      "titleZhuyin": "ㄑㄧㄥˇ ㄨㄣˋ ㄗㄣˇ ˙ㄇㄜ ㄗㄡˇ",
       "titleVi": "Xin hỏi đi đường nào?",
       "sentences": [
         {
@@ -6910,7 +6998,7 @@
             ],
             [
               "思",
-              "ㄙ˙"
+              "˙ㄙ"
             ],
             [
               "，",
@@ -7156,7 +7244,7 @@
             ],
             [
               "麼",
-              "ㄇㄜ˙"
+              "˙ㄇㄜ"
             ],
             [
               "近",
@@ -7184,7 +7272,7 @@
             ],
             [
               "謝",
-              "ㄒㄧㄝ˙"
+              "˙ㄒㄧㄝ"
             ],
             [
               "你",
@@ -7192,7 +7280,7 @@
             ],
             [
               "了",
-              "ㄌㄜ˙"
+              "˙ㄌㄜ"
             ],
             [
               "！",
@@ -7227,7 +7315,8 @@
         "strokeCount": 3,
         "exampleWord": "樓上",
         "exampleWordZhuyin": "ㄌㄡˊ ㄕㄤˋ",
-        "exampleWordVi": "Tầng trên"
+        "exampleWordVi": "Tầng trên",
+        "hanVietHint": "〔thượng〕 đẳng (上等)"
       },
       {
         "char": "下",
@@ -7240,7 +7329,8 @@
         "strokeCount": 3,
         "exampleWord": "下車",
         "exampleWordZhuyin": "ㄒㄧㄚˋ ㄔㄜ",
-        "exampleWordVi": "Xuống xe"
+        "exampleWordVi": "Xuống xe",
+        "hanVietHint": "〔hạ〕 cấp (下級)"
       },
       {
         "char": "裡",
@@ -7253,7 +7343,8 @@
         "strokeCount": 12,
         "exampleWord": "裡面",
         "exampleWordZhuyin": "ㄌㄧˇ ㄇㄧㄢˋ",
-        "exampleWordVi": "Bên trong"
+        "exampleWordVi": "Bên trong",
+        "hanVietHint": "bên trong (hiếm ghép)"
       },
       {
         "char": "外",
@@ -7266,7 +7357,8 @@
         "strokeCount": 5,
         "exampleWord": "外面",
         "exampleWordZhuyin": "ㄨㄞˋ ㄇㄧㄢˋ",
-        "exampleWordVi": "Bên ngoài"
+        "exampleWordVi": "Bên ngoài",
+        "hanVietHint": "〔ngoại〕 ngữ (外語)"
       }
     ],
     "vocabulary": [
@@ -7295,13 +7387,13 @@
         "categoryZh": "空間",
         "isIdiom": false,
         "sentenceZh": "過年前我們把家裡裡外外都打掃乾淨。",
-        "sentenceZhuyin": "ㄍㄨㄛˋ ㄋㄧㄢˊ ㄑㄧㄢˊ ㄨㄛˇ ㄇㄣ˙ ㄅㄚˇ ㄐㄧㄚ ㄌㄧˇ ㄌㄧˇ ㄨㄞˋ ㄨㄞˋ ㄉㄡ ㄉㄚˇ ㄙㄠˇ ㄍㄢ ㄐㄧㄥˋ。",
+        "sentenceZhuyin": "ㄍㄨㄛˋ ㄋㄧㄢˊ ㄑㄧㄢˊ ㄨㄛˇ ˙ㄇㄣ ㄅㄚˇ ㄐㄧㄚ ㄌㄧˇ ㄌㄧˇ ㄨㄞˋ ㄨㄞˋ ㄉㄡ ㄉㄚˇ ㄙㄠˇ ㄍㄢ ㄐㄧㄥˋ。",
         "sentenceVi": "Trước Tết chúng tôi dọn dẹp sạch sẽ cả trong lẫn ngoài nhà."
       }
     ],
     "reading": {
       "titleZh": "上下裡外的世界",
-      "titleZhuyin": "ㄕㄤˋ ㄒㄧㄚˋ ㄌㄧˇ ㄨㄞˋ ㄉㄜ˙ ㄕˋ ㄐㄧㄝˋ",
+      "titleZhuyin": "ㄕㄤˋ ㄒㄧㄚˋ ㄌㄧˇ ㄨㄞˋ ˙ㄉㄜ ㄕˋ ㄐㄧㄝˋ",
       "titleVi": "Thế giới trên dưới trong ngoài",
       "sentences": [
         {
@@ -7400,7 +7492,7 @@
             ],
             [
               "著",
-              "ㄓㄜ˙"
+              "˙ㄓㄜ"
             ],
             [
               "課",
@@ -7420,7 +7512,7 @@
             ],
             [
               "子",
-              "ㄗ˙"
+              "˙ㄗ"
             ],
             [
               "下",
@@ -7436,7 +7528,7 @@
             ],
             [
               "著",
-              "ㄓㄜ˙"
+              "˙ㄓㄜ"
             ],
             [
               "書",
@@ -7506,7 +7598,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "陽",
@@ -7548,7 +7640,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "時",
@@ -7568,7 +7660,7 @@
             ],
             [
               "得",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "先",
@@ -7619,7 +7711,8 @@
         "strokeCount": 8,
         "exampleWord": "大門",
         "exampleWordZhuyin": "ㄉㄚˋ ㄇㄣˊ",
-        "exampleWordVi": "Cổng chính"
+        "exampleWordVi": "Cổng chính",
+        "hanVietHint": "chuyên 〔môn〕 (專門)"
       },
       {
         "char": "窗",
@@ -7632,7 +7725,8 @@
         "strokeCount": 12,
         "exampleWord": "窗戶",
         "exampleWordZhuyin": "ㄔㄨㄤ ㄏㄨˋ",
-        "exampleWordVi": "Cửa sổ"
+        "exampleWordVi": "Cửa sổ",
+        "hanVietHint": "〔song〕 cửa (門窗)"
       },
       {
         "char": "房",
@@ -7645,7 +7739,8 @@
         "strokeCount": 8,
         "exampleWord": "房間",
         "exampleWordZhuyin": "ㄈㄤˊ ㄐㄧㄢ",
-        "exampleWordVi": "Căn phòng"
+        "exampleWordVi": "Căn phòng",
+        "hanVietHint": "〔phòng〕 ốc (房屋)"
       },
       {
         "char": "廳",
@@ -7658,7 +7753,8 @@
         "strokeCount": 25,
         "exampleWord": "客廳",
         "exampleWordZhuyin": "ㄎㄜˋ ㄊㄧㄥ",
-        "exampleWordVi": "Phòng khách"
+        "exampleWordVi": "Phòng khách",
+        "hanVietHint": "tiền 〔sảnh〕 (前廳)"
       }
     ],
     "vocabulary": [
@@ -7687,13 +7783,13 @@
         "categoryZh": "生活",
         "isIdiom": false,
         "sentenceZh": "早上起床記得開窗透氣。",
-        "sentenceZhuyin": "ㄗㄠˇ ㄕㄤˋ ㄑㄧˇ ㄔㄨㄤˊ ㄐㄧˋ ㄉㄜ˙ ㄎㄞ ㄔㄨㄤ ㄊㄡˋ ㄑㄧˋ。",
+        "sentenceZhuyin": "ㄗㄠˇ ㄕㄤˋ ㄑㄧˇ ㄔㄨㄤˊ ㄐㄧˋ ˙ㄉㄜ ㄎㄞ ㄔㄨㄤ ㄊㄡˋ ㄑㄧˋ。",
         "sentenceVi": "Sáng thức dậy nhớ mở cửa sổ cho thoáng khí."
       }
     ],
     "reading": {
       "titleZh": "溫暖的家園",
-      "titleZhuyin": "ㄨㄣ ㄋㄨㄢˇ ㄉㄜ˙ ㄐㄧㄚ ㄩㄢˊ",
+      "titleZhuyin": "ㄨㄣ ㄋㄨㄢˇ ˙ㄉㄜ ㄐㄧㄚ ㄩㄢˊ",
       "titleVi": "Tổ ấm thân thương",
       "sentences": [
         {
@@ -7746,7 +7842,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "客",
@@ -7772,7 +7868,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "房",
@@ -7828,7 +7924,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "窗",
@@ -7960,7 +8056,7 @@
             ],
             [
               "個",
-              "ㄍㄜ˙"
+              "˙ㄍㄜ"
             ],
             [
               "房",
@@ -7968,7 +8064,7 @@
             ],
             [
               "子",
-              "ㄗ˙"
+              "˙ㄗ"
             ],
             [
               "充",
@@ -8015,7 +8111,8 @@
         "strokeCount": 8,
         "exampleWord": "便利商店",
         "exampleWordZhuyin": "ㄅㄧㄢˋ ㄌㄧˋ ㄕㄤ ㄉㄧㄢˋ",
-        "exampleWordVi": "Cửa hàng tiện lợi"
+        "exampleWordVi": "Cửa hàng tiện lợi",
+        "hanVietHint": "tửu 〔điếm〕 (酒店)"
       },
       {
         "char": "買",
@@ -8028,7 +8125,8 @@
         "strokeCount": 12,
         "exampleWord": "買東西",
         "exampleWordZhuyin": "ㄇㄞˇ ㄉㄨㄥ ㄒㄧ",
-        "exampleWordVi": "Mua đồ"
+        "exampleWordVi": "Mua đồ",
+        "hanVietHint": "mua (hiếm ghép)"
       },
       {
         "char": "賣",
@@ -8041,7 +8139,8 @@
         "strokeCount": 15,
         "exampleWord": "賣菜",
         "exampleWordZhuyin": "ㄇㄞˋ ㄘㄞˋ",
-        "exampleWordVi": "Bán rau"
+        "exampleWordVi": "Bán rau",
+        "hanVietHint": "thương 〔mại〕 (商賣)"
       },
       {
         "char": "錢",
@@ -8054,7 +8153,8 @@
         "strokeCount": 16,
         "exampleWord": "多少錢",
         "exampleWordZhuyin": "ㄉㄨㄛ ㄕㄠˇ ㄑㄧㄢˊ",
-        "exampleWordVi": "Bao nhiêu tiền?"
+        "exampleWordVi": "Bao nhiêu tiền?",
+        "hanVietHint": "của cải (từ thuần Việt là \"tiền\")"
       }
     ],
     "vocabulary": [
@@ -8069,7 +8169,7 @@
         "categoryZh": "生活",
         "isIdiom": false,
         "sentenceZh": "台灣的便利商店二十四小時都有開。",
-        "sentenceZhuyin": "ㄊㄞˊ ㄨㄢ ㄉㄜ˙ ㄅㄧㄢˋ ㄌㄧˋ ㄕㄤ ㄉㄧㄢˋ ㄦˋ ㄕˊ ㄙˋ ㄒㄧㄠˇ ㄕˊ ㄉㄡ ㄧㄡˇ ㄎㄞ。",
+        "sentenceZhuyin": "ㄊㄞˊ ㄨㄢ ˙ㄉㄜ ㄅㄧㄢˋ ㄌㄧˋ ㄕㄤ ㄉㄧㄢˋ ㄦˋ ㄕˊ ㄙˋ ㄒㄧㄠˇ ㄕˊ ㄉㄡ ㄧㄡˇ ㄎㄞ。",
         "sentenceVi": "Cửa hàng tiện lợi ở Đài Loan mở cửa suốt 24 giờ."
       },
       {
@@ -8083,7 +8183,7 @@
         "categoryZh": "購物",
         "isIdiom": false,
         "sentenceZh": "老闆，請問這個便當多少錢？",
-        "sentenceZhuyin": "ㄌㄠˇ ㄅㄢˇ，ㄑㄧㄥˇ ㄨㄣˋ ㄓㄜˋ ㄍㄜ˙ ㄅㄧㄢˋ ㄉㄤ ㄉㄨㄛ ㄕㄠˇ ㄑㄧㄢˊ？",
+        "sentenceZhuyin": "ㄌㄠˇ ㄅㄢˇ，ㄑㄧㄥˇ ㄨㄣˋ ㄓㄜˋ ˙ㄍㄜ ㄅㄧㄢˋ ㄉㄤ ㄉㄨㄛ ㄕㄠˇ ㄑㄧㄢˊ？",
         "sentenceVi": "Ông/Bà chủ ơi, xin hỏi hộp cơm này bao nhiêu tiền?"
       }
     ],
@@ -8332,7 +8432,7 @@
             ],
             [
               "地",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "說",
@@ -8372,7 +8472,7 @@
             ],
             [
               "謝",
-              "ㄒㄧㄝ˙"
+              "˙ㄒㄧㄝ"
             ],
             [
               "！",
@@ -8407,7 +8507,8 @@
         "strokeCount": 4,
         "exampleWord": "一百元",
         "exampleWordZhuyin": "ㄧˋ ㄅㄞˇ ㄩㄢˊ",
-        "exampleWordVi": "100 Đài tệ"
+        "exampleWordVi": "100 Đài tệ",
+        "hanVietHint": "nhị 〔nguyên〕 (二元)"
       },
       {
         "char": "塊",
@@ -8420,7 +8521,8 @@
         "strokeCount": 13,
         "exampleWord": "五十塊",
         "exampleWordZhuyin": "ㄨˇ ㄕˊ ㄎㄨㄞˋ",
-        "exampleWordVi": "50 đồng"
+        "exampleWordVi": "50 đồng",
+        "hanVietHint": "huyết 〔khối〕 (血塊)"
       },
       {
         "char": "貴",
@@ -8432,8 +8534,9 @@
         "radical": "貝",
         "strokeCount": 12,
         "exampleWord": "太貴了",
-        "exampleWordZhuyin": "ㄊㄞˋ ㄍㄨㄟˋ ㄌㄜ˙",
-        "exampleWordVi": "Đắt quá"
+        "exampleWordZhuyin": "ㄊㄞˋ ㄍㄨㄟˋ ˙ㄌㄜ",
+        "exampleWordVi": "Đắt quá",
+        "hanVietHint": "phú 〔quý〕 (富貴)"
       },
       {
         "char": "便",
@@ -8446,7 +8549,8 @@
         "strokeCount": 9,
         "exampleWord": "便宜",
         "exampleWordZhuyin": "ㄆㄧㄢˊ ㄧˊ",
-        "exampleWordVi": "Rẻ"
+        "exampleWordVi": "Rẻ",
+        "hanVietHint": "bất 〔tiện〕 (不便)"
       }
     ],
     "vocabulary": [
@@ -8454,20 +8558,20 @@
         "id": "g3_l6_v1",
         "word": "又便宜又好",
         "zhuyin": "ㄧㄡˋ ㄆㄧㄢˊ ㄧˊ ㄧㄡˋ ㄏㄠˇ",
-        "pinyin": "yòu pián yi yòu hǎo",
+        "pinyin": "yòu pián yí yòu hǎo",
         "hanViet": "Hựu tiện nghi hựu hảo",
         "meaningVi": "Vừa rẻ vừa tốt",
         "categoryVi": "Mua sắm",
         "categoryZh": "購物",
         "isIdiom": false,
         "sentenceZh": "這個市場的水果又便宜又新鮮。",
-        "sentenceZhuyin": "ㄓㄜˋ ㄍㄜ˙ ㄕˋ ㄔㄤˇ ㄉㄜ˙ ㄕㄨㄟˇ ㄍㄨㄛˇ ㄧㄡˋ ㄆㄧㄢˊ ㄧˊ ㄧㄡˋ ㄒㄧㄣ ㄒㄧㄢ。",
+        "sentenceZhuyin": "ㄓㄜˋ ˙ㄍㄜ ㄕˋ ㄔㄤˇ ˙ㄉㄜ ㄕㄨㄟˇ ㄍㄨㄛˇ ㄧㄡˋ ㄆㄧㄢˊ ㄧˊ ㄧㄡˋ ㄒㄧㄣ ㄒㄧㄢ。",
         "sentenceVi": "Trái cây ở chợ này vừa rẻ vừa tươi."
       },
       {
         "id": "g3_l6_v2",
         "word": "可以刷卡嗎",
-        "zhuyin": "ㄎㄜˇ ㄧˇ ㄕㄨㄚ ㄎㄚˇ ㄇㄚ˙",
+        "zhuyin": "ㄎㄜˇ ㄧˇ ㄕㄨㄚ ㄎㄚˇ ˙ㄇㄚ",
         "pinyin": "kě yǐ shuā kǎ ma",
         "hanViet": "Khả dĩ xoát tạp ma",
         "meaningVi": "Có thể quẹt thẻ không?",
@@ -8475,7 +8579,7 @@
         "categoryZh": "付款",
         "isIdiom": false,
         "sentenceZh": "請問這家店可以刷卡嗎？",
-        "sentenceZhuyin": "ㄑㄧㄥˇ ㄨㄣˋ ㄓㄜˋ ㄐㄧㄚ ㄉㄧㄢˋ ㄎㄜˇ ㄧˇ ㄕㄨㄚ ㄎㄚˇ ㄇㄚ˙？",
+        "sentenceZhuyin": "ㄑㄧㄥˇ ㄨㄣˋ ㄓㄜˋ ㄐㄧㄚ ㄉㄧㄢˋ ㄎㄜˇ ㄧˇ ㄕㄨㄚ ㄎㄚˇ ˙ㄇㄚ？",
         "sentenceVi": "Xin hỏi tiệm này có thể quẹt thẻ không?"
       }
     ],
@@ -8518,7 +8622,7 @@
             ],
             [
               "個",
-              "ㄍㄜ˙"
+              "˙ㄍㄜ"
             ],
             [
               "芒",
@@ -8638,7 +8742,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "青",
@@ -8662,7 +8766,7 @@
             ],
             [
               "呢",
-              "ㄋㄜ˙"
+              "˙ㄋㄜ"
             ],
             [
               "？",
@@ -8756,7 +8860,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "商",
@@ -8795,7 +8899,8 @@
         "strokeCount": 9,
         "exampleWord": "春天",
         "exampleWordZhuyin": "ㄔㄨㄣ ㄊㄧㄢ",
-        "exampleWordVi": "Mùa xuân"
+        "exampleWordVi": "Mùa xuân",
+        "hanVietHint": "thanh 〔xuân〕 (青春)"
       },
       {
         "char": "夏",
@@ -8808,7 +8913,8 @@
         "strokeCount": 10,
         "exampleWord": "夏天",
         "exampleWordZhuyin": "ㄒㄧㄚˋ ㄊㄧㄢ",
-        "exampleWordVi": "Mùa hè"
+        "exampleWordVi": "Mùa hè",
+        "hanVietHint": "mùa 〔hạ〕 (夏季)"
       },
       {
         "char": "秋",
@@ -8821,7 +8927,8 @@
         "strokeCount": 9,
         "exampleWord": "秋天",
         "exampleWordZhuyin": "ㄑㄧㄡ ㄊㄧㄢ",
-        "exampleWordVi": "Mùa thu"
+        "exampleWordVi": "Mùa thu",
+        "hanVietHint": "trung 〔thu〕 (中秋)"
       },
       {
         "char": "冬",
@@ -8834,7 +8941,8 @@
         "strokeCount": 5,
         "exampleWord": "冬天",
         "exampleWordZhuyin": "ㄉㄨㄥ ㄊㄧㄢ",
-        "exampleWordVi": "Mùa đông"
+        "exampleWordVi": "Mùa đông",
+        "hanVietHint": "mùa 〔đông〕 (冬季)"
       }
     ],
     "vocabulary": [
@@ -8849,7 +8957,7 @@
         "categoryZh": "基礎成語",
         "isIdiom": true,
         "sentenceZh": "陽明山一到春暖花開的季節就美極了。",
-        "sentenceZhuyin": "ㄧㄤˊ ㄇㄧㄥˊ ㄕㄢ ㄧˊ ㄉㄠˋ ㄔㄨㄣ ㄋㄨㄢˇ ㄏㄨㄚ ㄎㄞ ㄉㄜ˙ ㄐㄧˋ ㄐㄧㄝˊ ㄐㄧㄡˋ ㄇㄟˇ ㄐㄧˊ ㄌㄜ˙。",
+        "sentenceZhuyin": "ㄧㄤˊ ㄇㄧㄥˊ ㄕㄢ ㄧˊ ㄉㄠˋ ㄔㄨㄣ ㄋㄨㄢˇ ㄏㄨㄚ ㄎㄞ ˙ㄉㄜ ㄐㄧˋ ㄐㄧㄝˊ ㄐㄧㄡˋ ㄇㄟˇ ㄐㄧˊ ˙ㄌㄜ。",
         "sentenceVi": "Núi Dương Minh hễ đến mùa xuân ấm hoa nở là đẹp tuyệt vời."
       },
       {
@@ -8869,7 +8977,7 @@
     ],
     "reading": {
       "titleZh": "台灣的美麗四季",
-      "titleZhuyin": "ㄊㄞˊ ㄨㄢ ㄉㄜ˙ ㄇㄟˇ ㄌㄧˋ ㄙˋ ㄐㄧˋ",
+      "titleZhuyin": "ㄊㄞˊ ㄨㄢ ˙ㄉㄜ ㄇㄟˇ ㄌㄧˋ ㄙˋ ㄐㄧˋ",
       "titleVi": "Bốn mùa tươi đẹp của Đài Loan",
       "sentences": [
         {
@@ -8886,7 +8994,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "一",
@@ -8934,7 +9042,7 @@
             ],
             [
               "個",
-              "ㄍㄜ˙"
+              "˙ㄍㄜ"
             ],
             [
               "季",
@@ -9078,7 +9186,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "楓",
@@ -9172,7 +9280,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "好",
@@ -9215,7 +9323,8 @@
         "strokeCount": 6,
         "exampleWord": "衣服",
         "exampleWordZhuyin": "ㄧ ㄈㄨˊ",
-        "exampleWordVi": "Quần áo"
+        "exampleWordVi": "Quần áo",
+        "hanVietHint": "〔y〕 phục (衣服)"
       },
       {
         "char": "服",
@@ -9228,7 +9337,8 @@
         "strokeCount": 8,
         "exampleWord": "校服",
         "exampleWordZhuyin": "ㄒㄧㄠˋ ㄈㄨˊ",
-        "exampleWordVi": "Đồng phục trường"
+        "exampleWordVi": "Đồng phục trường",
+        "hanVietHint": "khắc 〔phục〕 (克服)"
       },
       {
         "char": "鞋",
@@ -9241,7 +9351,8 @@
         "strokeCount": 15,
         "exampleWord": "布鞋",
         "exampleWordZhuyin": "ㄅㄨˋ ㄒㄧㄝˊ",
-        "exampleWordVi": "Giày vải"
+        "exampleWordVi": "Giày vải",
+        "hanVietHint": "ít ghép hiện đại (nghĩa: giày dép)"
       },
       {
         "char": "帽",
@@ -9253,8 +9364,9 @@
         "radical": "巾",
         "strokeCount": 12,
         "exampleWord": "帽子",
-        "exampleWordZhuyin": "ㄇㄠˋ ㄗ˙",
-        "exampleWordVi": "Cái mũ"
+        "exampleWordZhuyin": "ㄇㄠˋ ˙ㄗ",
+        "exampleWordVi": "Cái mũ",
+        "hanVietHint": "lễ 〔mạo〕 (禮帽)"
       }
     ],
     "vocabulary": [
@@ -9283,13 +9395,13 @@
         "categoryZh": "生活",
         "isIdiom": false,
         "sentenceZh": "天氣變冷了，要多穿一件衣服。",
-        "sentenceZhuyin": "ㄊㄧㄢ ㄑㄧˋ ㄅㄧㄢˋ ㄌㄥˇ ㄌㄜ˙，ㄧㄠˋ ㄉㄨㄛ ㄔㄨㄢ ㄧˊ ㄐㄧㄢˋ ㄧ ㄈㄨˊ。",
+        "sentenceZhuyin": "ㄊㄧㄢ ㄑㄧˋ ㄅㄧㄢˋ ㄌㄥˇ ˙ㄌㄜ，ㄧㄠˋ ㄉㄨㄛ ㄔㄨㄢ ㄧˊ ㄐㄧㄢˋ ㄧ ㄈㄨˊ。",
         "sentenceVi": "Trời trở lạnh rồi, cần mặc thêm một chiếc áo."
       }
     ],
     "reading": {
       "titleZh": "出門的穿著",
-      "titleZhuyin": "ㄔㄨ ㄇㄣˊ ㄉㄜ˙ ㄔㄨㄢ ㄓㄜ˙",
+      "titleZhuyin": "ㄔㄨ ㄇㄣˊ ˙ㄉㄜ ㄔㄨㄢ ˙ㄓㄜ",
       "titleVi": "Trang phục khi ra ngoài",
       "sentences": [
         {
@@ -9400,7 +9512,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "校",
@@ -9424,7 +9536,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "布",
@@ -9528,7 +9640,7 @@
             ],
             [
               "子",
-              "ㄗ˙"
+              "˙ㄗ"
             ],
             [
               "和",
@@ -9556,7 +9668,7 @@
             ],
             [
               "們",
-              "ㄇㄣ˙"
+              "˙ㄇㄣ"
             ],
             [
               "擋",
@@ -9611,7 +9723,8 @@
         "strokeCount": 12,
         "exampleWord": "喜歡",
         "exampleWordZhuyin": "ㄒㄧˇ ㄏㄨㄢ",
-        "exampleWordVi": "Thích"
+        "exampleWordVi": "Thích",
+        "hanVietHint": "〔hỷ〕 sự (喜事)"
       },
       {
         "char": "怒",
@@ -9624,7 +9737,8 @@
         "strokeCount": 9,
         "exampleWord": "發怒",
         "exampleWordZhuyin": "ㄈㄚ ㄋㄨˋ",
-        "exampleWordVi": "Nổi giận"
+        "exampleWordVi": "Nổi giận",
+        "hanVietHint": "phẫn 〔nộ〕 (憤怒)"
       },
       {
         "char": "笑",
@@ -9637,7 +9751,8 @@
         "strokeCount": 10,
         "exampleWord": "微笑",
         "exampleWordZhuyin": "ㄨㄟˊ ㄒㄧㄠˋ",
-        "exampleWordVi": "Mỉm cười"
+        "exampleWordVi": "Mỉm cười",
+        "hanVietHint": "〔tiếu〕 lâm (笑林)"
       },
       {
         "char": "哭",
@@ -9650,7 +9765,8 @@
         "strokeCount": 10,
         "exampleWord": "哭泣",
         "exampleWordZhuyin": "ㄎㄨ ㄑㄧˋ",
-        "exampleWordVi": "Khóc lóc"
+        "exampleWordVi": "Khóc lóc",
+        "hanVietHint": "khóc (hiếm ghép Hán-Việt)"
       }
     ],
     "vocabulary": [
@@ -9665,7 +9781,7 @@
         "categoryZh": "情緒",
         "isIdiom": false,
         "sentenceZh": "小朋友高高興興地去公園玩。",
-        "sentenceZhuyin": "ㄒㄧㄠˇ ㄆㄥˊ ㄧㄡˇ ㄍㄠ ㄍㄠ ㄒㄧㄥˋ ㄒㄧㄥˋ ㄉㄜ˙ ㄑㄩˋ ㄍㄨㄥ ㄩㄢˊ ㄨㄢˊ。",
+        "sentenceZhuyin": "ㄒㄧㄠˇ ㄆㄥˊ ㄧㄡˇ ㄍㄠ ㄍㄠ ㄒㄧㄥˋ ㄒㄧㄥˋ ˙ㄉㄜ ㄑㄩˋ ㄍㄨㄥ ㄩㄢˊ ㄨㄢˊ。",
         "sentenceVi": "Các bạn nhỏ vui vẻ hớn hở đi công viên chơi."
       },
       {
@@ -9679,7 +9795,7 @@
         "categoryZh": "成語",
         "isIdiom": true,
         "sentenceZh": "聽到好消息後，弟弟立刻破涕為笑。",
-        "sentenceZhuyin": "ㄊㄧㄥ ㄉㄠˋ ㄏㄠˇ ㄒㄧㄠ ㄒㄧˊ ㄏㄡˋ，ㄉㄧˋ ㄉㄧ˙ ㄌㄧˋ ㄎㄜˋ ㄆㄛˋ ㄊㄧˋ ㄨㄟˊ ㄒㄧㄠˋ。",
+        "sentenceZhuyin": "ㄊㄧㄥ ㄉㄠˋ ㄏㄠˇ ㄒㄧㄠ ㄒㄧˊ ㄏㄡˋ，ㄉㄧˋ ˙ㄉㄧ ㄌㄧˋ ㄎㄜˋ ㄆㄛˋ ㄊㄧˋ ㄨㄟˊ ㄒㄧㄠˋ。",
         "sentenceVi": "Sau khi nghe tin vui, em trai lập tức nín khóc mỉm cười."
       }
     ],
@@ -9758,7 +9874,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "感",
@@ -9824,7 +9940,7 @@
             ],
             [
               "得",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "快",
@@ -9844,7 +9960,7 @@
             ],
             [
               "了",
-              "ㄌㄜ˙"
+              "˙ㄌㄜ"
             ],
             [
               "。",
@@ -9914,7 +10030,7 @@
             ],
             [
               "個",
-              "ㄍㄜ˙"
+              "˙ㄍㄜ"
             ],
             [
               "溫",
@@ -9926,7 +10042,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "微",
@@ -9964,7 +10080,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "鼓",
@@ -10039,7 +10155,8 @@
         "strokeCount": 5,
         "exampleWord": "台北",
         "exampleWordZhuyin": "ㄊㄞˊ ㄅㄟˇ",
-        "exampleWordVi": "Đài Bắc"
+        "exampleWordVi": "Đài Bắc",
+        "hanVietHint": "〔đài〕 bắc (台北)"
       },
       {
         "char": "北",
@@ -10052,7 +10169,8 @@
         "strokeCount": 5,
         "exampleWord": "北投",
         "exampleWordZhuyin": "ㄅㄟˇ ㄊㄡˊ",
-        "exampleWordVi": "Bắc Đầu"
+        "exampleWordVi": "Bắc Đầu",
+        "hanVietHint": "〔bắc〕 phương (北方)"
       },
       {
         "char": "南",
@@ -10065,7 +10183,8 @@
         "strokeCount": 9,
         "exampleWord": "越南",
         "exampleWordZhuyin": "ㄩㄝˋ ㄋㄢˊ",
-        "exampleWordVi": "Việt Nam"
+        "exampleWordVi": "Việt Nam",
+        "hanVietHint": "〔nam〕 phương (南方)"
       },
       {
         "char": "海",
@@ -10078,7 +10197,8 @@
         "strokeCount": 10,
         "exampleWord": "海邊",
         "exampleWordZhuyin": "ㄏㄞˇ ㄅㄧㄢ",
-        "exampleWordVi": "Bờ biển"
+        "exampleWordVi": "Bờ biển",
+        "hanVietHint": "〔hải〕 sản (海產)"
       }
     ],
     "vocabulary": [
@@ -10093,7 +10213,7 @@
         "categoryZh": "地理",
         "isIdiom": false,
         "sentenceZh": "台灣與越南的距離坐飛機只要三個多小時。",
-        "sentenceZhuyin": "ㄊㄞˊ ㄨㄢ ㄩˇ ㄩㄝˋ ㄋㄢˊ ㄉㄜ˙ ㄐㄩˋ ㄌㄧˊ ㄗㄨㄛˋ ㄈㄟ ㄐㄧ ㄓˇ ㄧㄠˋ ㄙㄢ ㄍㄜ˙ ㄉㄨㄛ ㄒㄧㄠˇ ㄕˊ。",
+        "sentenceZhuyin": "ㄊㄞˊ ㄨㄢ ㄩˇ ㄩㄝˋ ㄋㄢˊ ˙ㄉㄜ ㄐㄩˋ ㄌㄧˊ ㄗㄨㄛˋ ㄈㄟ ㄐㄧ ㄓˇ ㄧㄠˋ ㄙㄢ ˙ㄍㄜ ㄉㄨㄛ ㄒㄧㄠˇ ㄕˊ。",
         "sentenceVi": "Khoảng cách giữa Đài Loan và Việt Nam đi máy bay chỉ mất hơn 3 tiếng."
       },
       {
@@ -10216,7 +10336,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "建",
@@ -10244,7 +10364,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "捷",
@@ -10282,7 +10402,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "台",
@@ -10356,7 +10476,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "太",
@@ -10435,7 +10555,8 @@
         "strokeCount": 10,
         "exampleWord": "旅行",
         "exampleWordZhuyin": "ㄌㄩˇ ㄒㄧㄥˊ",
-        "exampleWordVi": "Đi du lịch"
+        "exampleWordVi": "Đi du lịch",
+        "hanVietHint": "〔lữ〕 khách (旅客)"
       },
       {
         "char": "行",
@@ -10448,7 +10569,8 @@
         "strokeCount": 6,
         "exampleWord": "行李",
         "exampleWordZhuyin": "ㄒㄧㄥˊ ㄌㄧˇ",
-        "exampleWordVi": "Hành lý"
+        "exampleWordVi": "Hành lý",
+        "hanVietHint": "〔hành〕 trình (行程)"
       },
       {
         "char": "遊",
@@ -10461,7 +10583,8 @@
         "strokeCount": 12,
         "exampleWord": "旅遊",
         "exampleWordZhuyin": "ㄌㄩˇ ㄧㄡˊ",
-        "exampleWordVi": "Du lịch"
+        "exampleWordVi": "Du lịch",
+        "hanVietHint": "mộng 〔du〕 (夢遊)"
       },
       {
         "char": "玩",
@@ -10474,7 +10597,8 @@
         "strokeCount": 8,
         "exampleWord": "好玩",
         "exampleWordZhuyin": "ㄏㄠˇ ㄨㄢˊ",
-        "exampleWordVi": "Vui / Thú vị"
+        "exampleWordVi": "Vui / Thú vị",
+        "hanVietHint": "du 〔ngoạn〕 (遊玩)"
       }
     ],
     "vocabulary": [
@@ -10522,7 +10646,7 @@
             ],
             [
               "個",
-              "ㄍㄜ˙"
+              "˙ㄍㄜ"
             ],
             [
               "週",
@@ -10542,7 +10666,7 @@
             ],
             [
               "們",
-              "ㄇㄣ˙"
+              "˙ㄇㄣ"
             ],
             [
               "決",
@@ -10620,7 +10744,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "行",
@@ -10820,7 +10944,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "回",
@@ -10859,7 +10983,8 @@
         "strokeCount": 8,
         "exampleWord": "夜市",
         "exampleWordZhuyin": "ㄧㄝˋ ㄕˋ",
-        "exampleWordVi": "Chợ đêm"
+        "exampleWordVi": "Chợ đêm",
+        "hanVietHint": "bán 〔dạ〕 (半夜)"
       },
       {
         "char": "市",
@@ -10872,7 +10997,8 @@
         "strokeCount": 5,
         "exampleWord": "城市",
         "exampleWordZhuyin": "ㄔㄥˊ ㄕˋ",
-        "exampleWordVi": "Thành phố"
+        "exampleWordVi": "Thành phố",
+        "hanVietHint": "đô 〔thị〕 (都市)"
       },
       {
         "char": "香",
@@ -10885,7 +11011,8 @@
         "strokeCount": 9,
         "exampleWord": "雞排很香",
         "exampleWordZhuyin": "ㄐㄧ ㄆㄞˊ ㄏㄣˇ ㄒㄧㄤ",
-        "exampleWordVi": "Gà rán rất thơm"
+        "exampleWordVi": "Gà rán rất thơm",
+        "hanVietHint": "〔hương〕 thơm (芳香)"
       },
       {
         "char": "辣",
@@ -10898,7 +11025,8 @@
         "strokeCount": 14,
         "exampleWord": "小辣",
         "exampleWordZhuyin": "ㄒㄧㄠˇ ㄌㄚˋ",
-        "exampleWordVi": "Cay nhẹ"
+        "exampleWordVi": "Cay nhẹ",
+        "hanVietHint": "cay (hiếm ghép Hán-Việt)"
       }
     ],
     "vocabulary": [
@@ -10913,7 +11041,7 @@
         "categoryZh": "台灣文化",
         "isIdiom": false,
         "sentenceZh": "週末晚上我們一起去逛夜市吃小吃。",
-        "sentenceZhuyin": "ㄓㄡ ㄇㄛˋ ㄨㄢˇ ㄕㄤˋ ㄨㄛˇ ㄇㄣ˙ ㄧˋ ㄑㄧˇ ㄑㄩˋ ㄍㄨㄤˋ ㄧㄝˋ ㄕˋ ㄔ ㄒㄧㄠˇ ㄔ。",
+        "sentenceZhuyin": "ㄓㄡ ㄇㄛˋ ㄨㄢˇ ㄕㄤˋ ㄨㄛˇ ˙ㄇㄣ ㄧˋ ㄑㄧˇ ㄑㄩˋ ㄍㄨㄤˋ ㄧㄝˋ ㄕˋ ㄔ ㄒㄧㄠˇ ㄔ。",
         "sentenceVi": "Tối cuối tuần chúng ta cùng nhau đi dạo chợ đêm ăn đồ ăn vặt nhé."
       },
       {
@@ -10978,7 +11106,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "夜",
@@ -11044,7 +11172,7 @@
             ],
             [
               "著",
-              "ㄓㄜ˙"
+              "˙ㄓㄜ"
             ],
             [
               "大",
@@ -11080,7 +11208,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "香",
@@ -11122,7 +11250,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "臭",
@@ -11256,7 +11384,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "熱",
@@ -11295,7 +11423,8 @@
         "strokeCount": 13,
         "exampleWord": "溫泉",
         "exampleWordZhuyin": "ㄨㄣ ㄑㄩㄢˊ",
-        "exampleWordVi": "Suối nước nóng"
+        "exampleWordVi": "Suối nước nóng",
+        "hanVietHint": "〔ôn〕 hòa (溫和)"
       },
       {
         "char": "泉",
@@ -11308,7 +11437,8 @@
         "strokeCount": 9,
         "exampleWord": "泉水",
         "exampleWordZhuyin": "ㄑㄩㄢˊ ㄕㄨㄟˇ",
-        "exampleWordVi": "Nước suối"
+        "exampleWordVi": "Nước suối",
+        "hanVietHint": "lâm 〔tuyền〕 (臨泉)"
       },
       {
         "char": "景",
@@ -11321,7 +11451,8 @@
         "strokeCount": 12,
         "exampleWord": "風景",
         "exampleWordZhuyin": "ㄈㄥ ㄐㄧㄥˇ",
-        "exampleWordVi": "Phong cảnh"
+        "exampleWordVi": "Phong cảnh",
+        "hanVietHint": "tiền 〔cảnh〕 (前景)"
       },
       {
         "char": "美",
@@ -11334,7 +11465,8 @@
         "strokeCount": 9,
         "exampleWord": "美麗",
         "exampleWordZhuyin": "ㄇㄟˇ ㄌㄧˋ",
-        "exampleWordVi": "Xinh đẹp"
+        "exampleWordVi": "Xinh đẹp",
+        "hanVietHint": "〔mỹ〕 thuật (美術)"
       }
     ],
     "vocabulary": [
@@ -11349,7 +11481,7 @@
         "categoryZh": "台灣旅遊",
         "isIdiom": false,
         "sentenceZh": "冬天的時候去北投泡溫泉很舒服。",
-        "sentenceZhuyin": "ㄉㄨㄥ ㄊㄧㄢ ㄉㄜ˙ ㄕˊ ㄏㄡˋ ㄑㄩˋ ㄅㄟˇ ㄊㄡˊ ㄆㄠˋ ㄨㄣ ㄑㄩㄢˊ ㄏㄣˇ ㄕㄨ ㄈㄨˊ。",
+        "sentenceZhuyin": "ㄉㄨㄥ ㄊㄧㄢ ˙ㄉㄜ ㄕˊ ㄏㄡˋ ㄑㄩˋ ㄅㄟˇ ㄊㄡˊ ㄆㄠˋ ㄨㄣ ㄑㄩㄢˊ ㄏㄣˇ ㄕㄨ ㄈㄨˊ。",
         "sentenceVi": "Mùa đông đi Bắc Đầu ngâm suối nước nóng rất thoải mái."
       },
       {
@@ -11386,7 +11518,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "假",
@@ -11468,7 +11600,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "泉",
@@ -11520,7 +11652,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "疲",
@@ -11578,7 +11710,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "木",
@@ -11632,7 +11764,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "綠",
@@ -11727,7 +11859,8 @@
         "strokeCount": 4,
         "exampleWord": "朋友",
         "exampleWordZhuyin": "ㄆㄥˊ ㄧㄡˇ",
-        "exampleWordVi": "Bạn bè"
+        "exampleWordVi": "Bạn bè",
+        "hanVietHint": "〔hữu〕 nghị (友誼)"
       },
       {
         "char": "幫",
@@ -11740,7 +11873,8 @@
         "strokeCount": 17,
         "exampleWord": "幫忙",
         "exampleWordZhuyin": "ㄅㄤ ㄇㄤˊ",
-        "exampleWordVi": "Giúp đỡ"
+        "exampleWordVi": "Giúp đỡ",
+        "hanVietHint": "giúp đỡ (hiếm ghép Hán-Việt)"
       },
       {
         "char": "助",
@@ -11753,7 +11887,8 @@
         "strokeCount": 7,
         "exampleWord": "幫助",
         "exampleWordZhuyin": "ㄅㄤ ㄓㄨˋ",
-        "exampleWordVi": "Giúp đỡ"
+        "exampleWordVi": "Giúp đỡ",
+        "hanVietHint": "hỗ 〔trợ〕 (輔助)"
       },
       {
         "char": "同",
@@ -11766,7 +11901,8 @@
         "strokeCount": 6,
         "exampleWord": "共同",
         "exampleWordZhuyin": "ㄍㄨㄥˋ ㄊㄨㄥˊ",
-        "exampleWordVi": "Cùng chung"
+        "exampleWordVi": "Cùng chung",
+        "hanVietHint": "〔đồng〕 ý (同意)"
       }
     ],
     "vocabulary": [
@@ -11795,13 +11931,13 @@
         "categoryZh": "成語",
         "isIdiom": true,
         "sentenceZh": "全班同學同心協力完成了這幅大壁畫。",
-        "sentenceZhuyin": "ㄑㄩㄢˊ ㄅㄢ ㄊㄨㄥˊ ㄒㄩㄝˊ ㄊㄨㄥˊ ㄒㄧㄣ ㄒㄧㄝˊ ㄌㄧˋ ㄨㄢˊ ㄔㄥˊ ㄌㄜ˙ ㄓㄜˋ ㄈㄨˊ ㄉㄚˋ ㄅㄧˋ ㄏㄨㄚˋ。",
+        "sentenceZhuyin": "ㄑㄩㄢˊ ㄅㄢ ㄊㄨㄥˊ ㄒㄩㄝˊ ㄊㄨㄥˊ ㄒㄧㄣ ㄒㄧㄝˊ ㄌㄧˋ ㄨㄢˊ ㄔㄥˊ ˙ㄌㄜ ㄓㄜˋ ㄈㄨˊ ㄉㄚˋ ㄅㄧˋ ㄏㄨㄚˋ。",
         "sentenceVi": "Cả lớp đồng tâm hiệp lực hoàn thành bức tranh tường lớn."
       }
     ],
     "reading": {
       "titleZh": "互相幫忙的好朋友",
-      "titleZhuyin": "ㄏㄨˋ ㄒㄧㄤ ㄅㄤ ㄇㄤˊ ㄉㄜ˙ ㄏㄠˇ ㄆㄥˊ ㄧㄡˇ",
+      "titleZhuyin": "ㄏㄨˋ ㄒㄧㄤ ㄅㄤ ㄇㄤˊ ˙ㄉㄜ ㄏㄠˇ ㄆㄥˊ ㄧㄡˇ",
       "titleVi": "Những người bạn tốt giúp đỡ lẫn nhau",
       "sentences": [
         {
@@ -11838,7 +11974,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "中",
@@ -11896,7 +12032,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "好",
@@ -11948,7 +12084,7 @@
             ],
             [
               "地",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "陪",
@@ -11994,7 +12130,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "大",
@@ -12104,7 +12240,7 @@
             ],
             [
               "得",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "更",
@@ -12143,7 +12279,8 @@
         "strokeCount": 7,
         "exampleWord": "努力",
         "exampleWordZhuyin": "ㄋㄨˇ ㄌㄧˋ",
-        "exampleWordVi": "Nỗ lực"
+        "exampleWordVi": "Nỗ lực",
+        "hanVietHint": "〔nỗ〕 lực (努力)"
       },
       {
         "char": "力",
@@ -12156,7 +12293,8 @@
         "strokeCount": 2,
         "exampleWord": "力氣",
         "exampleWordZhuyin": "ㄌㄧˋ ㄑㄧˋ",
-        "exampleWordVi": "Sức lực"
+        "exampleWordVi": "Sức lực",
+        "hanVietHint": "năng 〔lực〕 (能力)"
       },
       {
         "char": "勤",
@@ -12169,7 +12307,8 @@
         "strokeCount": 13,
         "exampleWord": "勤勞",
         "exampleWordZhuyin": "ㄑㄧㄣˊ ㄌㄠˊ",
-        "exampleWordVi": "Siêng năng"
+        "exampleWordVi": "Siêng năng",
+        "hanVietHint": "hậu 〔cần〕 (後勤)"
       },
       {
         "char": "苦",
@@ -12182,7 +12321,8 @@
         "strokeCount": 8,
         "exampleWord": "刻苦",
         "exampleWordZhuyin": "ㄎㄜˋ ㄎㄨˇ",
-        "exampleWordVi": "Chịu thương chịu khó"
+        "exampleWordVi": "Chịu thương chịu khó",
+        "hanVietHint": "đau 〔khổ〕 (痛苦)"
       }
     ],
     "vocabulary": [
@@ -12438,7 +12578,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "精",
@@ -12500,7 +12640,7 @@
             ],
             [
               "了",
-              "ㄌㄜ˙"
+              "˙ㄌㄜ"
             ],
             [
               "一",
@@ -12559,7 +12699,8 @@
         "strokeCount": 11,
         "exampleWord": "健康",
         "exampleWordZhuyin": "ㄐㄧㄢˋ ㄎㄤ",
-        "exampleWordVi": "Sức khỏe"
+        "exampleWordVi": "Sức khỏe",
+        "hanVietHint": "tráng 〔kiện〕 (壯健)"
       },
       {
         "char": "康",
@@ -12572,7 +12713,8 @@
         "strokeCount": 11,
         "exampleWord": "康復",
         "exampleWordZhuyin": "ㄎㄤ ㄈㄨˋ",
-        "exampleWordVi": "Bình phục"
+        "exampleWordVi": "Bình phục",
+        "hanVietHint": "an 〔khang〕 (安康)"
       },
       {
         "char": "休",
@@ -12585,7 +12727,8 @@
         "strokeCount": 6,
         "exampleWord": "休息",
         "exampleWordZhuyin": "ㄒㄧㄡ ㄒㄧˊ",
-        "exampleWordVi": "Nghỉ ngơi"
+        "exampleWordVi": "Nghỉ ngơi",
+        "hanVietHint": "nghỉ 〔hưu〕 (退休)"
       },
       {
         "char": "息",
@@ -12598,7 +12741,8 @@
         "strokeCount": 10,
         "exampleWord": "消息",
         "exampleWordZhuyin": "ㄒㄧㄠ ㄒㄧˊ",
-        "exampleWordVi": "Tin tức"
+        "exampleWordVi": "Tin tức",
+        "hanVietHint": "cổ 〔tức〕 (股息)"
       }
     ],
     "vocabulary": [
@@ -12627,7 +12771,7 @@
         "categoryZh": "健康",
         "isIdiom": false,
         "sentenceZh": "讀書累了就要充分休息，保護眼睛。",
-        "sentenceZhuyin": "ㄉㄨˊ ㄕㄨ ㄌㄟˋ ㄌㄜ˙ ㄐㄧㄡˋ ㄧㄠˋ ㄔㄨㄥ ㄈㄣˋ ㄒㄧㄡ ㄒㄧˊ，ㄅㄠˇ ㄏㄨˋ ㄧㄢˇ ㄐㄧㄥ。",
+        "sentenceZhuyin": "ㄉㄨˊ ㄕㄨ ㄌㄟˋ ˙ㄌㄜ ㄐㄧㄡˋ ㄧㄠˋ ㄔㄨㄥ ㄈㄣˋ ㄒㄧㄡ ㄒㄧˊ，ㄅㄠˇ ㄏㄨˋ ㄧㄢˇ ㄐㄧㄥ。",
         "sentenceVi": "Đọc sách mệt rồi thì nên nghỉ ngơi đầy đủ để bảo vệ mắt."
       }
     ],
@@ -12955,7 +13099,8 @@
         "strokeCount": 7,
         "exampleWord": "快樂",
         "exampleWordZhuyin": "ㄎㄨㄞˋ ㄌㄜˋ",
-        "exampleWordVi": "Vui vẻ"
+        "exampleWordVi": "Vui vẻ",
+        "hanVietHint": "〔khoái〕 lạc (快樂)"
       },
       {
         "char": "樂",
@@ -12968,7 +13113,8 @@
         "strokeCount": 15,
         "exampleWord": "音樂",
         "exampleWordZhuyin": "ㄧㄣ ㄩㄝˋ",
-        "exampleWordVi": "Âm nhạc"
+        "exampleWordVi": "Âm nhạc",
+        "hanVietHint": "〔lạc〕 quan (樂觀)"
       },
       {
         "char": "音",
@@ -12981,7 +13127,8 @@
         "strokeCount": 9,
         "exampleWord": "發音",
         "exampleWordZhuyin": "ㄈㄚ ㄧㄣ",
-        "exampleWordVi": "Phát âm"
+        "exampleWordVi": "Phát âm",
+        "hanVietHint": "〔âm〕 nhạc (音樂)"
       },
       {
         "char": "歌",
@@ -12994,7 +13141,8 @@
         "strokeCount": 14,
         "exampleWord": "唱歌",
         "exampleWordZhuyin": "ㄔㄤˋ ㄍㄜ",
-        "exampleWordVi": "Hát"
+        "exampleWordVi": "Hát",
+        "hanVietHint": "quốc 〔ca〕 (國歌)"
       }
     ],
     "vocabulary": [
@@ -13023,7 +13171,7 @@
         "categoryZh": "學習",
         "isIdiom": false,
         "sentenceZh": "唱中文歌可以幫助記住生詞的發音。",
-        "sentenceZhuyin": "ㄔㄤˋ ㄓㄨㄥ ㄨㄣˊ ㄍㄜ ㄎㄜˇ ㄧˇ ㄅㄤ ㄓㄨˋ ㄐㄧˋ ㄓㄨˋ ㄕㄥ ㄘˊ ㄉㄜ˙ ㄈㄚ ㄧㄣ。",
+        "sentenceZhuyin": "ㄔㄤˋ ㄓㄨㄥ ㄨㄣˊ ㄍㄜ ㄎㄜˇ ㄧˇ ㄅㄤ ㄓㄨˋ ㄐㄧˋ ㄓㄨˋ ㄕㄥ ㄘˊ ˙ㄉㄜ ㄈㄚ ㄧㄣ。",
         "sentenceVi": "Hát nhạc tiếng Trung có thể giúp nhớ phát âm của từ mới."
       }
     ],
@@ -13046,7 +13194,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "時",
@@ -13124,7 +13272,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "節",
@@ -13214,7 +13362,7 @@
             ],
             [
               "著",
-              "ㄓㄜ˙"
+              "˙ㄓㄜ"
             ],
             [
               "唱",
@@ -13254,7 +13402,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "發",
@@ -13336,7 +13484,7 @@
             ],
             [
               "個",
-              "ㄍㄜ˙"
+              "˙ㄍㄜ"
             ],
             [
               "人",
@@ -13371,7 +13519,8 @@
         "strokeCount": 12,
         "exampleWord": "運動",
         "exampleWordZhuyin": "ㄩㄣˋ ㄉㄨㄥˋ",
-        "exampleWordVi": "Vận động / Thể thao"
+        "exampleWordVi": "Vận động / Thể thao",
+        "hanVietHint": "〔vận〕 động (運動)"
       },
       {
         "char": "動",
@@ -13384,7 +13533,8 @@
         "strokeCount": 11,
         "exampleWord": "活動",
         "exampleWordZhuyin": "ㄏㄨㄛˊ ㄉㄨㄥˋ",
-        "exampleWordVi": "Hoạt động"
+        "exampleWordVi": "Hoạt động",
+        "hanVietHint": "hoạt 〔động〕 (活動)"
       },
       {
         "char": "跑",
@@ -13397,7 +13547,8 @@
         "strokeCount": 12,
         "exampleWord": "跑步",
         "exampleWordZhuyin": "ㄆㄠˇ ㄅㄨˋ",
-        "exampleWordVi": "Chạy bộ"
+        "exampleWordVi": "Chạy bộ",
+        "hanVietHint": "chạy (hiếm ghép Hán-Việt)"
       },
       {
         "char": "跳",
@@ -13410,7 +13561,8 @@
         "strokeCount": 13,
         "exampleWord": "跳繩",
         "exampleWordZhuyin": "ㄊㄧㄠˋ ㄕㄥˊ",
-        "exampleWordVi": "Nhảy dây"
+        "exampleWordVi": "Nhảy dây",
+        "hanVietHint": "〔khiêu〕 vũ (跳舞)"
       }
     ],
     "vocabulary": [
@@ -13439,13 +13591,13 @@
         "categoryZh": "動作",
         "isIdiom": false,
         "sentenceZh": "小狗在草地上開心地跑來跑去。",
-        "sentenceZhuyin": "ㄒㄧㄠˇ ㄍㄡˇ ㄗㄞˋ ㄘㄠˇ ㄉㄧˋ ㄕㄤˋ ㄎㄞ ㄒㄧㄣ ㄉㄜ˙ ㄆㄠˇ ㄌㄞˊ ㄆㄠˇ ㄑㄩˋ。",
+        "sentenceZhuyin": "ㄒㄧㄠˇ ㄍㄡˇ ㄗㄞˋ ㄘㄠˇ ㄉㄧˋ ㄕㄤˋ ㄎㄞ ㄒㄧㄣ ˙ㄉㄜ ㄆㄠˇ ㄌㄞˊ ㄆㄠˇ ㄑㄩˋ。",
         "sentenceVi": "Chú chó con vui vẻ chạy qua chạy lại trên bãi cỏ."
       }
     ],
     "reading": {
       "titleZh": "一起去運動吧！",
-      "titleZhuyin": "ㄧˋ ㄑㄧˇ ㄑㄩˋ ㄩㄣˋ ㄉㄨㄥˋ ㄅㄚ˙",
+      "titleZhuyin": "ㄧˋ ㄑㄧˇ ㄑㄩˋ ㄩㄣˋ ㄉㄨㄥˋ ˙ㄅㄚ",
       "titleVi": "Cùng nhau đi vận động nào!",
       "sentences": [
         {
@@ -13462,7 +13614,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "河",
@@ -13552,7 +13704,7 @@
             ],
             [
               "著",
-              "ㄓㄜ˙"
+              "˙ㄓㄜ"
             ],
             [
               "步",
@@ -13622,7 +13774,7 @@
             ],
             [
               "著",
-              "ㄓㄜ˙"
+              "˙ㄓㄜ"
             ],
             [
               "小",
@@ -13646,7 +13798,7 @@
             ],
             [
               "地",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "跑",
@@ -13678,7 +13830,7 @@
             ],
             [
               "了",
-              "ㄌㄜ˙"
+              "˙ㄌㄜ"
             ],
             [
               "活",
@@ -13724,7 +13876,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "好",
@@ -13799,7 +13951,8 @@
         "strokeCount": 13,
         "exampleWord": "中秋節",
         "exampleWordZhuyin": "ㄓㄨㄥ ㄑㄧㄡ ㄐㄧㄝˊ",
-        "exampleWordVi": "Tết Trung Thu"
+        "exampleWordVi": "Tết Trung Thu",
+        "hanVietHint": "〔tiết〕 kiệm (節省)"
       },
       {
         "char": "慶",
@@ -13812,7 +13965,8 @@
         "strokeCount": 15,
         "exampleWord": "慶祝",
         "exampleWordZhuyin": "ㄑㄧㄥˋ ㄓㄨˋ",
-        "exampleWordVi": "Ăn mừng"
+        "exampleWordVi": "Ăn mừng",
+        "hanVietHint": "quốc 〔khánh〕 (國慶)"
       },
       {
         "char": "燈",
@@ -13825,7 +13979,8 @@
         "strokeCount": 16,
         "exampleWord": "天燈",
         "exampleWordZhuyin": "ㄊㄧㄢ ㄉㄥ",
-        "exampleWordVi": "Đèn trời Bình Khê"
+        "exampleWordVi": "Đèn trời Bình Khê",
+        "hanVietHint": "ảo 〔đăng〕 (幻燈)"
       },
       {
         "char": "福",
@@ -13838,7 +13993,8 @@
         "strokeCount": 13,
         "exampleWord": "幸福",
         "exampleWordZhuyin": "ㄒㄧㄥˋ ㄈㄨˊ",
-        "exampleWordVi": "Hạnh phúc"
+        "exampleWordVi": "Hạnh phúc",
+        "hanVietHint": "hạnh 〔phúc〕 (幸福)"
       }
     ],
     "vocabulary": [
@@ -13890,7 +14046,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "元",
@@ -13934,7 +14090,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "燈",
@@ -14012,7 +14168,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "願",
@@ -14058,7 +14214,7 @@
             ],
             [
               "著",
-              "ㄓㄜ˙"
+              "˙ㄓㄜ"
             ],
             [
               "一",
@@ -14086,7 +14242,7 @@
             ],
             [
               "著",
-              "ㄓㄜ˙"
+              "˙ㄓㄜ"
             ],
             [
               "祝",
@@ -14136,7 +14292,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "一",
@@ -14219,7 +14375,8 @@
         "strokeCount": 15,
         "exampleWord": "請問",
         "exampleWordZhuyin": "ㄑㄧㄥˇ ㄨㄣˋ",
-        "exampleWordVi": "Xin hỏi"
+        "exampleWordVi": "Xin hỏi",
+        "hanVietHint": "〔thỉnh〕 cầu (請求)"
       },
       {
         "char": "客",
@@ -14232,7 +14389,8 @@
         "strokeCount": 9,
         "exampleWord": "客氣",
         "exampleWordZhuyin": "ㄎㄜˋ ㄑㄧˋ",
-        "exampleWordVi": "Khách sáo"
+        "exampleWordVi": "Khách sáo",
+        "hanVietHint": "hiệp 〔khách〕 (俠客)"
       },
       {
         "char": "聊",
@@ -14245,7 +14403,8 @@
         "strokeCount": 11,
         "exampleWord": "聊天",
         "exampleWordZhuyin": "ㄌㄧㄠˊ ㄊㄧㄢ",
-        "exampleWordVi": "Trò chuyện"
+        "exampleWordVi": "Trò chuyện",
+        "hanVietHint": "ít ghép hiện đại (nghĩa: trò chuyện)"
       },
       {
         "char": "談",
@@ -14258,7 +14417,8 @@
         "strokeCount": 15,
         "exampleWord": "談心",
         "exampleWordZhuyin": "ㄊㄢˊ ㄒㄧㄣ",
-        "exampleWordVi": "Tâm sự"
+        "exampleWordVi": "Tâm sự",
+        "hanVietHint": "〔đàm〕 phán (談判)"
       }
     ],
     "vocabulary": [
@@ -14287,13 +14447,13 @@
         "categoryZh": "文化",
         "isIdiom": false,
         "sentenceZh": "台灣與越南的文化交流越來越豐富。",
-        "sentenceZhuyin": "ㄊㄞˊ ㄨㄢ ㄩˇ ㄩㄝˋ ㄋㄢˊ ㄉㄜ˙ ㄨㄣˊ ㄏㄨㄚˋ ㄐㄧㄠ ㄌㄧㄡˊ ㄩㄝˋ ㄌㄞˊ ㄩㄝˋ ㄈㄥ ㄈㄨˋ。",
+        "sentenceZhuyin": "ㄊㄞˊ ㄨㄢ ㄩˇ ㄩㄝˋ ㄋㄢˊ ˙ㄉㄜ ㄨㄣˊ ㄏㄨㄚˋ ㄐㄧㄠ ㄌㄧㄡˊ ㄩㄝˋ ㄌㄞˊ ㄩㄝˋ ㄈㄥ ㄈㄨˋ。",
         "sentenceVi": "Giao lưu văn hóa giữa Đài Loan và Việt Nam ngày càng phong phú."
       }
     ],
     "reading": {
       "titleZh": "台灣人的禮貌密碼",
-      "titleZhuyin": "ㄊㄞˊ ㄨㄢ ㄖㄣˊ ㄉㄜ˙ ㄌㄧˇ ㄇㄠˋ ㄇㄧˋ ㄇㄚˇ",
+      "titleZhuyin": "ㄊㄞˊ ㄨㄢ ㄖㄣˊ ˙ㄉㄜ ㄌㄧˇ ㄇㄠˋ ㄇㄧˋ ㄇㄚˇ",
       "titleVi": "Mật mã lịch sự của người Đài Loan",
       "sentences": [
         {
@@ -14382,7 +14542,7 @@
             ],
             [
               "思",
-              "ㄙ˙"
+              "˙ㄙ"
             ],
             [
               "」",
@@ -14440,7 +14600,7 @@
             ],
             [
               "們",
-              "ㄇㄣ˙"
+              "˙ㄇㄣ"
             ],
             [
               "會",
@@ -14612,7 +14772,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "交",
@@ -14699,7 +14859,8 @@
         "strokeCount": 11,
         "exampleWord": "問題",
         "exampleWordZhuyin": "ㄨㄣˋ ㄊㄧˊ",
-        "exampleWordVi": "Câu hỏi / Vấn đề"
+        "exampleWordVi": "Câu hỏi / Vấn đề",
+        "hanVietHint": "〔vấn〕 đề (問題)"
       },
       {
         "char": "題",
@@ -14712,7 +14873,8 @@
         "strokeCount": 18,
         "exampleWord": "題目",
         "exampleWordZhuyin": "ㄊㄧˊ ㄇㄨˋ",
-        "exampleWordVi": "Đề bài"
+        "exampleWordVi": "Đề bài",
+        "hanVietHint": "vấn 〔đề〕 (問題)"
       },
       {
         "char": "答",
@@ -14725,7 +14887,8 @@
         "strokeCount": 12,
         "exampleWord": "回答",
         "exampleWordZhuyin": "ㄏㄨㄟˊ ㄉㄚˊ",
-        "exampleWordVi": "Trả lời"
+        "exampleWordVi": "Trả lời",
+        "hanVietHint": "giải 〔đáp〕 (解答)"
       },
       {
         "char": "案",
@@ -14738,7 +14901,8 @@
         "strokeCount": 10,
         "exampleWord": "答案",
         "exampleWordZhuyin": "ㄉㄚˊ ㄢˋ",
-        "exampleWordVi": "Đáp án"
+        "exampleWordVi": "Đáp án",
+        "hanVietHint": "đề 〔án〕 (提案)"
       }
     ],
     "vocabulary": [
@@ -14753,7 +14917,7 @@
         "categoryZh": "學習",
         "isIdiom": false,
         "sentenceZh": "同學舉手回答老師提出的問題。",
-        "sentenceZhuyin": "ㄊㄨㄥˊ ㄒㄩㄝˊ ㄐㄩˇ ㄕㄡˇ ㄏㄨㄟˊ ㄉㄚˊ ㄌㄠˇ ㄕ ㄊㄧˊ ㄔㄨ ㄉㄜ˙ ㄨㄣˋ ㄊㄧˊ。",
+        "sentenceZhuyin": "ㄊㄨㄥˊ ㄒㄩㄝˊ ㄐㄩˇ ㄕㄡˇ ㄏㄨㄟˊ ㄉㄚˊ ㄌㄠˇ ㄕ ㄊㄧˊ ㄔㄨ ˙ㄉㄜ ㄨㄣˋ ㄊㄧˊ。",
         "sentenceVi": "Các bạn học giơ tay trả lời câu hỏi thầy cô đưa ra."
       },
       {
@@ -14767,13 +14931,13 @@
         "categoryZh": "思考",
         "isIdiom": false,
         "sentenceZh": "遇到不懂的生字時，我會查字典尋求答案。",
-        "sentenceZhuyin": "ㄩˋ ㄉㄠˋ ㄅㄨˋ ㄉㄨㄥˇ ㄉㄜ˙ ㄕㄥ ㄗˋ ㄕˊ，ㄨㄛˇ ㄏㄨㄟˋ ㄔㄚˊ ㄗˋ ㄉㄧㄢˇ ㄒㄩㄣˊ ㄑㄧㄡˊ ㄉㄚˊ ㄢˋ。",
+        "sentenceZhuyin": "ㄩˋ ㄉㄠˋ ㄅㄨˋ ㄉㄨㄥˇ ˙ㄉㄜ ㄕㄥ ㄗˋ ㄕˊ，ㄨㄛˇ ㄏㄨㄟˋ ㄔㄚˊ ㄗˋ ㄉㄧㄢˇ ㄒㄩㄣˊ ㄑㄧㄡˊ ㄉㄚˊ ㄢˋ。",
         "sentenceVi": "Khi gặp chữ mới chưa hiểu, tôi sẽ tra từ điển để tìm đáp án."
       }
     ],
     "reading": {
       "titleZh": "勇於發問的精神",
-      "titleZhuyin": "ㄩㄥˇ ㄩˊ ㄈㄚ ㄨㄣˋ ㄉㄜ˙ ㄐㄧㄥ ㄕㄣˊ",
+      "titleZhuyin": "ㄩㄥˇ ㄩˊ ㄈㄚ ㄨㄣˋ ˙ㄉㄜ ㄐㄧㄥ ㄕㄣˊ",
       "titleVi": "Tinh thần mạnh dạn đặt câu hỏi",
       "sentences": [
         {
@@ -14794,7 +14958,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "路",
@@ -14830,7 +14994,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "題",
@@ -14858,7 +15022,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "。",
@@ -14948,7 +15112,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "起",
@@ -14974,7 +15138,7 @@
             ],
             [
               "們",
-              "ㄇㄣ˙"
+              "˙ㄇㄣ"
             ],
             [
               "可",
@@ -15167,7 +15331,8 @@
         "strokeCount": 9,
         "exampleWord": "思考",
         "exampleWordZhuyin": "ㄙ ㄎㄠˇ",
-        "exampleWordVi": "Tư duy"
+        "exampleWordVi": "Tư duy",
+        "hanVietHint": "〔tư〕 tưởng (思想)"
       },
       {
         "char": "考",
@@ -15180,7 +15345,8 @@
         "strokeCount": 6,
         "exampleWord": "考試",
         "exampleWordZhuyin": "ㄎㄠˇ ㄕˋ",
-        "exampleWordVi": "Thi cử"
+        "exampleWordVi": "Thi cử",
+        "hanVietHint": "tham 〔khảo〕 (參考)"
       },
       {
         "char": "研",
@@ -15193,7 +15359,8 @@
         "strokeCount": 9,
         "exampleWord": "研究",
         "exampleWordZhuyin": "ㄧㄢˊ ㄐㄧㄡˋ",
-        "exampleWordVi": "Nghiên cứu"
+        "exampleWordVi": "Nghiên cứu",
+        "hanVietHint": "〔nghiên〕 cứu (研究)"
       },
       {
         "char": "究",
@@ -15206,7 +15373,8 @@
         "strokeCount": 7,
         "exampleWord": "究竟",
         "exampleWordZhuyin": "ㄐㄧㄡ ㄐㄧㄥˋ",
-        "exampleWordVi": "Rốt cuộc"
+        "exampleWordVi": "Rốt cuộc",
+        "hanVietHint": "nghiên 〔cứu〕 (研究)"
       }
     ],
     "vocabulary": [
@@ -15221,7 +15389,7 @@
         "categoryZh": "學習",
         "isIdiom": false,
         "sentenceZh": "老師鼓勵學生養成獨立思考的習慣。",
-        "sentenceZhuyin": "ㄌㄠˇ ㄕ ㄍㄨˇ ㄌㄧˋ ㄒㄩㄝˊ ㄕㄥ ㄧㄤˇ ㄔㄥˊ ㄉㄨˊ ㄌㄧˋ ㄙ ㄎㄠˇ ㄉㄜ˙ ㄒㄧˊ ㄍㄨㄢˋ。",
+        "sentenceZhuyin": "ㄌㄠˇ ㄕ ㄍㄨˇ ㄌㄧˋ ㄒㄩㄝˊ ㄕㄥ ㄧㄤˇ ㄔㄥˊ ㄉㄨˊ ㄌㄧˋ ㄙ ㄎㄠˇ ˙ㄉㄜ ㄒㄧˊ ㄍㄨㄢˋ。",
         "sentenceVi": "Thầy cô khuyến khích học sinh rèn thói quen tư duy độc lập."
       },
       {
@@ -15241,7 +15409,7 @@
     ],
     "reading": {
       "titleZh": "養成獨立思考的習慣",
-      "titleZhuyin": "ㄧㄤˇ ㄔㄥˊ ㄉㄨˊ ㄌㄧˋ ㄙ ㄎㄠˇ ㄉㄜ˙ ㄒㄧˊ ㄍㄨㄢˋ",
+      "titleZhuyin": "ㄧㄤˇ ㄔㄥˊ ㄉㄨˊ ㄌㄧˋ ㄙ ㄎㄠˇ ˙ㄉㄜ ㄒㄧˊ ㄍㄨㄢˋ",
       "titleVi": "Rèn thói quen tư duy độc lập",
       "sentences": [
         {
@@ -15262,7 +15430,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "知",
@@ -15368,7 +15536,7 @@
             ],
             [
               "們",
-              "ㄇㄣ˙"
+              "˙ㄇㄣ"
             ],
             [
               "做",
@@ -15384,7 +15552,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "小",
@@ -15416,7 +15584,7 @@
             ],
             [
               "個",
-              "ㄍㄜ˙"
+              "˙ㄍㄜ"
             ],
             [
               "「",
@@ -15432,7 +15600,7 @@
             ],
             [
               "麼",
-              "ㄇㄜ˙"
+              "˙ㄇㄜ"
             ],
             [
               "」",
@@ -15522,7 +15690,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "道",
@@ -15596,7 +15764,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "究",
@@ -15635,7 +15803,8 @@
         "strokeCount": 13,
         "exampleWord": "解決",
         "exampleWordZhuyin": "ㄐㄧㄝˇ ㄐㄩㄝˊ",
-        "exampleWordVi": "Giải quyết"
+        "exampleWordVi": "Giải quyết",
+        "hanVietHint": "〔giải〕 quyết (解決)"
       },
       {
         "char": "決",
@@ -15648,7 +15817,8 @@
         "strokeCount": 7,
         "exampleWord": "決定",
         "exampleWordZhuyin": "ㄐㄩㄝˊ ㄉㄧㄥˋ",
-        "exampleWordVi": "Quyết định"
+        "exampleWordVi": "Quyết định",
+        "hanVietHint": "〔quyết〕 định (決定)"
       },
       {
         "char": "困",
@@ -15661,7 +15831,8 @@
         "strokeCount": 7,
         "exampleWord": "困難",
         "exampleWordZhuyin": "ㄎㄨㄣˋ ㄋㄢˊ",
-        "exampleWordVi": "Khó khăn"
+        "exampleWordVi": "Khó khăn",
+        "hanVietHint": "nguy 〔khốn〕 (危困)"
       },
       {
         "char": "難",
@@ -15674,7 +15845,8 @@
         "strokeCount": 19,
         "exampleWord": "難題",
         "exampleWordZhuyin": "ㄋㄢˊ ㄊㄧˊ",
-        "exampleWordVi": "Bài toán khó"
+        "exampleWordVi": "Bài toán khó",
+        "hanVietHint": "gian 〔nan〕 (艱難)"
       }
     ],
     "vocabulary": [
@@ -15689,7 +15861,7 @@
         "categoryZh": "思考",
         "isIdiom": false,
         "sentenceZh": "遇到困難時，我們要冷靜思考如何解決問題。",
-        "sentenceZhuyin": "ㄩˋ ㄉㄠˋ ㄎㄨㄣˋ ㄋㄢˊ ㄕˊ，ㄨㄛˇ ㄇㄣ˙ ㄧㄠˋ ㄌㄥˇ ㄐㄧㄥˋ ㄙ ㄎㄠˇ ㄖㄨˊ ㄏㄜˊ ㄐㄧㄝˇ ㄐㄩㄝˊ ㄨㄣˋ ㄊㄧˊ。",
+        "sentenceZhuyin": "ㄩˋ ㄉㄠˋ ㄎㄨㄣˋ ㄋㄢˊ ㄕˊ，ㄨㄛˇ ˙ㄇㄣ ㄧㄠˋ ㄌㄥˇ ㄐㄧㄥˋ ㄙ ㄎㄠˇ ㄖㄨˊ ㄏㄜˊ ㄐㄧㄝˇ ㄐㄩㄝˊ ㄨㄣˋ ㄊㄧˊ。",
         "sentenceVi": "Khi gặp khó khăn, chúng ta cần bình tĩnh suy nghĩ cách giải quyết vấn đề."
       },
       {
@@ -15766,7 +15938,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "困",
@@ -15950,7 +16122,7 @@
             ],
             [
               "個",
-              "ㄍㄜ˙"
+              "˙ㄍㄜ"
             ],
             [
               "小",
@@ -16079,7 +16251,8 @@
         "strokeCount": 9,
         "exampleWord": "保護",
         "exampleWordZhuyin": "ㄅㄠˇ ㄏㄨˋ",
-        "exampleWordVi": "Bảo vệ"
+        "exampleWordVi": "Bảo vệ",
+        "hanVietHint": "〔bảo〕 vệ (保護)"
       },
       {
         "char": "護",
@@ -16092,7 +16265,8 @@
         "strokeCount": 21,
         "exampleWord": "愛護",
         "exampleWordZhuyin": "ㄞˋ ㄏㄨˋ",
-        "exampleWordVi": "Yêu quý giữ gìn"
+        "exampleWordVi": "Yêu quý giữ gìn",
+        "hanVietHint": "bảo 〔hộ〕 (保護)"
       },
       {
         "char": "環",
@@ -16105,7 +16279,8 @@
         "strokeCount": 17,
         "exampleWord": "環保",
         "exampleWordZhuyin": "ㄏㄨㄢˊ ㄅㄠˇ",
-        "exampleWordVi": "Bảo vệ môi trường"
+        "exampleWordVi": "Bảo vệ môi trường",
+        "hanVietHint": "〔hoàn〕 cảnh (環境)"
       },
       {
         "char": "境",
@@ -16118,7 +16293,8 @@
         "strokeCount": 14,
         "exampleWord": "環境",
         "exampleWordZhuyin": "ㄏㄨㄢˊ ㄐㄧㄥˋ",
-        "exampleWordVi": "Môi trường"
+        "exampleWordVi": "Môi trường",
+        "hanVietHint": "hoàn 〔cảnh〕 (環境)"
       }
     ],
     "vocabulary": [
@@ -16153,7 +16329,7 @@
     ],
     "reading": {
       "titleZh": "守護我們的美麗環境",
-      "titleZhuyin": "ㄕㄡˇ ㄏㄨˋ ㄨㄛˇ ㄇㄣ˙ ㄉㄜ˙ ㄇㄟˇ ㄌㄧˋ ㄏㄨㄢˊ ㄐㄧㄥˋ",
+      "titleZhuyin": "ㄕㄡˇ ㄏㄨˋ ㄨㄛˇ ˙ㄇㄣ ˙ㄉㄜ ㄇㄟˇ ㄌㄧˋ ㄏㄨㄢˊ ㄐㄧㄥˋ",
       "titleVi": "Bảo vệ môi trường tươi đẹp của chúng ta",
       "sentences": [
         {
@@ -16190,7 +16366,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "家",
@@ -16358,7 +16534,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "塑",
@@ -16488,7 +16664,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "禮",
@@ -16527,7 +16703,8 @@
         "strokeCount": 13,
         "exampleWord": "資源",
         "exampleWordZhuyin": "ㄗ ㄩㄢˊ",
-        "exampleWordVi": "Tài nguyên"
+        "exampleWordVi": "Tài nguyên",
+        "hanVietHint": "đầu 〔tư〕 (投資)"
       },
       {
         "char": "源",
@@ -16540,7 +16717,8 @@
         "strokeCount": 13,
         "exampleWord": "來源",
         "exampleWordZhuyin": "ㄌㄞˊ ㄩㄢˊ",
-        "exampleWordVi": "Nguồn gốc"
+        "exampleWordVi": "Nguồn gốc",
+        "hanVietHint": "từ 〔nguyên〕 (詞源)"
       },
       {
         "char": "收",
@@ -16553,7 +16731,8 @@
         "strokeCount": 6,
         "exampleWord": "回收",
         "exampleWordZhuyin": "ㄏㄨㄟˊ ㄕㄡ",
-        "exampleWordVi": "Tái chế / Thu hồi"
+        "exampleWordVi": "Tái chế / Thu hồi",
+        "hanVietHint": "tăng 〔thu〕 (增收)"
       },
       {
         "char": "減",
@@ -16566,7 +16745,8 @@
         "strokeCount": 12,
         "exampleWord": "減塑",
         "exampleWordZhuyin": "ㄐㄧㄢˇ ㄙㄨˋ",
-        "exampleWordVi": "Giảm nhựa"
+        "exampleWordVi": "Giảm nhựa",
+        "hanVietHint": "〔giảm〕 giá (減價)"
       }
     ],
     "vocabulary": [
@@ -16595,7 +16775,7 @@
         "categoryZh": "環境",
         "isIdiom": false,
         "sentenceZh": "多搭大眾運輸工具是節能減碳的好方法。",
-        "sentenceZhuyin": "ㄉㄨㄛ ㄉㄚ ㄉㄚˋ ㄓㄨㄥˋ ㄩㄣˋ ㄕㄨ ㄍㄨㄥ ㄐㄩˋ ㄕˋ ㄐㄧㄝˊ ㄋㄥˊ ㄐㄧㄢˇ ㄊㄢˋ ㄉㄜ˙ ㄏㄠˇ ㄈㄤ ㄈㄚˇ。",
+        "sentenceZhuyin": "ㄉㄨㄛ ㄉㄚ ㄉㄚˋ ㄓㄨㄥˋ ㄩㄣˋ ㄕㄨ ㄍㄨㄥ ㄐㄩˋ ㄕˋ ㄐㄧㄝˊ ㄋㄥˊ ㄐㄧㄢˇ ㄊㄢˋ ˙ㄉㄜ ㄏㄠˇ ㄈㄤ ㄈㄚˇ。",
         "sentenceVi": "Đi phương tiện công cộng nhiều là cách tốt để tiết kiệm năng lượng giảm khí thải."
       }
     ],
@@ -16638,7 +16818,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "街",
@@ -16674,7 +16854,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "垃",
@@ -16870,7 +17050,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "生",
@@ -16995,7 +17175,8 @@
         "strokeCount": 7,
         "exampleWord": "社會",
         "exampleWordZhuyin": "ㄕㄜˋ ㄏㄨㄟˋ",
-        "exampleWordVi": "Xã hội"
+        "exampleWordVi": "Xã hội",
+        "hanVietHint": "〔xã〕 hội (社會)"
       },
       {
         "char": "會",
@@ -17008,7 +17189,8 @@
         "strokeCount": 13,
         "exampleWord": "開會",
         "exampleWordZhuyin": "ㄎㄞ ㄏㄨㄟˋ",
-        "exampleWordVi": "Họp"
+        "exampleWordVi": "Họp",
+        "hanVietHint": "xã 〔hội〕 (社會)"
       },
       {
         "char": "公",
@@ -17021,7 +17203,8 @@
         "strokeCount": 4,
         "exampleWord": "公園",
         "exampleWordZhuyin": "ㄍㄨㄥ ㄩㄢˊ",
-        "exampleWordVi": "Công viên"
+        "exampleWordVi": "Công viên",
+        "hanVietHint": "〔công〕 cộng (公共)"
       },
       {
         "char": "益",
@@ -17034,7 +17217,8 @@
         "strokeCount": 10,
         "exampleWord": "公益",
         "exampleWordZhuyin": "ㄍㄨㄥ ㄧˋ",
-        "exampleWordVi": "Công ích"
+        "exampleWordVi": "Công ích",
+        "hanVietHint": "lợi 〔ích〕 (利益)"
       }
     ],
     "vocabulary": [
@@ -17049,7 +17233,7 @@
         "categoryZh": "社會",
         "isIdiom": false,
         "sentenceZh": "學生在假日參加社區的社會服務活動。",
-        "sentenceZhuyin": "ㄒㄩㄝˊ ㄕㄥ ㄗㄞˋ ㄐㄧㄚˋ ㄖˋ ㄘㄢ ㄐㄧㄚ ㄕㄜˋ ㄑㄩ ㄉㄜ˙ ㄕㄜˋ ㄏㄨㄟˋ ㄈㄨˊ ㄨˋ ㄏㄨㄛˊ ㄉㄨㄥˋ。",
+        "sentenceZhuyin": "ㄒㄩㄝˊ ㄕㄥ ㄗㄞˋ ㄐㄧㄚˋ ㄖˋ ㄘㄢ ㄐㄧㄚ ㄕㄜˋ ㄑㄩ ˙ㄉㄜ ㄕㄜˋ ㄏㄨㄟˋ ㄈㄨˊ ㄨˋ ㄏㄨㄛˊ ㄉㄨㄥˋ。",
         "sentenceVi": "Học sinh tham gia hoạt động phục vụ cộng đồng tại khu dân cư vào ngày nghỉ."
       },
       {
@@ -17069,7 +17253,7 @@
     ],
     "reading": {
       "titleZh": "熱心公益的社區",
-      "titleZhuyin": "ㄖㄜˋ ㄒㄧㄣ ㄍㄨㄥ ㄧˋ ㄉㄜ˙ ㄕㄜˋ ㄑㄩ",
+      "titleZhuyin": "ㄖㄜˋ ㄒㄧㄣ ㄍㄨㄥ ㄧˋ ˙ㄉㄜ ㄕㄜˋ ㄑㄩ",
       "titleVi": "Khu phố nhiệt tình vì công ích",
       "sentences": [
         {
@@ -17082,7 +17266,7 @@
             ],
             [
               "個",
-              "ㄍㄜ˙"
+              "˙ㄍㄜ"
             ],
             [
               "溫",
@@ -17094,7 +17278,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "社",
@@ -17196,7 +17380,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "志",
@@ -17262,7 +17446,7 @@
             ],
             [
               "們",
-              "ㄇㄣ˙"
+              "˙ㄇㄣ"
             ],
             [
               "不",
@@ -17376,7 +17560,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "行",
@@ -17408,7 +17592,7 @@
             ],
             [
               "得",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "更",
@@ -17451,7 +17635,8 @@
         "strokeCount": 11,
         "exampleWord": "專心",
         "exampleWordZhuyin": "ㄓㄨㄢ ㄒㄧㄣ",
-        "exampleWordVi": "Chuyên tâm"
+        "exampleWordVi": "Chuyên tâm",
+        "hanVietHint": "〔chuyên〕 chế (專制)"
       },
       {
         "char": "心",
@@ -17464,7 +17649,8 @@
         "strokeCount": 4,
         "exampleWord": "用心",
         "exampleWordZhuyin": "ㄩㄥˋ ㄒㄧㄣ",
-        "exampleWordVi": "Tận tâm"
+        "exampleWordVi": "Tận tâm",
+        "hanVietHint": "〔tâm〕 lý (心理)"
       },
       {
         "char": "認",
@@ -17477,7 +17663,8 @@
         "strokeCount": 14,
         "exampleWord": "認真",
         "exampleWordZhuyin": "ㄖㄣˋ ㄓㄣ",
-        "exampleWordVi": "Chăm chỉ / Nghiêm túc"
+        "exampleWordVi": "Chăm chỉ / Nghiêm túc",
+        "hanVietHint": "xác 〔nhận〕 (確認)"
       },
       {
         "char": "真",
@@ -17490,7 +17677,8 @@
         "strokeCount": 10,
         "exampleWord": "真正",
         "exampleWordZhuyin": "ㄓㄣ ㄓㄥˋ",
-        "exampleWordVi": "Thực sự"
+        "exampleWordVi": "Thực sự",
+        "hanVietHint": "〔chân〕 thành (真誠)"
       }
     ],
     "vocabulary": [
@@ -17505,7 +17693,7 @@
         "categoryZh": "五年級成語",
         "isIdiom": true,
         "sentenceZh": "讀書時要專心致志，才能學得好。",
-        "sentenceZhuyin": "ㄉㄨˊ ㄕㄨ ㄕˊ ㄧㄠˋ ㄓㄨㄢ ㄒㄧㄣ ㄓˋ ㄓˋ，ㄘㄞˊ ㄋㄥˊ ㄒㄩㄝˊ ㄉㄜ˙ ㄏㄠˇ。",
+        "sentenceZhuyin": "ㄉㄨˊ ㄕㄨ ㄕˊ ㄧㄠˋ ㄓㄨㄢ ㄒㄧㄣ ㄓˋ ㄓˋ，ㄘㄞˊ ㄋㄥˊ ㄒㄩㄝˊ ˙ㄉㄜ ㄏㄠˇ。",
         "sentenceVi": "Khi đọc sách phải chuyên tâm hết mực mới có thể học tốt."
       },
       {
@@ -17525,7 +17713,7 @@
     ],
     "reading": {
       "titleZh": "專心致志的態度",
-      "titleZhuyin": "ㄓㄨㄢ ㄒㄧㄣ ㄓˋ ㄓˋ ㄉㄜ˙ ㄊㄞˋ ㄉㄨˋ",
+      "titleZhuyin": "ㄓㄨㄢ ㄒㄧㄣ ㄓˋ ㄓˋ ˙ㄉㄜ ㄊㄞˋ ㄉㄨˋ",
       "titleVi": "Thái độ chuyên tâm hết mực",
       "sentences": [
         {
@@ -17542,7 +17730,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "時",
@@ -17578,7 +17766,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "人",
@@ -17860,7 +18048,7 @@
             ],
             [
               "了",
-              "ㄌㄜ˙"
+              "˙ㄌㄜ"
             ],
             [
               "。",
@@ -17891,7 +18079,8 @@
         "strokeCount": 16,
         "exampleWord": "獨立",
         "exampleWordZhuyin": "ㄉㄨˊ ㄌㄧˋ",
-        "exampleWordVi": "Độc lập"
+        "exampleWordVi": "Độc lập",
+        "hanVietHint": "〔độc〕 nhất (獨一)"
       },
       {
         "char": "立",
@@ -17904,7 +18093,8 @@
         "strokeCount": 5,
         "exampleWord": "建立",
         "exampleWordZhuyin": "ㄐㄧㄢˋ ㄌㄧˋ",
-        "exampleWordVi": "Xây dựng"
+        "exampleWordVi": "Xây dựng",
+        "hanVietHint": "trung 〔lập〕 (中立)"
       },
       {
         "char": "堅",
@@ -17917,7 +18107,8 @@
         "strokeCount": 11,
         "exampleWord": "堅強",
         "exampleWordZhuyin": "ㄐㄧㄢ ㄑㄧㄤˊ",
-        "exampleWordVi": "Kiên cường"
+        "exampleWordVi": "Kiên cường",
+        "hanVietHint": "〔kiên〕 định (堅定)"
       },
       {
         "char": "持",
@@ -17930,7 +18121,8 @@
         "strokeCount": 9,
         "exampleWord": "堅持",
         "exampleWordZhuyin": "ㄐㄧㄢ ㄔˊ",
-        "exampleWordVi": "Kiên trì"
+        "exampleWordVi": "Kiên trì",
+        "hanVietHint": "chủ 〔trì〕 (主持)"
       }
     ],
     "vocabulary": [
@@ -17959,7 +18151,7 @@
         "categoryZh": "五年級成語",
         "isIdiom": true,
         "sentenceZh": "經過幾年磨練，他已經能獨當一面了。",
-        "sentenceZhuyin": "ㄐㄧㄥ ㄍㄨㄛˋ ㄐㄧˇ ㄋㄧㄢˊ ㄇㄛˊ ㄌㄧㄢˋ，ㄊㄚ ㄧˇ ㄐㄧㄥ ㄋㄥˊ ㄉㄨˊ ㄉㄤ ㄧˊ ㄇㄧㄢˋ ㄌㄜ˙。",
+        "sentenceZhuyin": "ㄐㄧㄥ ㄍㄨㄛˋ ㄐㄧˇ ㄋㄧㄢˊ ㄇㄛˊ ㄌㄧㄢˋ，ㄊㄚ ㄧˇ ㄐㄧㄥ ㄋㄥˊ ㄉㄨˊ ㄉㄤ ㄧˊ ㄇㄧㄢˋ ˙ㄌㄜ。",
         "sentenceVi": "Sau vài năm rèn luyện, anh ấy đã có thể tự lập gánh vác công việc."
       }
     ],
@@ -18144,7 +18336,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "機",
@@ -18218,7 +18410,7 @@
             ],
             [
               "個",
-              "ㄍㄜ˙"
+              "˙ㄍㄜ"
             ],
             [
               "詞",
@@ -18262,7 +18454,7 @@
             ],
             [
               "個",
-              "ㄍㄜ˙"
+              "˙ㄍㄜ"
             ],
             [
               "。",
@@ -18375,7 +18567,8 @@
         "strokeCount": 22,
         "exampleWord": "閱讀",
         "exampleWordZhuyin": "ㄩㄝˋ ㄉㄨˊ",
-        "exampleWordVi": "Đọc sách"
+        "exampleWordVi": "Đọc sách",
+        "hanVietHint": "〔độc〕 giả (讀者)"
       },
       {
         "char": "記",
@@ -18388,7 +18581,8 @@
         "strokeCount": 10,
         "exampleWord": "筆記",
         "exampleWordZhuyin": "ㄅㄧˇ ㄐㄧˋ",
-        "exampleWordVi": "Ghi chú"
+        "exampleWordVi": "Ghi chú",
+        "hanVietHint": "〔ký〕 sự (記事)"
       },
       {
         "char": "講",
@@ -18401,7 +18595,8 @@
         "strokeCount": 17,
         "exampleWord": "講話",
         "exampleWordZhuyin": "ㄐㄧㄤˇ ㄏㄨㄚˋ",
-        "exampleWordVi": "Nói chuyện"
+        "exampleWordVi": "Nói chuyện",
+        "hanVietHint": "〔giảng〕 đường (講堂)"
       },
       {
         "char": "述",
@@ -18414,7 +18609,8 @@
         "strokeCount": 8,
         "exampleWord": "描述",
         "exampleWordZhuyin": "ㄇㄧㄠˊ ㄕㄨˋ",
-        "exampleWordVi": "Miêu tả"
+        "exampleWordVi": "Miêu tả",
+        "hanVietHint": "tự 〔thuật〕 (敘述)"
       }
     ],
     "vocabulary": [
@@ -18443,13 +18639,13 @@
         "categoryZh": "寫作",
         "isIdiom": false,
         "sentenceZh": "作者用優美的文字生動描述了故鄉的風景。",
-        "sentenceZhuyin": "ㄗㄨㄛˋ ㄓㄜˇ ㄩㄥˋ ㄧㄡ ㄇㄟˇ ㄉㄜ˙ ㄨㄣˊ ㄗˋ ㄕㄥ ㄉㄨㄥˋ ㄇㄧㄠˊ ㄕㄨˋ ㄌㄜ˙ ㄍㄨˋ ㄒㄧㄤ ㄉㄜ˙ ㄈㄥ ㄐㄧㄥˇ。",
+        "sentenceZhuyin": "ㄗㄨㄛˋ ㄓㄜˇ ㄩㄥˋ ㄧㄡ ㄇㄟˇ ˙ㄉㄜ ㄨㄣˊ ㄗˋ ㄕㄥ ㄉㄨㄥˋ ㄇㄧㄠˊ ㄕㄨˋ ˙ㄌㄜ ㄍㄨˋ ㄒㄧㄤ ˙ㄉㄜ ㄈㄥ ㄐㄧㄥˇ。",
         "sentenceVi": "Tác giả dùng ngôn từ đẹp đẽ miêu tả sinh động phong cảnh quê hương."
       }
     ],
     "reading": {
       "titleZh": "閱讀是世界的窗",
-      "titleZhuyin": "ㄩㄝˋ ㄉㄨˊ ㄕˋ ㄕˋ ㄐㄧㄝˋ ㄉㄜ˙ ㄔㄨㄤ",
+      "titleZhuyin": "ㄩㄝˋ ㄉㄨˊ ㄕˋ ㄕˋ ㄐㄧㄝˋ ˙ㄉㄜ ㄔㄨㄤ",
       "titleVi": "Đọc sách là khung cửa nhìn ra thế giới",
       "sentences": [
         {
@@ -18482,7 +18678,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "習",
@@ -18518,7 +18714,7 @@
             ],
             [
               "得",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "更",
@@ -18564,7 +18760,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "句",
@@ -18572,7 +18768,7 @@
             ],
             [
               "子",
-              "ㄗ˙"
+              "˙ㄗ"
             ],
             [
               "時",
@@ -18662,7 +18858,7 @@
             ],
             [
               "著",
-              "ㄓㄜ˙"
+              "˙ㄓㄜ"
             ],
             [
               "生",
@@ -18690,7 +18886,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "心",
@@ -18740,7 +18936,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "語",
@@ -18780,7 +18976,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "精",
@@ -18827,7 +19023,8 @@
         "strokeCount": 14,
         "exampleWord": "精彩",
         "exampleWordZhuyin": "ㄐㄧㄥ ㄘㄞˇ",
-        "exampleWordVi": "Đặc sắc"
+        "exampleWordVi": "Đặc sắc",
+        "hanVietHint": "thụ 〔tinh〕 (受精)"
       },
       {
         "char": "彩",
@@ -18840,7 +19037,8 @@
         "strokeCount": 11,
         "exampleWord": "彩虹",
         "exampleWordZhuyin": "ㄘㄞˇ ㄏㄨㄥˊ",
-        "exampleWordVi": "Cầu vồng"
+        "exampleWordVi": "Cầu vồng",
+        "hanVietHint": "quang 〔thải〕 (光彩)"
       },
       {
         "char": "豐",
@@ -18853,7 +19051,8 @@
         "strokeCount": 18,
         "exampleWord": "豐富",
         "exampleWordZhuyin": "ㄈㄥ ㄈㄨˋ",
-        "exampleWordVi": "Phong phú"
+        "exampleWordVi": "Phong phú",
+        "hanVietHint": "nam 〔phong〕 (南豐)"
       },
       {
         "char": "富",
@@ -18866,7 +19065,8 @@
         "strokeCount": 12,
         "exampleWord": "財富",
         "exampleWordZhuyin": "ㄘㄞˊ ㄈㄨˋ",
-        "exampleWordVi": "Tài sản"
+        "exampleWordVi": "Tài sản",
+        "hanVietHint": "〔phú〕 nông (富農)"
       }
     ],
     "vocabulary": [
@@ -18881,7 +19081,7 @@
         "categoryZh": "五年級成語",
         "isIdiom": true,
         "sentenceZh": "社團活動讓學校生活變得豐富多彩。",
-        "sentenceZhuyin": "ㄕㄜˋ ㄊㄨㄢˊ ㄏㄨㄛˊ ㄉㄨㄥˋ ㄖㄤˋ ㄒㄩㄝˊ ㄒㄧㄠˋ ㄕㄥ ㄏㄨㄛˊ ㄅㄧㄢˋ ㄉㄜ˙ ㄈㄥ ㄈㄨˋ ㄉㄨㄛ ㄘㄞˇ。",
+        "sentenceZhuyin": "ㄕㄜˋ ㄊㄨㄢˊ ㄏㄨㄛˊ ㄉㄨㄥˋ ㄖㄤˋ ㄒㄩㄝˊ ㄒㄧㄠˋ ㄕㄥ ㄏㄨㄛˊ ㄅㄧㄢˋ ˙ㄉㄜ ㄈㄥ ㄈㄨˋ ㄉㄨㄛ ㄘㄞˇ。",
         "sentenceVi": "Hoạt động câu lạc bộ khiến đời sống học đường trở nên phong phú đa sắc màu."
       },
       {
@@ -18930,7 +19130,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "校",
@@ -18988,7 +19188,7 @@
             ],
             [
               "了",
-              "ㄌㄜ˙"
+              "˙ㄌㄜ"
             ],
             [
               "課",
@@ -19220,7 +19420,7 @@
             ],
             [
               "們",
-              "ㄇㄣ˙"
+              "˙ㄇㄣ"
             ],
             [
               "一",
@@ -19232,11 +19432,11 @@
             ],
             [
               "子",
-              "ㄗ˙"
+              "˙ㄗ"
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "寶",
@@ -19283,7 +19483,8 @@
         "strokeCount": 11,
         "exampleWord": "理想",
         "exampleWordZhuyin": "ㄌㄧˇ ㄒㄧㄤˇ",
-        "exampleWordVi": "Lý tưởng"
+        "exampleWordVi": "Lý tưởng",
+        "hanVietHint": "địa 〔lý〕 (地理)"
       },
       {
         "char": "想",
@@ -19296,7 +19497,8 @@
         "strokeCount": 13,
         "exampleWord": "夢想",
         "exampleWordZhuyin": "ㄇㄥˋ ㄒㄧㄤˇ",
-        "exampleWordVi": "Ước mơ"
+        "exampleWordVi": "Ước mơ",
+        "hanVietHint": "〔tưởng〕 tượng (想像)"
       },
       {
         "char": "夢",
@@ -19309,7 +19511,8 @@
         "strokeCount": 13,
         "exampleWord": "美夢",
         "exampleWordZhuyin": "ㄇㄟˇ ㄇㄥˋ",
-        "exampleWordVi": "Giấc mơ đẹp"
+        "exampleWordVi": "Giấc mơ đẹp",
+        "hanVietHint": "ác 〔mộng〕 (惡夢)"
       },
       {
         "char": "望",
@@ -19322,7 +19525,8 @@
         "strokeCount": 11,
         "exampleWord": "希望",
         "exampleWordZhuyin": "ㄒㄧ ㄨㄤˋ",
-        "exampleWordVi": "Hy vọng"
+        "exampleWordVi": "Hy vọng",
+        "hanVietHint": "hy 〔vọng〕 (希望)"
       }
     ],
     "vocabulary": [
@@ -19351,13 +19555,13 @@
         "categoryZh": "心境",
         "isIdiom": false,
         "sentenceZh": "畢業生對未來的國中生活滿懷希望。",
-        "sentenceZhuyin": "ㄅㄧˋ ㄧㄝˋ ㄕㄥ ㄉㄨㄟˋ ㄨㄟˋ ㄌㄞˊ ㄉㄜ˙ ㄍㄨㄛˊ ㄓㄨㄥ ㄕㄥ ㄏㄨㄛˊ ㄇㄢˇ ㄏㄨㄞˊ ㄒㄧ ㄨㄤˋ。",
+        "sentenceZhuyin": "ㄅㄧˋ ㄧㄝˋ ㄕㄥ ㄉㄨㄟˋ ㄨㄟˋ ㄌㄞˊ ˙ㄉㄜ ㄍㄨㄛˊ ㄓㄨㄥ ㄕㄥ ㄏㄨㄛˊ ㄇㄢˇ ㄏㄨㄞˊ ㄒㄧ ㄨㄤˋ。",
         "sentenceVi": "Học sinh sắp tốt nghiệp tràn đầy hy vọng vào bậc học THCS sắp tới."
       }
     ],
     "reading": {
       "titleZh": "心中的遠大理想",
-      "titleZhuyin": "ㄒㄧㄣ ㄓㄨㄥ ㄉㄜ˙ ㄩㄢˇ ㄉㄚˋ ㄌㄧˇ ㄒㄧㄤˇ",
+      "titleZhuyin": "ㄒㄧㄣ ㄓㄨㄥ ˙ㄉㄜ ㄩㄢˇ ㄉㄚˋ ㄌㄧˇ ㄒㄧㄤˇ",
       "titleVi": "Lý tưởng cao đẹp trong tim",
       "sentences": [
         {
@@ -19370,7 +19574,7 @@
             ],
             [
               "個",
-              "ㄍㄜ˙"
+              "˙ㄍㄜ"
             ],
             [
               "人",
@@ -19398,7 +19602,7 @@
             ],
             [
               "個",
-              "ㄍㄜ˙"
+              "˙ㄍㄜ"
             ],
             [
               "屬",
@@ -19418,7 +19622,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "夢",
@@ -19456,7 +19660,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "同",
@@ -19496,7 +19700,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "想",
@@ -19606,7 +19810,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "理",
@@ -19652,7 +19856,7 @@
             ],
             [
               "著",
-              "ㄓㄜ˙"
+              "˙ㄓㄜ"
             ],
             [
               "目",
@@ -19747,7 +19951,8 @@
         "strokeCount": 6,
         "exampleWord": "成功",
         "exampleWordZhuyin": "ㄔㄥˊ ㄍㄨㄥ",
-        "exampleWordVi": "Thành công"
+        "exampleWordVi": "Thành công",
+        "hanVietHint": "〔thành〕 công (成功)"
       },
       {
         "char": "功",
@@ -19760,7 +19965,8 @@
         "strokeCount": 5,
         "exampleWord": "功課",
         "exampleWordZhuyin": "ㄍㄨㄥ ㄎㄜˋ",
-        "exampleWordVi": "Bài tập"
+        "exampleWordVi": "Bài tập",
+        "hanVietHint": "thành 〔công〕 (成功)"
       },
       {
         "char": "失",
@@ -19773,7 +19979,8 @@
         "strokeCount": 5,
         "exampleWord": "失敗",
         "exampleWordZhuyin": "ㄕ ㄅㄞˋ",
-        "exampleWordVi": "Thất bại"
+        "exampleWordVi": "Thất bại",
+        "hanVietHint": "〔thất〕 truyền (失傳)"
       },
       {
         "char": "敗",
@@ -19786,7 +19993,8 @@
         "strokeCount": 11,
         "exampleWord": "打敗",
         "exampleWordZhuyin": "ㄉㄚˇ ㄅㄞˋ",
-        "exampleWordVi": "Đánh bại"
+        "exampleWordVi": "Đánh bại",
+        "hanVietHint": "thất 〔bại〕 (失敗)"
       }
     ],
     "vocabulary": [
@@ -19815,7 +20023,7 @@
         "categoryZh": "六年級成語",
         "isIdiom": true,
         "sentenceZh": "掌握正確的學習方法，能讓讀書事半功倍。",
-        "sentenceZhuyin": "ㄓㄤˇ ㄨㄛˋ ㄓㄥˋ ㄑㄩㄝˋ ㄉㄜ˙ ㄒㄩㄝˊ ㄒㄧˊ ㄈㄤ ㄈㄚˇ，ㄋㄥˊ ㄖㄤˋ ㄉㄨˊ ㄕㄨ ㄕˋ ㄅㄢˋ ㄍㄨㄥ ㄅㄟˋ。",
+        "sentenceZhuyin": "ㄓㄤˇ ㄨㄛˋ ㄓㄥˋ ㄑㄩㄝˋ ˙ㄉㄜ ㄒㄩㄝˊ ㄒㄧˊ ㄈㄤ ㄈㄚˇ，ㄋㄥˊ ㄖㄤˋ ㄉㄨˊ ㄕㄨ ㄕˋ ㄅㄢˋ ㄍㄨㄥ ㄅㄟˋ。",
         "sentenceVi": "Nắm vững phương pháp học đúng đắn sẽ giúp việc học đạt hiệu quả gấp đôi."
       }
     ],
@@ -19850,7 +20058,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "道",
@@ -19936,7 +20144,7 @@
             ],
             [
               "們",
-              "ㄇㄣ˙"
+              "˙ㄇㄣ"
             ],
             [
               "會",
@@ -19964,7 +20172,7 @@
             ],
             [
               "了",
-              "ㄌㄜ˙"
+              "˙ㄌㄜ"
             ],
             [
               "或",
@@ -20094,7 +20302,7 @@
             ],
             [
               "得",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "更",
@@ -20164,7 +20372,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "努",
@@ -20219,7 +20427,8 @@
         "strokeCount": 9,
         "exampleWord": "勇敢",
         "exampleWordZhuyin": "ㄩㄥˇ ㄍㄢˇ",
-        "exampleWordVi": "Dũng cảm"
+        "exampleWordVi": "Dũng cảm",
+        "hanVietHint": "〔dũng〕 cảm (勇敢)"
       },
       {
         "char": "敢",
@@ -20232,7 +20441,8 @@
         "strokeCount": 12,
         "exampleWord": "果敢",
         "exampleWordZhuyin": "ㄍㄨㄛˇ ㄍㄢˇ",
-        "exampleWordVi": "Quả cảm"
+        "exampleWordVi": "Quả cảm",
+        "hanVietHint": "dũng 〔cảm〕 (勇敢)"
       },
       {
         "char": "挑",
@@ -20245,7 +20455,8 @@
         "strokeCount": 9,
         "exampleWord": "挑戰",
         "exampleWordZhuyin": "ㄊㄧㄠˇ ㄓㄢˋ",
-        "exampleWordVi": "Thử thách"
+        "exampleWordVi": "Thử thách",
+        "hanVietHint": "〔khiêu〕 chiến (挑戰)"
       },
       {
         "char": "戰",
@@ -20258,7 +20469,8 @@
         "strokeCount": 16,
         "exampleWord": "作戰",
         "exampleWordZhuyin": "ㄗㄨㄛˋ ㄓㄢˋ",
-        "exampleWordVi": "Chiến đấu"
+        "exampleWordVi": "Chiến đấu",
+        "hanVietHint": "đình 〔chiến〕 (停戰)"
       }
     ],
     "vocabulary": [
@@ -20273,7 +20485,7 @@
         "categoryZh": "成長",
         "isIdiom": false,
         "sentenceZh": "畢業後我們要勇敢地迎接新的挑戰。",
-        "sentenceZhuyin": "ㄅㄧˋ ㄧㄝˋ ㄏㄡˋ ㄨㄛˇ ㄇㄣ˙ ㄧㄠˋ ㄩㄥˇ ㄍㄢˇ ㄉㄜ˙ ㄧㄥˊ ㄐㄧㄝ ㄒㄧㄣ ㄉㄜ˙ ㄊㄧㄠˇ ㄓㄢˋ。",
+        "sentenceZhuyin": "ㄅㄧˋ ㄧㄝˋ ㄏㄡˋ ㄨㄛˇ ˙ㄇㄣ ㄧㄠˋ ㄩㄥˇ ㄍㄢˇ ˙ㄉㄜ ㄧㄥˊ ㄐㄧㄝ ㄒㄧㄣ ˙ㄉㄜ ㄊㄧㄠˇ ㄓㄢˋ。",
         "sentenceVi": "Sau khi tốt nghiệp chúng ta hãy dũng cảm đón nhận những thử thách mới."
       },
       {
@@ -20287,7 +20499,7 @@
         "categoryZh": "六年級成語",
         "isIdiom": true,
         "sentenceZh": "面對未來的考驗，他總是勇往直前。",
-        "sentenceZhuyin": "ㄇㄧㄢˋ ㄉㄨㄟˋ ㄨㄟˋ ㄌㄞˊ ㄉㄜ˙ ㄎㄠˇ ㄧㄢˋ，ㄊㄚ ㄗㄨㄥˇ ㄕˋ ㄩㄥˇ ㄨㄤˇ ㄓˊ ㄑㄧㄢˊ。",
+        "sentenceZhuyin": "ㄇㄧㄢˋ ㄉㄨㄟˋ ㄨㄟˋ ㄌㄞˊ ˙ㄉㄜ ㄎㄠˇ ㄧㄢˋ，ㄊㄚ ㄗㄨㄥˇ ㄕˋ ㄩㄥˇ ㄨㄤˇ ㄓˊ ㄑㄧㄢˊ。",
         "sentenceVi": "Trước thử thách tương lai, anh ấy luôn dũng cảm tiến về phía trước."
       }
     ],
@@ -20310,7 +20522,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "過",
@@ -20408,7 +20620,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "挑",
@@ -20482,7 +20694,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "勇",
@@ -20530,7 +20742,7 @@
             ],
             [
               "著",
-              "ㄓㄜ˙"
+              "˙ㄓㄜ"
             ],
             [
               "勇",
@@ -20576,7 +20788,7 @@
             ],
             [
               "們",
-              "ㄇㄣ˙"
+              "˙ㄇㄣ"
             ],
             [
               "都",
@@ -20624,7 +20836,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "猶",
@@ -20675,7 +20887,8 @@
         "strokeCount": 12,
         "exampleWord": "尊重",
         "exampleWordZhuyin": "ㄗㄨㄣ ㄓㄨㄥˋ",
-        "exampleWordVi": "Tôn trọng"
+        "exampleWordVi": "Tôn trọng",
+        "hanVietHint": "thế 〔tôn〕 (世尊)"
       },
       {
         "char": "重",
@@ -20688,7 +20901,8 @@
         "strokeCount": 9,
         "exampleWord": "重要",
         "exampleWordZhuyin": "ㄓㄨㄥˋ ㄧㄠˋ",
-        "exampleWordVi": "Quan trọng"
+        "exampleWordVi": "Quan trọng",
+        "hanVietHint": "quan 〔trọng〕 (重要)"
       },
       {
         "char": "包",
@@ -20701,7 +20915,8 @@
         "strokeCount": 5,
         "exampleWord": "包容",
         "exampleWordZhuyin": "ㄅㄠ ㄖㄨㄥˊ",
-        "exampleWordVi": "Bao dung"
+        "exampleWordVi": "Bao dung",
+        "hanVietHint": "〔bao〕 hàm (包含)"
       },
       {
         "char": "容",
@@ -20714,7 +20929,8 @@
         "strokeCount": 10,
         "exampleWord": "容易",
         "exampleWordZhuyin": "ㄖㄨㄥˊ ㄧˋ",
-        "exampleWordVi": "Dễ dàng"
+        "exampleWordVi": "Dễ dàng",
+        "hanVietHint": "nội 〔dung〕 (內容)"
       }
     ],
     "vocabulary": [
@@ -20729,7 +20945,7 @@
         "categoryZh": "品格",
         "isIdiom": false,
         "sentenceZh": "我們要學會尊重包容不同的文化。",
-        "sentenceZhuyin": "ㄨㄛˇ ㄇㄣ˙ ㄧㄠˋ ㄒㄩㄝˊ ㄏㄨㄟˋ ㄗㄨㄣ ㄓㄨㄥˋ ㄅㄠ ㄖㄨㄥˊ ㄅㄨˋ ㄊㄨㄥˊ ㄉㄜ˙ ㄨㄣˊ ㄏㄨㄚˋ。",
+        "sentenceZhuyin": "ㄨㄛˇ ˙ㄇㄣ ㄧㄠˋ ㄒㄩㄝˊ ㄏㄨㄟˋ ㄗㄨㄣ ㄓㄨㄥˋ ㄅㄠ ㄖㄨㄥˊ ㄅㄨˋ ㄊㄨㄥˊ ˙ㄉㄜ ㄨㄣˊ ㄏㄨㄚˋ。",
         "sentenceVi": "Chúng ta cần học cách tôn trọng và bao dung với các nền văn hóa khác nhau."
       },
       {
@@ -20743,13 +20959,13 @@
         "categoryZh": "六年級成語",
         "isIdiom": true,
         "sentenceZh": "做人要寬宏大量，懂得體諒別人的難處。",
-        "sentenceZhuyin": "ㄗㄨㄛˋ ㄖㄣˊ ㄧㄠˋ ㄎㄨㄢ ㄏㄨㄥˊ ㄉㄚˋ ㄌㄧㄤˋ，ㄉㄨㄥˇ ㄉㄜ˙ ㄊㄧˇ ㄌㄧㄤˋ ㄅㄧㄝˊ ㄖㄣˊ ㄉㄜ˙ ㄋㄢˊ ㄔㄨˋ。",
+        "sentenceZhuyin": "ㄗㄨㄛˋ ㄖㄣˊ ㄧㄠˋ ㄎㄨㄢ ㄏㄨㄥˊ ㄉㄚˋ ㄌㄧㄤˋ，ㄉㄨㄥˇ ˙ㄉㄜ ㄊㄧˇ ㄌㄧㄤˋ ㄅㄧㄝˊ ㄖㄣˊ ˙ㄉㄜ ㄋㄢˊ ㄔㄨˋ。",
         "sentenceVi": "Làm người cần khoan dung độ lượng, biết cảm thông cho cái khó của người khác."
       }
     ],
     "reading": {
       "titleZh": "尊重與包容的力量",
-      "titleZhuyin": "ㄗㄨㄣ ㄓㄨㄥˋ ㄩˇ ㄅㄠ ㄖㄨㄥˊ ㄉㄜ˙ ㄌㄧˋ ㄌㄧㄤˋ",
+      "titleZhuyin": "ㄗㄨㄣ ㄓㄨㄥˋ ㄩˇ ㄅㄠ ㄖㄨㄥˊ ˙ㄉㄜ ㄌㄧˋ ㄌㄧㄤˋ",
       "titleVi": "Sức mạnh của sự tôn trọng và bao dung",
       "sentences": [
         {
@@ -20782,7 +20998,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "語",
@@ -20872,7 +21088,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "人",
@@ -20888,7 +21104,7 @@
             ],
             [
               "們",
-              "ㄇㄣ˙"
+              "˙ㄇㄣ"
             ],
             [
               "要",
@@ -21036,7 +21252,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "心",
@@ -21064,7 +21280,7 @@
             ],
             [
               "個",
-              "ㄍㄜ˙"
+              "˙ㄍㄜ"
             ],
             [
               "團",
@@ -21127,7 +21343,8 @@
         "strokeCount": 13,
         "exampleWord": "誠實",
         "exampleWordZhuyin": "ㄔㄥˊ ㄕˊ",
-        "exampleWordVi": "Trung thực"
+        "exampleWordVi": "Trung thực",
+        "hanVietHint": "trung 〔thành〕 (忠誠)"
       },
       {
         "char": "實",
@@ -21140,7 +21357,8 @@
         "strokeCount": 14,
         "exampleWord": "實事求是",
         "exampleWordZhuyin": "ㄕˊ ㄕˋ ㄑㄧㄡˊ ㄕˋ",
-        "exampleWordVi": "Thực sự cầu thị"
+        "exampleWordVi": "Thực sự cầu thị",
+        "hanVietHint": "〔thực〕 tế (實際)"
       },
       {
         "char": "信",
@@ -21153,7 +21371,8 @@
         "strokeCount": 9,
         "exampleWord": "信心",
         "exampleWordZhuyin": "ㄒㄧㄣˋ ㄒㄧㄣ",
-        "exampleWordVi": "Tự tin"
+        "exampleWordVi": "Tự tin",
+        "hanVietHint": "〔tín〕 nhiệm (信任)"
       },
       {
         "char": "義",
@@ -21166,7 +21385,8 @@
         "strokeCount": 13,
         "exampleWord": "意義",
         "exampleWordZhuyin": "ㄧˋ ㄧˋ",
-        "exampleWordVi": "Ý nghĩa"
+        "exampleWordVi": "Ý nghĩa",
+        "hanVietHint": "ý 〔nghĩa〕 (意義)"
       }
     ],
     "vocabulary": [
@@ -21181,7 +21401,7 @@
         "categoryZh": "六年級成語",
         "isIdiom": true,
         "sentenceZh": "做學問應該抱持實事求是的態度。",
-        "sentenceZhuyin": "ㄗㄨㄛˋ ㄒㄩㄝˊ ㄨㄣˋ ㄧㄥ ㄍㄞ ㄅㄠˋ ㄔˊ ㄕˊ ㄕˋ ㄑㄧㄡˊ ㄕˋ ㄉㄜ˙ ㄊㄞˋ ㄉㄨˋ。",
+        "sentenceZhuyin": "ㄗㄨㄛˋ ㄒㄩㄝˊ ㄨㄣˋ ㄧㄥ ㄍㄞ ㄅㄠˋ ㄔˊ ㄕˊ ㄕˋ ㄑㄧㄡˊ ㄕˋ ˙ㄉㄜ ㄊㄞˋ ㄉㄨˋ。",
         "sentenceVi": "Làm nghiên cứu học thuật nên giữ thái độ thực sự cầu thị."
       },
       {
@@ -21195,7 +21415,7 @@
         "categoryZh": "品格",
         "isIdiom": false,
         "sentenceZh": "誠實守信是獲得他人信任的基礎。",
-        "sentenceZhuyin": "ㄔㄥˊ ㄕˊ ㄕㄡˇ ㄒㄧㄣˋ ㄕˋ ㄏㄨㄛˋ ㄉㄜˊ ㄊㄚ ㄖㄣˊ ㄒㄧㄣˋ ㄖㄣˋ ㄉㄜ˙ ㄐㄧ ㄔㄨˇ。",
+        "sentenceZhuyin": "ㄔㄥˊ ㄕˊ ㄕㄡˇ ㄒㄧㄣˋ ㄕˋ ㄏㄨㄛˋ ㄉㄜˊ ㄊㄚ ㄖㄣˊ ㄒㄧㄣˋ ㄖㄣˋ ˙ㄉㄜ ㄐㄧ ㄔㄨˇ。",
         "sentenceVi": "Trung thực và giữ chữ tín là nền tảng để có được lòng tin của người khác."
       }
     ],
@@ -21274,7 +21494,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "美",
@@ -21312,7 +21532,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "事",
@@ -21372,7 +21592,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "信",
@@ -21466,7 +21686,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "態",
@@ -21556,7 +21776,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "人",
@@ -21591,7 +21811,8 @@
         "strokeCount": 4,
         "exampleWord": "文化",
         "exampleWordZhuyin": "ㄨㄣˊ ㄏㄨㄚˋ",
-        "exampleWordVi": "Văn hóa"
+        "exampleWordVi": "Văn hóa",
+        "hanVietHint": "〔văn〕 hóa (文化)"
       },
       {
         "char": "化",
@@ -21604,7 +21825,8 @@
         "strokeCount": 4,
         "exampleWord": "變化",
         "exampleWordZhuyin": "ㄅㄧㄢˋ ㄏㄨㄚˋ",
-        "exampleWordVi": "Thay đổi"
+        "exampleWordVi": "Thay đổi",
+        "hanVietHint": "văn 〔hóa〕 (文化)"
       },
       {
         "char": "交",
@@ -21617,7 +21839,8 @@
         "strokeCount": 6,
         "exampleWord": "交流",
         "exampleWordZhuyin": "ㄐㄧㄠ ㄌㄧㄡˊ",
-        "exampleWordVi": "Giao lưu"
+        "exampleWordVi": "Giao lưu",
+        "hanVietHint": "〔giao〕 dịch (交易)"
       },
       {
         "char": "流",
@@ -21630,7 +21853,8 @@
         "strokeCount": 10,
         "exampleWord": "流行",
         "exampleWordZhuyin": "ㄌㄧㄡˊ ㄒㄧㄥˊ",
-        "exampleWordVi": "Thịnh hành"
+        "exampleWordVi": "Thịnh hành",
+        "hanVietHint": "thượng 〔lưu〕 (上流)"
       }
     ],
     "vocabulary": [
@@ -21645,7 +21869,7 @@
         "categoryZh": "社會",
         "isIdiom": false,
         "sentenceZh": "認識多元文化能開拓我們的國際視野。",
-        "sentenceZhuyin": "ㄖㄣˋ ㄕˋ ㄉㄨㄛ ㄩㄢˊ ㄨㄣˊ ㄏㄨㄚˋ ㄋㄥˊ ㄎㄞ ㄊㄨㄛˋ ㄨㄛˇ ㄇㄣ˙ ㄉㄜ˙ ㄍㄨㄛˊ ㄐㄧˋ ㄕˋ ㄧㄝˇ。",
+        "sentenceZhuyin": "ㄖㄣˋ ㄕˋ ㄉㄨㄛ ㄩㄢˊ ㄨㄣˊ ㄏㄨㄚˋ ㄋㄥˊ ㄎㄞ ㄊㄨㄛˋ ㄨㄛˇ ˙ㄇㄣ ˙ㄉㄜ ㄍㄨㄛˊ ㄐㄧˋ ㄕˋ ㄧㄝˇ。",
         "sentenceVi": "Tìm hiểu đa văn hóa giúp mở rộng tầm nhìn quốc tế của chúng ta."
       },
       {
@@ -21682,7 +21906,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "台",
@@ -21702,7 +21926,7 @@
             ],
             [
               "了",
-              "ㄌㄜ˙"
+              "˙ㄌㄜ"
             ],
             [
               "原",
@@ -21804,7 +22028,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "美",
@@ -21860,7 +22084,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "風",
@@ -21890,7 +22114,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "交",
@@ -21946,7 +22170,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "魅",
@@ -21992,7 +22216,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "我",
@@ -22000,7 +22224,7 @@
             ],
             [
               "們",
-              "ㄇㄣ˙"
+              "˙ㄇㄣ"
             ],
             [
               "，",
@@ -22044,7 +22268,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "小",
@@ -22091,7 +22315,8 @@
         "strokeCount": 9,
         "exampleWord": "科學",
         "exampleWordZhuyin": "ㄎㄜ ㄒㄩㄝˊ",
-        "exampleWordVi": "Khoa học"
+        "exampleWordVi": "Khoa học",
+        "hanVietHint": "〔khoa〕 học (科學)"
       },
       {
         "char": "技",
@@ -22104,7 +22329,8 @@
         "strokeCount": 7,
         "exampleWord": "科技",
         "exampleWordZhuyin": "ㄎㄜ ㄐㄧˋ",
-        "exampleWordVi": "Công nghệ"
+        "exampleWordVi": "Công nghệ",
+        "hanVietHint": "〔kỹ〕 thuật (技術)"
       },
       {
         "char": "發",
@@ -22117,7 +22343,8 @@
         "strokeCount": 12,
         "exampleWord": "發明",
         "exampleWordZhuyin": "ㄈㄚ ㄇㄧㄥˊ",
-        "exampleWordVi": "Phát minh"
+        "exampleWordVi": "Phát minh",
+        "hanVietHint": "〔phát〕 triển (發展)"
       },
       {
         "char": "現",
@@ -22130,7 +22357,8 @@
         "strokeCount": 11,
         "exampleWord": "發現",
         "exampleWordZhuyin": "ㄈㄚ ㄒㄧㄢˋ",
-        "exampleWordVi": "Phát hiện"
+        "exampleWordVi": "Phát hiện",
+        "hanVietHint": "〔hiện〕 đại (現代)"
       }
     ],
     "vocabulary": [
@@ -22145,7 +22373,7 @@
         "categoryZh": "科技",
         "isIdiom": false,
         "sentenceZh": "現代科技讓跨國學習變得更加便利。",
-        "sentenceZhuyin": "ㄒㄧㄢˋ ㄉㄞˋ ㄎㄜ ㄐㄧˋ ㄖㄤˋ ㄎㄨㄚˋ ㄍㄨㄛˊ ㄒㄩㄝˊ ㄒㄧˊ ㄅㄧㄢˋ ㄉㄜ˙ ㄍㄥˋ ㄐㄧㄚ ㄅㄧㄢˋ ㄌㄧˋ。",
+        "sentenceZhuyin": "ㄒㄧㄢˋ ㄉㄞˋ ㄎㄜ ㄐㄧˋ ㄖㄤˋ ㄎㄨㄚˋ ㄍㄨㄛˊ ㄒㄩㄝˊ ㄒㄧˊ ㄅㄧㄢˋ ˙ㄉㄜ ㄍㄥˋ ㄐㄧㄚ ㄅㄧㄢˋ ㄌㄧˋ。",
         "sentenceVi": "Công nghệ hiện đại giúp việc học xuyên biên giới trở nên tiện lợi hơn."
       },
       {
@@ -22159,13 +22387,13 @@
         "categoryZh": "科學",
         "isIdiom": false,
         "sentenceZh": "科學家在深海生態中有了重大發現。",
-        "sentenceZhuyin": "ㄎㄜ ㄒㄩㄝˊ ㄐㄧㄚ ㄗㄞˋ ㄕㄣ ㄏㄞˇ ㄕㄥ ㄊㄞˋ ㄓㄨㄥ ㄧㄡˇ ㄌㄜ˙ ㄓㄨㄥˋ ㄉㄚˋ ㄈㄚ ㄒㄧㄢˋ。",
+        "sentenceZhuyin": "ㄎㄜ ㄒㄩㄝˊ ㄐㄧㄚ ㄗㄞˋ ㄕㄣ ㄏㄞˇ ㄕㄥ ㄊㄞˋ ㄓㄨㄥ ㄧㄡˇ ˙ㄌㄜ ㄓㄨㄥˋ ㄉㄚˋ ㄈㄚ ㄒㄧㄢˋ。",
         "sentenceVi": "Các nhà khoa học đã có phát hiện quan trọng trong hệ sinh thái biển sâu."
       }
     ],
     "reading": {
       "titleZh": "探索科學的奧秘",
-      "titleZhuyin": "ㄊㄢˋ ㄙㄨㄛˇ ㄎㄜ ㄒㄩㄝˊ ㄉㄜ˙ ㄠˋ ㄇㄧˋ",
+      "titleZhuyin": "ㄊㄢˋ ㄙㄨㄛˇ ㄎㄜ ㄒㄩㄝˊ ˙ㄉㄜ ㄠˋ ㄇㄧˋ",
       "titleVi": "Khám phá bí ẩn khoa học",
       "sentences": [
         {
@@ -22190,7 +22418,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "進",
@@ -22222,7 +22450,7 @@
             ],
             [
               "了",
-              "ㄌㄜ˙"
+              "˙ㄌㄜ"
             ],
             [
               "人",
@@ -22254,7 +22482,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "方",
@@ -22336,7 +22564,7 @@
             ],
             [
               "了",
-              "ㄌㄜ˙"
+              "˙ㄌㄜ"
             ],
             [
               "許",
@@ -22382,7 +22610,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "半",
@@ -22508,7 +22736,7 @@
             ],
             [
               "個",
-              "ㄍㄜ˙"
+              "˙ㄍㄜ"
             ],
             [
               "改",
@@ -22528,7 +22756,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "發",
@@ -22587,7 +22815,8 @@
         "strokeCount": 13,
         "exampleWord": "感恩",
         "exampleWordZhuyin": "ㄍㄢˇ ㄣ",
-        "exampleWordVi": "Biết ơn"
+        "exampleWordVi": "Biết ơn",
+        "hanVietHint": "〔cảm〕 giác (感覺)"
       },
       {
         "char": "恩",
@@ -22600,7 +22829,8 @@
         "strokeCount": 10,
         "exampleWord": "恩情",
         "exampleWordZhuyin": "ㄣ ㄑㄧㄥˊ",
-        "exampleWordVi": "Ân tình"
+        "exampleWordVi": "Ân tình",
+        "hanVietHint": "vong 〔ân〕 (忘恩)"
       },
       {
         "char": "珍",
@@ -22613,12 +22843,13 @@
         "strokeCount": 9,
         "exampleWord": "珍惜",
         "exampleWordZhuyin": "ㄓㄣ ㄒㄧˊ",
-        "exampleWordVi": "Trân trọng"
+        "exampleWordVi": "Trân trọng",
+        "hanVietHint": "〔trân〕 bảo (珍寶)"
       },
       {
         "char": "惜",
         "zhuyin": "ㄒㄧˊ",
-        "pinyin": "xī",
+        "pinyin": "xí",
         "hanViet": "Tích",
         "meaningVi": "Tiếc / Trân trọng",
         "meaningZh": "愛惜、捨不得。",
@@ -22626,7 +22857,8 @@
         "strokeCount": 11,
         "exampleWord": "可惜",
         "exampleWordZhuyin": "ㄎㄜˇ ㄒㄧˊ",
-        "exampleWordVi": "Đáng tiếc"
+        "exampleWordVi": "Đáng tiếc",
+        "hanVietHint": "khả 〔tích〕 (可惜)"
       }
     ],
     "vocabulary": [
@@ -22641,7 +22873,7 @@
         "categoryZh": "六年級成語",
         "isIdiom": true,
         "sentenceZh": "做人要懂得飲水思源，感謝父母與師長。",
-        "sentenceZhuyin": "ㄗㄨㄛˋ ㄖㄣˊ ㄧㄠˋ ㄉㄨㄥˇ ㄉㄜ˙ ㄧㄣˇ ㄕㄨㄟˇ ㄙ ㄩㄢˊ，ㄍㄢˇ ㄒㄧㄝˋ ㄈㄨˋ ㄇㄨˇ ㄩˇ ㄕ ㄓㄤˇ。",
+        "sentenceZhuyin": "ㄗㄨㄛˋ ㄖㄣˊ ㄧㄠˋ ㄉㄨㄥˇ ˙ㄉㄜ ㄧㄣˇ ㄕㄨㄟˇ ㄙ ㄩㄢˊ，ㄍㄢˇ ㄒㄧㄝˋ ㄈㄨˋ ㄇㄨˇ ㄩˇ ㄕ ㄓㄤˇ。",
         "sentenceVi": "Làm người phải biết uống nước nhớ nguồn, biết ơn cha mẹ và thầy cô."
       },
       {
@@ -22655,7 +22887,7 @@
         "categoryZh": "人生",
         "isIdiom": false,
         "sentenceZh": "把握每分每秒，好好珍惜當下的時光。",
-        "sentenceZhuyin": "ㄅㄚˇ ㄨㄛˋ ㄇㄟˇ ㄈㄣ ㄇㄟˇ ㄇㄧㄠˇ，ㄏㄠˇ ㄏㄠˇ ㄓㄣ ㄒㄧˊ ㄉㄤ ㄒㄧㄚˋ ㄉㄜ˙ ㄕˊ ㄍㄨㄤ。",
+        "sentenceZhuyin": "ㄅㄚˇ ㄨㄛˋ ㄇㄟˇ ㄈㄣ ㄇㄟˇ ㄇㄧㄠˇ，ㄏㄠˇ ㄏㄠˇ ㄓㄣ ㄒㄧˊ ㄉㄤ ㄒㄧㄚˋ ˙ㄉㄜ ㄕˊ ㄍㄨㄤ。",
         "sentenceVi": "Hãy nắm bắt từng phút từng giây và trân trọng khoảng thời gian hiện tại."
       }
     ],
@@ -22674,7 +22906,7 @@
             ],
             [
               "們",
-              "ㄇㄣ˙"
+              "˙ㄇㄣ"
             ],
             [
               "能",
@@ -22746,7 +22978,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "付",
@@ -22804,7 +23036,7 @@
             ],
             [
               "們",
-              "ㄇㄣ˙"
+              "˙ㄇㄣ"
             ],
             [
               "，",
@@ -22840,7 +23072,7 @@
             ],
             [
               "們",
-              "ㄇㄣ˙"
+              "˙ㄇㄣ"
             ],
             [
               "做",
@@ -22894,7 +23126,7 @@
             ],
             [
               "得",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "「",
@@ -22950,7 +23182,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "心",
@@ -22992,7 +23224,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "一",
@@ -23075,7 +23307,8 @@
         "strokeCount": 11,
         "exampleWord": "畢業",
         "exampleWordZhuyin": "ㄅㄧˋ ㄧㄝˋ",
-        "exampleWordVi": "Tốt nghiệp"
+        "exampleWordVi": "Tốt nghiệp",
+        "hanVietHint": "hoàn 〔tất〕 (完畢)"
       },
       {
         "char": "業",
@@ -23088,7 +23321,8 @@
         "strokeCount": 13,
         "exampleWord": "學業",
         "exampleWordZhuyin": "ㄒㄩㄝˊ ㄧㄝˋ",
-        "exampleWordVi": "Việc học"
+        "exampleWordVi": "Việc học",
+        "hanVietHint": "sự 〔nghiệp〕 (事業)"
       },
       {
         "char": "離",
@@ -23101,7 +23335,8 @@
         "strokeCount": 19,
         "exampleWord": "離開",
         "exampleWordZhuyin": "ㄌㄧˊ ㄎㄞ",
-        "exampleWordVi": "Rời khỏi"
+        "exampleWordVi": "Rời khỏi",
+        "hanVietHint": "biệt 〔ly〕 (離別)"
       },
       {
         "char": "別",
@@ -23114,7 +23349,8 @@
         "strokeCount": 7,
         "exampleWord": "告別",
         "exampleWordZhuyin": "ㄍㄠˋ ㄅㄧㄝˊ",
-        "exampleWordVi": "Từ biệt"
+        "exampleWordVi": "Từ biệt",
+        "hanVietHint": "đặc 〔biệt〕 (特別)"
       }
     ],
     "vocabulary": [
@@ -23129,7 +23365,7 @@
         "categoryZh": "校園",
         "isIdiom": false,
         "sentenceZh": "六年級的畢業典禮上，大家都非常感動。",
-        "sentenceZhuyin": "ㄌㄧㄡˋ ㄋㄧㄢˊ ㄐㄧˊ ㄉㄜ˙ ㄅㄧˋ ㄧㄝˋ ㄉㄧㄢˇ ㄌㄧˇ ㄕㄤˋ，ㄉㄚˋ ㄐㄧㄚ ㄉㄡ ㄈㄟ ㄔㄤˊ ㄍㄢˇ ㄉㄨㄥˋ。",
+        "sentenceZhuyin": "ㄌㄧㄡˋ ㄋㄧㄢˊ ㄐㄧˊ ˙ㄉㄜ ㄅㄧˋ ㄧㄝˋ ㄉㄧㄢˇ ㄌㄧˇ ㄕㄤˋ，ㄉㄚˋ ㄐㄧㄚ ㄉㄡ ㄈㄟ ㄔㄤˊ ㄍㄢˇ ㄉㄨㄥˋ。",
         "sentenceVi": "Trong lễ tốt nghiệp lớp 6, mọi người đều vô cùng xúc động."
       },
       {
@@ -23143,13 +23379,13 @@
         "categoryZh": "六年級成語",
         "isIdiom": true,
         "sentenceZh": "同學們在畢業那天依依不捨地互相道別。",
-        "sentenceZhuyin": "ㄊㄨㄥˊ ㄒㄩㄝˊ ㄇㄣ˙ ㄗㄞˋ ㄅㄧˋ ㄧㄝˋ ㄋㄚˋ ㄊㄧㄢ ㄧ ㄧ ㄅㄨˋ ㄕㄜˇ ㄉㄜ˙ ㄏㄨˋ ㄒㄧㄤ ㄉㄠˋ ㄅㄧㄝˊ。",
+        "sentenceZhuyin": "ㄊㄨㄥˊ ㄒㄩㄝˊ ˙ㄇㄣ ㄗㄞˋ ㄅㄧˋ ㄧㄝˋ ㄋㄚˋ ㄊㄧㄢ ㄧ ㄧ ㄅㄨˋ ㄕㄜˇ ˙ㄉㄜ ㄏㄨˋ ㄒㄧㄤ ㄉㄠˋ ㄅㄧㄝˊ。",
         "sentenceVi": "Các bạn học trong ngày tốt nghiệp lưu luyến tạm biệt nhau."
       }
     ],
     "reading": {
       "titleZh": "鳳凰花開的畢業季",
-      "titleZhuyin": "ㄈㄥˋ ㄏㄨㄤˊ ㄏㄨㄚ ㄎㄞ ㄉㄜ˙ ㄅㄧˋ ㄧㄝˋ ㄐㄧˋ",
+      "titleZhuyin": "ㄈㄥˋ ㄏㄨㄤˊ ㄏㄨㄚ ㄎㄞ ˙ㄉㄜ ㄅㄧˋ ㄧㄝˋ ㄐㄧˋ",
       "titleVi": "Mùa tốt nghiệp hoa phượng nở",
       "sentences": [
         {
@@ -23166,7 +23402,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "校",
@@ -23194,7 +23430,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "鳳",
@@ -23260,7 +23496,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "學",
@@ -23304,7 +23540,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "句",
@@ -23358,7 +23594,7 @@
             ],
             [
               "們",
-              "ㄇㄣ˙"
+              "˙ㄇㄣ"
             ],
             [
               "唱",
@@ -23366,7 +23602,7 @@
             ],
             [
               "著",
-              "ㄓㄜ˙"
+              "˙ㄓㄜ"
             ],
             [
               "離",
@@ -23378,7 +23614,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "歌",
@@ -23480,7 +23716,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "友",
@@ -23543,7 +23779,8 @@
         "strokeCount": 12,
         "exampleWord": "循序",
         "exampleWordZhuyin": "ㄒㄩㄣˊ ㄒㄩˋ",
-        "exampleWordVi": "Theo thứ tự"
+        "exampleWordVi": "Theo thứ tự",
+        "hanVietHint": "〔tuần〕 tự (循序)"
       },
       {
         "char": "序",
@@ -23556,7 +23793,8 @@
         "strokeCount": 7,
         "exampleWord": "順序",
         "exampleWordZhuyin": "ㄕㄨㄣˋ ㄒㄩˋ",
-        "exampleWordVi": "Trình tự"
+        "exampleWordVi": "Trình tự",
+        "hanVietHint": "thứ 〔tự〕 (次序)"
       },
       {
         "char": "進",
@@ -23569,7 +23807,8 @@
         "strokeCount": 11,
         "exampleWord": "進步",
         "exampleWordZhuyin": "ㄐㄧㄣˋ ㄅㄨˋ",
-        "exampleWordVi": "Tiến bộ"
+        "exampleWordVi": "Tiến bộ",
+        "hanVietHint": "〔tiến〕 bộ (進步)"
       },
       {
         "char": "步",
@@ -23582,7 +23821,8 @@
         "strokeCount": 7,
         "exampleWord": "腳步",
         "exampleWordZhuyin": "ㄐㄧㄠˇ ㄅㄨˋ",
-        "exampleWordVi": "Bước chân"
+        "exampleWordVi": "Bước chân",
+        "hanVietHint": "tiến 〔bộ〕 (進步)"
       }
     ],
     "vocabulary": [
@@ -23611,7 +23851,7 @@
         "categoryZh": "畢業祝福",
         "isIdiom": true,
         "sentenceZh": "祝你在華語學習的道路上更上一層樓！",
-        "sentenceZhuyin": "ㄓㄨˋ ㄋㄧˇ ㄗㄞˋ ㄏㄨㄚˊ ㄩˇ ㄒㄩㄝˊ ㄒㄧˊ ㄉㄜ˙ ㄉㄠˋ ㄌㄨˋ ㄕㄤˋ ㄍㄥˋ ㄕㄤˋ ㄧˋ ㄘㄥˊ ㄌㄡˊ！",
+        "sentenceZhuyin": "ㄓㄨˋ ㄋㄧˇ ㄗㄞˋ ㄏㄨㄚˊ ㄩˇ ㄒㄩㄝˊ ㄒㄧˊ ˙ㄉㄜ ㄉㄠˋ ㄌㄨˋ ㄕㄤˋ ㄍㄥˋ ㄕㄤˋ ㄧˋ ㄘㄥˊ ㄌㄡˊ！",
         "sentenceVi": "Chúc bạn trên con đường học Hoa ngữ ngày càng tiến lên một tầm cao mới!"
       }
     ],
@@ -23834,7 +24074,7 @@
             ],
             [
               "們",
-              "ㄇㄣ˙"
+              "˙ㄇㄣ"
             ],
             [
               "認",
@@ -23846,7 +24086,7 @@
             ],
             [
               "了",
-              "ㄌㄜ˙"
+              "˙ㄌㄜ"
             ],
             [
               "數",
@@ -23858,7 +24098,7 @@
             ],
             [
               "個",
-              "ㄍㄜ˙"
+              "˙ㄍㄜ"
             ],
             [
               "正",
@@ -23906,7 +24146,7 @@
             ],
             [
               "的",
-              "ㄉㄜ˙"
+              "˙ㄉㄜ"
             ],
             [
               "生",
@@ -23960,7 +24200,7 @@
             ],
             [
               "著",
-              "ㄓㄜ˙"
+              "˙ㄓㄜ"
             ],
             [
               "自",

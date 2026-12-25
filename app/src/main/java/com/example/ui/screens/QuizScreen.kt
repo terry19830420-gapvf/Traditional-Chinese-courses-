@@ -4,7 +4,6 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,6 +15,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -24,40 +24,94 @@ import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.EmojiEvents
+import androidx.compose.material.icons.filled.MenuBook
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.data.UserPreferencesRepository
+import com.example.model.LessonEntry
 import com.example.model.QuizMode
 import com.example.ui.components.TtsPillButton
 import com.example.ui.theme.TraditionalChineseFontFamily
 import com.example.viewmodel.QuizSessionState
+import kotlin.math.roundToInt
 
 @Composable
 fun QuizScreen(
     quizState: QuizSessionState,
+    lessons: List<LessonEntry>,
+    studiedLessonIds: Set<String>,
+    quizBestScores: Map<String, Int>,
+    lastStudiedLessonId: String,
     activeUtteranceId: String?,
-    onStartQuiz: (gradeFilter: Int, mode: QuizMode) -> Unit,
+    onStartQuiz: (grade: Int, lessonNumber: Int, mode: QuizMode) -> Unit,
+    onOpenLesson: (grade: Int, lessonNumber: Int) -> Unit,
     onSpeakText: (text: String, utteranceId: String, slow: Boolean) -> Unit,
     onSelectOption: (String) -> Unit,
     onNextQuestion: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val scrollState = rememberScrollState()
-    val gradeFilters = listOf(0 to "Tất cả (L1–6)") + (1..6).map { it to "Lớp $it" }
+    val gradeStripState = rememberLazyListState()
+    val lessonStripState = rememberLazyListState()
+
+    val passThreshold = UserPreferencesRepository.PASS_THRESHOLD_PERCENT
+    val totalPassed = remember(quizBestScores) {
+        quizBestScores.count { it.value >= passThreshold }
+    }
+    val gradeLessons = remember(lessons, quizState.selectedGrade) {
+        lessons.filter { it.grade == quizState.selectedGrade }.sortedBy { it.lessonNumber }
+    }
+    val gradePassed = remember(quizBestScores, quizState.selectedGrade) {
+        (1..10).count { n -> (quizBestScores["g${quizState.selectedGrade}_l$n"] ?: 0) >= passThreshold }
+    }
+
+    // Recommend next unpassed lesson linked to the learner's latest learning progress
+    val recommendedLesson = remember(lessons, quizBestScores, lastStudiedLessonId) {
+        val sorted = lessons.sortedWith(compareBy({ it.grade }, { it.lessonNumber }))
+        val lastIdx = sorted.indexOfFirst { it.id == lastStudiedLessonId }.coerceAtLeast(0)
+        val forward = sorted.drop(lastIdx).firstOrNull { (quizBestScores[it.id] ?: 0) < passThreshold }
+        forward ?: sorted.firstOrNull { (quizBestScores[it.id] ?: 0) < passThreshold }
+    }
+
+    LaunchedEffect(quizState.selectedGrade) {
+        gradeStripState.animateScrollToItem((quizState.selectedGrade - 1).coerceIn(0, 5))
+    }
+    LaunchedEffect(quizState.selectedGrade, quizState.selectedLessonNumber) {
+        lessonStripState.animateScrollToItem((quizState.selectedLessonNumber - 1).coerceIn(0, 9))
+    }
+
+    val modes = listOf(
+        QuizMode.MIXED_LESSON to "Tổng hợp",
+        QuizMode.FILL_IN_BLANK to "Điền chỗ trống",
+        QuizMode.LISTEN_AND_CHOOSE to "Nghe phát âm",
+        QuizMode.MEANING_MATCH to "Nghĩa chữ Hán",
+        QuizMode.VOCAB_CHALLENGE to "Từ vựng"
+    )
 
     Box(
         modifier = modifier.fillMaxSize(),
@@ -69,56 +123,254 @@ fun QuizScreen(
                 .widthIn(max = 680.dp)
                 .verticalScroll(scrollState)
                 .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Column {
                 Text(
-                    text = "隨堂測驗 · Kiểm Tra Kiến Thức",
+                    text = "隨堂測驗 · 60 Đề Kiểm Tra (Lớp 1–6)",
                     style = MaterialTheme.typography.headlineMedium,
                     color = MaterialTheme.colorScheme.onBackground
                 )
                 Text(
-                    text = "Luyện nghe giọng Đài Loan, ghép nghĩa chữ Hán và ôn thành ngữ Tiểu học",
+                    text = "Mỗi lớp có 10 bài kiểm tra gắn trực tiếp với từng bài học và tiến độ của bạn",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
 
-            // Mode Chips
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            // Learning Progress Summary & Smart Recommendation
+            Surface(
+                shape = RoundedCornerShape(18.dp),
+                color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.5f),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                modifier = Modifier.fillMaxWidth()
             ) {
-                FilterChip(
-                    selected = quizState.selectedMode == QuizMode.LISTEN_AND_CHOOSE,
-                    onClick = { onStartQuiz(quizState.selectedGradeFilter, QuizMode.LISTEN_AND_CHOOSE) },
-                    label = { Text("Nghe phát âm") },
-                    modifier = Modifier.testTag("quiz_mode_listen")
-                )
-                FilterChip(
-                    selected = quizState.selectedMode == QuizMode.MEANING_MATCH,
-                    onClick = { onStartQuiz(quizState.selectedGradeFilter, QuizMode.MEANING_MATCH) },
-                    label = { Text("Nghĩa chữ Hán") },
-                    modifier = Modifier.testTag("quiz_mode_meaning")
-                )
-                FilterChip(
-                    selected = quizState.selectedMode == QuizMode.VOCAB_CHALLENGE,
-                    onClick = { onStartQuiz(quizState.selectedGradeFilter, QuizMode.VOCAB_CHALLENGE) },
-                    label = { Text("Từ vựng") },
-                    modifier = Modifier.testTag("quiz_mode_vocab")
-                )
+                Column(
+                    modifier = Modifier.padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "Tiến độ kiểm tra · 測驗進度",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Text(
+                            text = "$totalPassed / 60 bài đạt",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.secondary
+                        )
+                    }
+                    LinearProgressIndicator(
+                        progress = { totalPassed / 60f },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(7.dp)
+                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "Đã học ${studiedLessonIds.size}/60 bài · Lớp ${quizState.selectedGrade}: $gradePassed/10 đạt",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.weight(1f)
+                        )
+                        if (recommendedLesson != null && recommendedLesson.id != quizState.activeLessonId) {
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Surface(
+                                onClick = {
+                                    onStartQuiz(
+                                        recommendedLesson.grade,
+                                        recommendedLesson.lessonNumber,
+                                        QuizMode.MIXED_LESSON
+                                    )
+                                },
+                                shape = RoundedCornerShape(10.dp),
+                                color = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier
+                                    .height(36.dp)
+                                    .testTag("btn_quiz_recommended")
+                            ) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    modifier = Modifier.padding(horizontal = 10.dp)
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Filled.PlayArrow,
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.onPrimary,
+                                        modifier = Modifier.size(16.dp)
+                                    )
+                                    Spacer(modifier = Modifier.width(4.dp))
+                                    Text(
+                                        text = "L${recommendedLesson.grade}·B${recommendedLesson.lessonNumber}",
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = MaterialTheme.colorScheme.onPrimary
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
             }
 
-            // Grade Filter Strip
+            // Grade 1..6 Selector Strip
+            LazyRow(
+                state = gradeStripState,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                items((1..6).toList(), key = { it }) { grade ->
+                    val gPassed = (1..10).count { n -> (quizBestScores["g${grade}_l$n"] ?: 0) >= passThreshold }
+                    FilterChip(
+                        selected = quizState.selectedGrade == grade,
+                        onClick = { onStartQuiz(grade, 1, quizState.selectedMode) },
+                        label = {
+                            Text(
+                                text = "Lớp $grade ($gPassed/10)",
+                                style = MaterialTheme.typography.labelLarge
+                            )
+                        },
+                        modifier = Modifier
+                            .height(48.dp)
+                            .testTag("quiz_grade_$grade")
+                    )
+                }
+            }
+
+            // 10 Quizzes (Bài 1..10) Strip for Selected Grade
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(
+                    text = "Chọn bài kiểm tra Lớp ${quizState.selectedGrade} (10 đề):",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                LazyRow(
+                    state = lessonStripState,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    items((1..10).toList(), key = { "${quizState.selectedGrade}_$it" }) { lessonNum ->
+                        val lessonId = "g${quizState.selectedGrade}_l$lessonNum"
+                        val best = quizBestScores[lessonId]
+                        val isPassed = (best ?: 0) >= passThreshold
+                        val isStudied = lessonId in studiedLessonIds
+                        val isSelected = quizState.selectedLessonNumber == lessonNum
+                        val chipLabel = when {
+                            best != null -> "Bài $lessonNum · $best%"
+                            isStudied -> "Bài $lessonNum · Đã học"
+                            else -> "Bài $lessonNum"
+                        }
+                        FilterChip(
+                            selected = isSelected,
+                            onClick = { onStartQuiz(quizState.selectedGrade, lessonNum, quizState.selectedMode) },
+                            leadingIcon = if (isPassed) {
+                                {
+                                    Icon(
+                                        imageVector = Icons.Filled.CheckCircle,
+                                        contentDescription = "Đã đạt",
+                                        modifier = Modifier.size(16.dp)
+                                    )
+                                }
+                            } else {
+                                null
+                            },
+                            label = {
+                                Text(
+                                    text = chipLabel,
+                                    style = MaterialTheme.typography.labelMedium
+                                )
+                            },
+                            colors = FilterChipDefaults.filterChipColors(
+                                selectedContainerColor = MaterialTheme.colorScheme.secondary,
+                                selectedLabelColor = MaterialTheme.colorScheme.onSecondary,
+                                selectedLeadingIconColor = MaterialTheme.colorScheme.onSecondary
+                            ),
+                            modifier = Modifier
+                                .height(48.dp)
+                                .testTag("quiz_lesson_${quizState.selectedGrade}_$lessonNum")
+                        )
+                    }
+                }
+            }
+
+            // Active Lesson Banner with Direct Link Back to Lesson
+            val activeBest = quizBestScores[quizState.activeLessonId]
+            val activeStudied = quizState.activeLessonId in studiedLessonIds
+            val activeLessonObj = gradeLessons.firstOrNull { it.lessonNumber == quizState.selectedLessonNumber }
+            Surface(
+                shape = RoundedCornerShape(16.dp),
+                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 14.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "Lớp ${quizState.selectedGrade} · 第${quizState.selectedLessonNumber}課",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                        Text(
+                            text = activeLessonObj?.titleZh ?: quizState.activeLessonTitleZh,
+                            fontFamily = TraditionalChineseFontFamily,
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer
+                        )
+                        val statusText = when {
+                            activeBest != null && activeBest >= passThreshold -> "Điểm cao nhất: $activeBest% (Đạt)"
+                            activeBest != null -> "Điểm cao nhất: $activeBest% (Cần ôn thêm)"
+                            activeStudied -> "Bạn đã học bài này — sẵn sàng kiểm tra!"
+                            else -> "Chưa đánh dấu đã học — hãy xem bài hoặc thử sức"
+                        }
+                        Text(
+                            text = statusText,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f)
+                        )
+                    }
+                    Spacer(modifier = Modifier.width(8.dp))
+                    OutlinedButton(
+                        onClick = { onOpenLesson(quizState.selectedGrade, quizState.selectedLessonNumber) },
+                        shape = RoundedCornerShape(12.dp),
+                        modifier = Modifier
+                            .height(48.dp)
+                            .testTag("btn_quiz_open_lesson")
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.MenuBook,
+                            contentDescription = null,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text("Xem bài", style = MaterialTheme.typography.labelMedium)
+                    }
+                }
+            }
+
+            // Mode Chips
             LazyRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                items(gradeFilters, key = { it.first }) { (grade, label) ->
+                items(modes, key = { it.first.name }) { (mode, label) ->
                     FilterChip(
-                        selected = quizState.selectedGradeFilter == grade,
-                        onClick = { onStartQuiz(grade, quizState.selectedMode) },
+                        selected = quizState.selectedMode == mode,
+                        onClick = { onStartQuiz(quizState.selectedGrade, quizState.selectedLessonNumber, mode) },
                         label = { Text(label) },
-                        modifier = Modifier.testTag("quiz_grade_$grade")
+                        modifier = Modifier
+                            .height(48.dp)
+                            .testTag("quiz_mode_${mode.name.lowercase()}")
                     )
                 }
             }
@@ -130,14 +382,19 @@ fun QuizScreen(
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text(
-                        text = "Không có câu hỏi cho bộ lọc này. Hãy chọn lại cấp lớp.",
+                        text = "Đang tải câu hỏi cho bài học này...",
                         style = MaterialTheme.typography.bodyLarge,
                         modifier = Modifier.padding(20.dp)
                     )
                 }
             } else if (quizState.isCompleted) {
                 val total = quizState.questions.size
-                val passed = quizState.score >= (total + 1) / 2
+                val pct = ((quizState.score * 100f) / total.coerceAtLeast(1)).roundToInt()
+                val passed = pct >= passThreshold
+                val hasNextLesson = quizState.selectedLessonNumber < 10 || quizState.selectedGrade < 6
+                val nextGrade = if (quizState.selectedLessonNumber < 10) quizState.selectedGrade else quizState.selectedGrade + 1
+                val nextLessonNum = if (quizState.selectedLessonNumber < 10) quizState.selectedLessonNumber + 1 else 1
+
                 Card(
                     shape = RoundedCornerShape(22.dp),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -154,29 +411,77 @@ fun QuizScreen(
                         Icon(
                             imageVector = Icons.Filled.EmojiEvents,
                             contentDescription = null,
-                            tint = MaterialTheme.colorScheme.tertiary,
+                            tint = if (passed) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(56.dp)
                         )
                         Text(
-                            text = if (passed) "Tuyệt vời! 太棒了！" else "Cố lên nhé! 加油！",
+                            text = if (passed) "Đạt chuẩn! 太棒了！" else "Cố lên nhé! 加油！",
                             style = MaterialTheme.typography.headlineMedium,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
-                            text = "Điểm của bạn: ${quizState.score} / $total câu đúng",
+                            text = "Lớp ${quizState.selectedGrade} · Bài ${quizState.selectedLessonNumber}: ${quizState.score}/$total ($pct%)",
                             style = MaterialTheme.typography.titleLarge,
                             color = MaterialTheme.colorScheme.primary
                         )
-                        Button(
-                            onClick = { onStartQuiz(quizState.selectedGradeFilter, quizState.selectedMode) },
-                            shape = RoundedCornerShape(14.dp),
-                            modifier = Modifier
-                                .height(48.dp)
-                                .testTag("btn_quiz_retry")
+                        Text(
+                            text = if (passed) {
+                                "Đã lưu vào tiến độ học tập của bạn!"
+                            } else {
+                                "Hãy ôn lại bài học rồi thử lại để đạt >= $passThreshold%."
+                            },
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
-                            Icon(imageVector = Icons.Filled.Refresh, contentDescription = null)
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Text("Làm đề mới", style = MaterialTheme.typography.labelLarge)
+                            OutlinedButton(
+                                onClick = {
+                                    onOpenLesson(quizState.selectedGrade, quizState.selectedLessonNumber)
+                                },
+                                shape = RoundedCornerShape(14.dp),
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(48.dp)
+                                    .testTag("btn_quiz_review_lesson")
+                            ) {
+                                Icon(imageVector = Icons.Filled.MenuBook, contentDescription = null, modifier = Modifier.size(18.dp))
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text("Ôn bài", style = MaterialTheme.typography.labelLarge)
+                            }
+                            OutlinedButton(
+                                onClick = {
+                                    onStartQuiz(quizState.selectedGrade, quizState.selectedLessonNumber, quizState.selectedMode)
+                                },
+                                shape = RoundedCornerShape(14.dp),
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(48.dp)
+                                    .testTag("btn_quiz_retry")
+                            ) {
+                                Icon(imageVector = Icons.Filled.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text("Làm lại", style = MaterialTheme.typography.labelLarge)
+                            }
+                        }
+                        if (hasNextLesson) {
+                            Button(
+                                onClick = { onStartQuiz(nextGrade, nextLessonNum, QuizMode.MIXED_LESSON) },
+                                shape = RoundedCornerShape(14.dp),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(48.dp)
+                                    .testTag("btn_quiz_next_lesson")
+                            ) {
+                                Text(
+                                    text = "Đề tiếp theo: Lớp $nextGrade · Bài $nextLessonNum",
+                                    style = MaterialTheme.typography.labelLarge
+                                )
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Icon(imageVector = Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, modifier = Modifier.size(18.dp))
+                            }
                         }
                     }
                 }
@@ -227,10 +532,60 @@ fun QuizScreen(
                         Text(
                             text = q.promptVi,
                             style = MaterialTheme.typography.bodyLarge,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Center
                         )
 
-                        if (q.mode != QuizMode.LISTEN_AND_CHOOSE) {
+                        if (q.mode == QuizMode.FILL_IN_BLANK) {
+                            val parts = q.promptZh.split("□")
+                            val blankDisplay = buildAnnotatedString {
+                                parts.forEachIndexed { idx, part ->
+                                    append(part)
+                                    if (idx < parts.lastIndex) {
+                                        if (quizState.isCurrentAnswered) {
+                                            withStyle(
+                                                SpanStyle(
+                                                    color = MaterialTheme.colorScheme.secondary,
+                                                    fontWeight = FontWeight.ExtraBold,
+                                                    textDecoration = TextDecoration.Underline,
+                                                    fontSize = 30.sp
+                                                )
+                                            ) {
+                                                append(" ${q.correctOptionId} ")
+                                            }
+                                        } else {
+                                            withStyle(
+                                                SpanStyle(
+                                                    color = MaterialTheme.colorScheme.primary,
+                                                    fontWeight = FontWeight.ExtraBold,
+                                                    fontSize = 30.sp
+                                                )
+                                            ) {
+                                                append(" □ ")
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                            Text(
+                                text = blankDisplay,
+                                fontFamily = TraditionalChineseFontFamily,
+                                fontSize = 26.sp,
+                                lineHeight = 38.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                textAlign = TextAlign.Center,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = 4.dp)
+                                    .testTag("quiz_fill_blank_prompt")
+                            )
+                            Text(
+                                text = q.promptZhuyin,
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                        } else if (q.mode != QuizMode.LISTEN_AND_CHOOSE) {
                             Text(
                                 text = q.promptZh,
                                 fontFamily = TraditionalChineseFontFamily,
@@ -246,91 +601,178 @@ fun QuizScreen(
                         }
 
                         val qUttId = "quiz_${q.id}"
-                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            TtsPillButton(
-                                label = "Nghe phát âm",
-                                isSpeaking = activeUtteranceId == qUttId,
-                                onClick = { onSpeakText(q.ttsText, qUttId, false) },
-                                testTag = "btn_quiz_play_audio"
-                            )
-                            TtsPillButton(
-                                label = "Nghe chậm",
-                                isSpeaking = activeUtteranceId == "${qUttId}_slow",
-                                isSlow = true,
-                                onClick = { onSpeakText(q.ttsText, "${qUttId}_slow", true) },
-                                testTag = "btn_quiz_play_slow"
-                            )
+                        // Hide audio before answering on fill-in-the-blank so TTS does not spoil the blank
+                        if (q.mode != QuizMode.FILL_IN_BLANK) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                TtsPillButton(
+                                    label = "Nghe phát âm",
+                                    isSpeaking = activeUtteranceId == qUttId,
+                                    onClick = { onSpeakText(q.ttsText, qUttId, false) },
+                                    testTag = "btn_quiz_play_audio"
+                                )
+                                TtsPillButton(
+                                    label = "Nghe chậm",
+                                    isSpeaking = activeUtteranceId == "${qUttId}_slow",
+                                    isSlow = true,
+                                    onClick = { onSpeakText(q.ttsText, "${qUttId}_slow", true) },
+                                    testTag = "btn_quiz_play_slow"
+                                )
+                            }
                         }
                     }
                 }
 
-                // Options
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    q.options.forEach { opt ->
-                        val isSelected = quizState.selectedOptionId == opt.id
-                        val isCorrect = opt.id == q.correctOptionId
-
-                        val containerColor = when {
-                            !quizState.isCurrentAnswered -> MaterialTheme.colorScheme.surface
-                            isCorrect -> MaterialTheme.colorScheme.secondaryContainer
-                            isSelected && !isCorrect -> MaterialTheme.colorScheme.errorContainer
-                            else -> MaterialTheme.colorScheme.surface
-                        }
-
-                        val borderColor = when {
-                            !quizState.isCurrentAnswered -> MaterialTheme.colorScheme.outlineVariant
-                            isCorrect -> MaterialTheme.colorScheme.secondary
-                            isSelected && !isCorrect -> MaterialTheme.colorScheme.error
-                            else -> MaterialTheme.colorScheme.outlineVariant
-                        }
-
-                        Surface(
-                            onClick = { onSelectOption(opt.id) },
-                            shape = RoundedCornerShape(16.dp),
-                            color = containerColor,
-                            border = BorderStroke(1.5.dp, borderColor),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .testTag("quiz_option_${opt.id}")
-                        ) {
+                // Options (2x2 grid for Fill-in-the-Blank character choices; vertical list for others)
+                if (q.mode == QuizMode.FILL_IN_BLANK) {
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        q.options.chunked(2).forEach { rowOpts ->
                             Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = 16.dp, vertical = 14.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.SpaceBetween
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
-                                Column(modifier = Modifier.weight(1f)) {
-                                    Text(
-                                        text = opt.primaryText,
-                                        fontFamily = TraditionalChineseFontFamily,
-                                        fontSize = if (q.mode == QuizMode.LISTEN_AND_CHOOSE) 26.sp else 17.sp,
-                                        fontWeight = FontWeight.SemiBold,
-                                        color = MaterialTheme.colorScheme.onSurface
-                                    )
-                                    if (opt.secondaryText.isNotBlank() &&
-                                        (q.mode != QuizMode.LISTEN_AND_CHOOSE || quizState.isCurrentAnswered)
+                                rowOpts.forEach { opt ->
+                                    val isSelected = quizState.selectedOptionId == opt.id
+                                    val isCorrect = opt.id == q.correctOptionId
+                                    val containerColor = when {
+                                        !quizState.isCurrentAnswered -> MaterialTheme.colorScheme.surface
+                                        isCorrect -> MaterialTheme.colorScheme.secondaryContainer
+                                        isSelected && !isCorrect -> MaterialTheme.colorScheme.errorContainer
+                                        else -> MaterialTheme.colorScheme.surface
+                                    }
+                                    val borderColor = when {
+                                        !quizState.isCurrentAnswered -> MaterialTheme.colorScheme.outlineVariant
+                                        isCorrect -> MaterialTheme.colorScheme.secondary
+                                        isSelected && !isCorrect -> MaterialTheme.colorScheme.error
+                                        else -> MaterialTheme.colorScheme.outlineVariant
+                                    }
+                                    Surface(
+                                        onClick = { onSelectOption(opt.id) },
+                                        shape = RoundedCornerShape(16.dp),
+                                        color = containerColor,
+                                        border = BorderStroke(1.5.dp, borderColor),
+                                        modifier = Modifier
+                                            .weight(1f)
+                                            .testTag("quiz_option_${opt.id}")
                                     ) {
-                                        Text(
-                                            text = opt.secondaryText,
-                                            style = MaterialTheme.typography.bodyMedium,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                                        )
+                                        Column(
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .padding(horizontal = 12.dp, vertical = 14.dp),
+                                            horizontalAlignment = Alignment.CenterHorizontally,
+                                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                                        ) {
+                                            Row(
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                            ) {
+                                                Text(
+                                                    text = opt.primaryText,
+                                                    fontFamily = TraditionalChineseFontFamily,
+                                                    fontSize = 30.sp,
+                                                    fontWeight = FontWeight.Bold,
+                                                    color = MaterialTheme.colorScheme.onSurface
+                                                )
+                                                if (quizState.isCurrentAnswered) {
+                                                    if (isCorrect) {
+                                                        Icon(
+                                                            imageVector = Icons.Filled.CheckCircle,
+                                                            contentDescription = "Đáp án đúng",
+                                                            tint = MaterialTheme.colorScheme.secondary,
+                                                            modifier = Modifier.size(20.dp)
+                                                        )
+                                                    } else if (isSelected) {
+                                                        Icon(
+                                                            imageVector = Icons.Filled.Close,
+                                                            contentDescription = "Đáp án sai",
+                                                            tint = MaterialTheme.colorScheme.error,
+                                                            modifier = Modifier.size(20.dp)
+                                                        )
+                                                    }
+                                                }
+                                            }
+                                            if (quizState.isCurrentAnswered && opt.secondaryText.isNotBlank()) {
+                                                Text(
+                                                    text = opt.secondaryText,
+                                                    style = MaterialTheme.typography.bodySmall,
+                                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                    textAlign = TextAlign.Center
+                                                )
+                                            }
+                                        }
                                     }
                                 }
-                                if (quizState.isCurrentAnswered) {
-                                    if (isCorrect) {
-                                        Icon(
-                                            imageVector = Icons.Filled.CheckCircle,
-                                            contentDescription = "Đáp án đúng",
-                                            tint = MaterialTheme.colorScheme.secondary
+                                if (rowOpts.size == 1) {
+                                    Spacer(modifier = Modifier.weight(1f))
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        q.options.forEach { opt ->
+                            val isSelected = quizState.selectedOptionId == opt.id
+                            val isCorrect = opt.id == q.correctOptionId
+
+                            val containerColor = when {
+                                !quizState.isCurrentAnswered -> MaterialTheme.colorScheme.surface
+                                isCorrect -> MaterialTheme.colorScheme.secondaryContainer
+                                isSelected && !isCorrect -> MaterialTheme.colorScheme.errorContainer
+                                else -> MaterialTheme.colorScheme.surface
+                            }
+
+                            val borderColor = when {
+                                !quizState.isCurrentAnswered -> MaterialTheme.colorScheme.outlineVariant
+                                isCorrect -> MaterialTheme.colorScheme.secondary
+                                isSelected && !isCorrect -> MaterialTheme.colorScheme.error
+                                else -> MaterialTheme.colorScheme.outlineVariant
+                            }
+
+                            Surface(
+                                onClick = { onSelectOption(opt.id) },
+                                shape = RoundedCornerShape(16.dp),
+                                color = containerColor,
+                                border = BorderStroke(1.5.dp, borderColor),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .testTag("quiz_option_${opt.id}")
+                            ) {
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(horizontal = 16.dp, vertical = 14.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.SpaceBetween
+                                ) {
+                                    Column(modifier = Modifier.weight(1f)) {
+                                        Text(
+                                            text = opt.primaryText,
+                                            fontFamily = TraditionalChineseFontFamily,
+                                            fontSize = if (q.mode == QuizMode.LISTEN_AND_CHOOSE) 26.sp else 17.sp,
+                                            fontWeight = FontWeight.SemiBold,
+                                            color = MaterialTheme.colorScheme.onSurface
                                         )
-                                    } else if (isSelected) {
-                                        Icon(
-                                            imageVector = Icons.Filled.Close,
-                                            contentDescription = "Đáp án sai",
-                                            tint = MaterialTheme.colorScheme.error
-                                        )
+                                        if (opt.secondaryText.isNotBlank() && quizState.isCurrentAnswered) {
+                                            Text(
+                                                text = opt.secondaryText,
+                                                style = MaterialTheme.typography.bodyMedium,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                            )
+                                        }
+                                    }
+                                    if (quizState.isCurrentAnswered) {
+                                        if (isCorrect) {
+                                            Icon(
+                                                imageVector = Icons.Filled.CheckCircle,
+                                                contentDescription = "Đáp án đúng",
+                                                tint = MaterialTheme.colorScheme.secondary
+                                            )
+                                        } else if (isSelected) {
+                                            Icon(
+                                                imageVector = Icons.Filled.Close,
+                                                contentDescription = "Đáp án sai",
+                                                tint = MaterialTheme.colorScheme.error
+                                            )
+                                        }
                                     }
                                 }
                             }
@@ -339,6 +781,7 @@ fun QuizScreen(
                 }
 
                 if (quizState.isCurrentAnswered) {
+                    val qUttId = "quiz_${q.id}"
                     Surface(
                         shape = RoundedCornerShape(16.dp),
                         color = MaterialTheme.colorScheme.surfaceContainer,
@@ -353,6 +796,23 @@ fun QuizScreen(
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
+                            if (q.mode == QuizMode.FILL_IN_BLANK) {
+                                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                    TtsPillButton(
+                                        label = "Nghe câu hoàn chỉnh",
+                                        isSpeaking = activeUtteranceId == qUttId,
+                                        onClick = { onSpeakText(q.ttsText, qUttId, false) },
+                                        testTag = "btn_quiz_play_audio"
+                                    )
+                                    TtsPillButton(
+                                        label = "Nghe chậm",
+                                        isSpeaking = activeUtteranceId == "${qUttId}_slow",
+                                        isSlow = true,
+                                        onClick = { onSpeakText(q.ttsText, "${qUttId}_slow", true) },
+                                        testTag = "btn_quiz_play_slow"
+                                    )
+                                }
+                            }
                             Button(
                                 onClick = onNextQuestion,
                                 shape = RoundedCornerShape(12.dp),

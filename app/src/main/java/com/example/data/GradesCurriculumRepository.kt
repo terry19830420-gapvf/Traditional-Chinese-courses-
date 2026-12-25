@@ -52,6 +52,7 @@ class GradesCurriculumRepository(private val context: Context) {
                             zhuyin = c.getString("zhuyin"),
                             pinyin = c.getString("pinyin"),
                             hanViet = c.getString("hanViet"),
+                            hanVietHint = c.optString("hanVietHint", ""),
                             meaningVi = c.getString("meaningVi"),
                             meaningZh = c.getString("meaningZh"),
                             radical = c.getString("radical"),
@@ -91,9 +92,13 @@ class GradesCurriculumRepository(private val context: Context) {
 
                 val reading = obj.optJSONObject("reading")?.let(::parseReading)
 
+                val lessonId = obj.getString("id")
+                val grammar = LessonGrammarGrade1To3Data.byLessonId[lessonId]
+                    ?: LessonGrammarGrade4To6Data.byLessonId[lessonId]
+
                 result.add(
                     LessonEntry(
-                        id = obj.getString("id"),
+                        id = lessonId,
                         grade = grade,
                         lessonNumber = obj.getInt("lessonNumber"),
                         titleZh = titleZh,
@@ -102,7 +107,8 @@ class GradesCurriculumRepository(private val context: Context) {
                         grammarNoteVi = obj.getString("grammarNoteVi"),
                         characters = characters,
                         vocabulary = vocabulary,
-                        reading = reading
+                        reading = reading,
+                        grammar = grammar
                     )
                 )
             }

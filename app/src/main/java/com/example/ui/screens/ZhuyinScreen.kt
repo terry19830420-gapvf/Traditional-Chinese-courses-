@@ -19,7 +19,9 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Brush
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -39,12 +41,19 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.model.ZhuyinCategory
 import com.example.model.ZhuyinComboExample
+import com.example.model.ZhuyinExample
 import com.example.model.ZhuyinSymbol
 import com.example.model.ZhuyinTone
 import com.example.ui.components.TtsIconButton
@@ -231,30 +240,71 @@ private fun ZhuyinSymbolsTab(
 
                     Spacer(modifier = Modifier.height(12.dp))
 
-                    // Example word row
+                    // 10 playable example words with distinct target-syllable pronunciations
+                    val exampleList = selectedSymbol.examples.ifEmpty {
+                        listOf(
+                            ZhuyinExample(
+                                word = selectedSymbol.exampleWord,
+                                zhuyin = selectedSymbol.exampleZhuyin,
+                                pinyin = "",
+                                meaningVi = selectedSymbol.exampleVi
+                            )
+                        )
+                    }
+                    val sectionLabel = if (selectedSymbol.symbol == "ㄦ") {
+                        "${exampleList.size} từ ví dụ (đủ 3 thanh ér / ěr / èr):"
+                    } else {
+                        "${exampleList.size} từ ví dụ phát âm khác nhau:"
+                    }
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = "Ví dụ: ${selectedSymbol.exampleWord} (${selectedSymbol.exampleZhuyin})",
-                                style = MaterialTheme.typography.titleMedium,
-                                color = MaterialTheme.colorScheme.onSurface
-                            )
-                            Text(
-                                text = selectedSymbol.exampleVi,
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                        TtsIconButton(
-                            isSpeaking = activeUtteranceId == exUttId,
-                            onClick = { onSpeakText(selectedSymbol.exampleWord, exUttId, false) },
-                            contentDescription = "Nghe từ ví dụ ${selectedSymbol.exampleWord}",
-                            testTag = "btn_zhuyin_example_audio"
+                        Text(
+                            text = sectionLabel,
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSurface
                         )
+                        Text(
+                            text = "Chạm để nghe",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                    if (selectedSymbol.symbol == "ㄦ") {
+                        Text(
+                            text = "Lưu ý: Trong tiếng Trung, âm ㄦ chỉ có 3 thanh thông dụng (ㄦˊ, ㄦˇ, ㄦˋ), nên danh sách gồm 10 từ khác nhau trải đều 3 thanh.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        exampleList.chunked(2).forEachIndexed { rowIdx, pair ->
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                pair.forEachIndexed { colIdx, ex ->
+                                    val idx = rowIdx * 2 + colIdx
+                                    val itemUttId = if (idx == 0) exUttId else "zhuyin_ex_${selectedSymbol.symbol}_$idx"
+                                    ZhuyinExampleTile(
+                                        example = ex,
+                                        targetSymbol = selectedSymbol.symbol,
+                                        isSpeaking = activeUtteranceId == itemUttId,
+                                        onClick = { onSpeakText(ex.word, itemUttId, false) },
+                                        testTag = if (idx == 0) "btn_zhuyin_example_audio" else "btn_zhuyin_example_$idx",
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                }
+                                if (pair.size == 1) {
+                                    Spacer(modifier = Modifier.weight(1f))
+                                }
+                            }
+                        }
                     }
 
                     Spacer(modifier = Modifier.height(12.dp))
@@ -330,6 +380,134 @@ private fun ZhuyinSymbolsTab(
                 items = finals,
                 selectedSymbol = selectedSymbol,
                 onSelect = onSelectSymbol
+            )
+        }
+    }
+}
+
+private fun highlightZhuyinSyllable(
+    zhuyin: String,
+    targetSymbol: String,
+    highlightColor: Color
+): AnnotatedString {
+    return buildAnnotatedString {
+        val syllables = zhuyin.split(" ")
+        syllables.forEachIndexed { idx, syll ->
+            if (idx > 0) append(" ")
+            if (targetSymbol in syll) {
+                withStyle(
+                    SpanStyle(
+                        color = highlightColor,
+                        fontWeight = FontWeight.Bold
+                    )
+                ) {
+                    append(syll)
+                }
+            } else {
+                append(syll)
+            }
+        }
+    }
+}
+
+@Composable
+private fun ZhuyinExampleTile(
+    example: ZhuyinExample,
+    targetSymbol: String,
+    isSpeaking: Boolean,
+    onClick: () -> Unit,
+    testTag: String,
+    modifier: Modifier = Modifier
+) {
+    Surface(
+        onClick = onClick,
+        shape = RoundedCornerShape(14.dp),
+        color = if (isSpeaking) {
+            MaterialTheme.colorScheme.primaryContainer
+        } else {
+            MaterialTheme.colorScheme.surfaceContainer
+        },
+        border = BorderStroke(
+            width = if (isSpeaking) 1.5.dp else 1.dp,
+            color = if (isSpeaking) {
+                MaterialTheme.colorScheme.primary
+            } else {
+                MaterialTheme.colorScheme.outlineVariant
+            }
+        ),
+        modifier = modifier
+            .heightIn(min = 78.dp)
+            .testTag(testTag)
+    ) {
+        Column(
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(2.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = example.word,
+                    fontFamily = TraditionalChineseFontFamily,
+                    fontSize = 19.sp,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    color = if (isSpeaking) {
+                        MaterialTheme.colorScheme.onPrimaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.onSurface
+                    },
+                    modifier = Modifier.weight(1f)
+                )
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.VolumeUp,
+                    contentDescription = "Nghe từ ví dụ ${example.word}",
+                    tint = if (isSpeaking) {
+                        MaterialTheme.colorScheme.primary
+                    } else {
+                        MaterialTheme.colorScheme.primary.copy(alpha = 0.72f)
+                    },
+                    modifier = Modifier.size(16.dp)
+                )
+            }
+            Text(
+                text = highlightZhuyinSyllable(
+                    zhuyin = example.zhuyin,
+                    targetSymbol = targetSymbol,
+                    highlightColor = MaterialTheme.colorScheme.primary
+                ),
+                fontFamily = TraditionalChineseFontFamily,
+                style = MaterialTheme.typography.labelMedium,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                color = if (isSpeaking) {
+                    MaterialTheme.colorScheme.onPrimaryContainer
+                } else {
+                    MaterialTheme.colorScheme.onSurfaceVariant
+                }
+            )
+            if (example.pinyin.isNotBlank()) {
+                Text(
+                    text = example.pinyin,
+                    style = MaterialTheme.typography.labelSmall,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.85f)
+                )
+            }
+            Text(
+                text = example.meaningVi,
+                style = MaterialTheme.typography.bodySmall,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                color = if (isSpeaking) {
+                    MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.9f)
+                } else {
+                    MaterialTheme.colorScheme.onSurfaceVariant
+                }
             )
         }
     }

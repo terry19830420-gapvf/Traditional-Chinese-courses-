@@ -16,6 +16,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.example.model.CharacterEntry
 import com.example.model.CharacterStrokeData
+import com.example.model.LessonEntry
 import com.example.model.PracticeGridStyle
 import com.example.model.QuizMode
 import com.example.model.RadicalEntry
@@ -37,13 +38,18 @@ fun PracticeHubScreen(
     zhuyinSymbols: List<ZhuyinSymbol>,
     radicals: List<RadicalEntry>,
     characters: List<CharacterEntry>,
+    lessons: List<LessonEntry>,
+    studiedLessonIds: Set<String>,
+    quizBestScores: Map<String, Int>,
+    lastStudiedLessonId: String,
     quizState: QuizSessionState,
     activeUtteranceId: String?,
     onSelectGlyph: (glyph: String, title: String, zhuyin: String, ttsText: String) -> Unit,
     onSpeakText: (text: String, utteranceId: String, slow: Boolean) -> Unit,
     onToggleGrid: () -> Unit,
     onMarkPracticed: (String) -> Unit,
-    onStartQuiz: (gradeFilter: Int, mode: QuizMode) -> Unit,
+    onStartQuiz: (grade: Int, lessonNumber: Int, mode: QuizMode) -> Unit,
+    onOpenLesson: (grade: Int, lessonNumber: Int) -> Unit,
     onSelectQuizOption: (String) -> Unit,
     onNextQuizQuestion: () -> Unit,
     modifier: Modifier = Modifier
@@ -104,8 +110,13 @@ fun PracticeHubScreen(
             } else {
                 QuizScreen(
                     quizState = quizState,
+                    lessons = lessons,
+                    studiedLessonIds = studiedLessonIds,
+                    quizBestScores = quizBestScores,
+                    lastStudiedLessonId = lastStudiedLessonId,
                     activeUtteranceId = activeUtteranceId,
                     onStartQuiz = onStartQuiz,
+                    onOpenLesson = onOpenLesson,
                     onSpeakText = onSpeakText,
                     onSelectOption = onSelectQuizOption,
                     onNextQuestion = onNextQuizQuestion,

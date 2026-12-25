@@ -7,7 +7,10 @@ import com.example.model.ZhuyinTone
 
 object ZhuyinCurriculumData {
 
-    val symbols: List<ZhuyinSymbol> = listOf(
+    private val allExamplesBySymbol =
+        ZhuyinInitialExamplesData.examplesBySymbol + ZhuyinMedialFinalExamplesData.examplesBySymbol
+
+    private val rawSymbols: List<ZhuyinSymbol> = listOf(
         // 21 Initials (聲母)
         ZhuyinSymbol(
             symbol = "ㄅ",
@@ -20,7 +23,7 @@ object ZhuyinCurriculumData {
             vietnameseTip = "Giống âm 'p' không bật hơi (mím hai môi rồi mở nhẹ, không rung thanh quản như 'b' tiếng Việt). Khi đọc bảng ㄅㄆㄇㄈ đọc thanh 1 cao ngang 'pô'.",
             chineseTip = "雙唇緊閉後突然放開，不送氣清塞音。",
             exampleWord = "爸爸",
-            exampleZhuyin = "ㄅㄚˋ ㄅㄚ˙",
+            exampleZhuyin = "ㄅㄚˋ ˙ㄅㄚ",
             exampleVi = "Bố / Cha"
         ),
         ZhuyinSymbol(
@@ -48,7 +51,7 @@ object ZhuyinCurriculumData {
             vietnameseTip = "Đọc giống hệt âm 'm' trong tiếng Việt, thanh 1 cao ngang 'mô'.",
             chineseTip = "雙唇閉合，氣流從鼻腔出來。",
             exampleWord = "媽媽",
-            exampleZhuyin = "ㄇㄚ ㄇㄚ˙",
+            exampleZhuyin = "ㄇㄚ ˙ㄇㄚ",
             exampleVi = "Mẹ / Má"
         ),
         ZhuyinSymbol(
@@ -132,7 +135,7 @@ object ZhuyinCurriculumData {
             vietnameseTip = "Giống âm 'c / k' trong tiếng Việt (không bật hơi), thanh 1 cao ngang 'cơ'.",
             chineseTip = "舌根抵住軟顎，不送氣。",
             exampleWord = "哥哥",
-            exampleZhuyin = "ㄍㄜ ㄍㄜ˙",
+            exampleZhuyin = "ㄍㄜ ˙ㄍㄜ",
             exampleVi = "Anh trai"
         ),
         ZhuyinSymbol(
@@ -174,7 +177,7 @@ object ZhuyinCurriculumData {
             vietnameseTip = "Giống âm 'ch' nhẹ ở mặt lưỡi (mỉm cười nhẹ, đầu lưỡi đặt sau răng dưới, không bật hơi), thanh 1 cao ngang.",
             chineseTip = "舌面抵住硬顎前部，不送氣。",
             exampleWord = "姐姐",
-            exampleZhuyin = "ㄐㄧㄝˇ ㄐㄧㄝ˙",
+            exampleZhuyin = "ㄐㄧㄝˇ ˙ㄐㄧㄝ",
             exampleVi = "Chị gái"
         ),
         ZhuyinSymbol(
@@ -316,7 +319,7 @@ object ZhuyinCurriculumData {
             vietnameseTip = "Đọc giống âm 'i' trong tiếng Việt, thanh 1 cao ngang. Lưu ý khi đứng dọc là ㄧ, viết ngang cũng là ㄧ.",
             chineseTip = "嘴角向兩側展開，舌面抬高。",
             exampleWord = "衣服",
-            exampleZhuyin = "ㄧ ㄈㄨˊ",
+            exampleZhuyin = "ㄧ ˙ㄈㄨ",
             exampleVi = "Quần áo"
         ),
         ZhuyinSymbol(
@@ -402,7 +405,7 @@ object ZhuyinCurriculumData {
             vietnameseTip = "Đọc giống âm 'ê' thuần (không có 'i' phía trước như 'yê'; thường đi sau ㄧ hoặc ㄩ: ㄧㄝ = iê), thanh 1 cao ngang.",
             chineseTip = "嘴唇微開，舌尖抵下齒背。",
             exampleWord = "謝謝",
-            exampleZhuyin = "ㄒㄧㄝˋ ㄒㄧㄝ˙",
+            exampleZhuyin = "ㄒㄧㄝˋ ˙ㄒㄧㄝ",
             exampleVi = "Cảm ơn"
         ),
         ZhuyinSymbol(
@@ -430,7 +433,7 @@ object ZhuyinCurriculumData {
             vietnameseTip = "Đọc giống vần 'ây' hoặc 'êi' trong tiếng Việt, thanh 1 cao ngang.",
             chineseTip = "由「ㄝ」滑向「ㄧ」。",
             exampleWord = "妹妹",
-            exampleZhuyin = "ㄇㄟˋ ㄇㄟ˙",
+            exampleZhuyin = "ㄇㄟˋ ˙ㄇㄟ",
             exampleVi = "Em gái"
         ),
         ZhuyinSymbol(
@@ -533,6 +536,10 @@ object ZhuyinCurriculumData {
         )
     )
 
+    val symbols: List<ZhuyinSymbol> = rawSymbols.map { sym ->
+        sym.copy(examples = allExamplesBySymbol[sym.symbol].orEmpty())
+    }
+
     val tones: List<ZhuyinTone> = listOf(
         ZhuyinTone(
             number = 1,
@@ -584,9 +591,9 @@ object ZhuyinCurriculumData {
             nameZh = "輕聲",
             nameVi = "Thanh nhẹ",
             contour = "Nhẹ & Ngắn",
-            descriptionVi = "Đọc rất nhẹ, ngắn và thả lỏng, thường nằm ở âm tiết thứ hai (ví dụ: 媽媽 ㄇㄚ ㄇㄚ˙).",
+            descriptionVi = "Đọc rất nhẹ, ngắn và thả lỏng, thường nằm ở âm tiết thứ hai (ví dụ: 媽媽 ㄇㄚ ˙ㄇㄚ).",
             exampleChar = "嗎",
-            exampleZhuyin = "ㄇㄚ˙",
+            exampleZhuyin = "˙ㄇㄚ",
             exampleVi = "Trợ từ nghi vấn (...không?)"
         )
     )

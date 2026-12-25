@@ -22,6 +22,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Quiz
@@ -50,11 +51,13 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.data.UserPreferences
+import com.example.data.UserPreferencesRepository
 import com.example.model.CharacterEntry
 import com.example.model.GradeLevelInfo
 import com.example.model.LessonEntry
 import com.example.model.VocabEntry
 import com.example.ui.components.CharacterLearningCard
+import com.example.ui.components.LessonGrammarCard
 import com.example.ui.components.LessonReadingCard
 import com.example.ui.components.VocabLearningCard
 
@@ -76,7 +79,8 @@ fun GradeLessonsScreen(
     onSpeakText: (text: String, utteranceId: String, slow: Boolean) -> Unit,
     onStopSpeaking: () -> Unit,
     onOpenStrokeLab: (glyph: String, title: String, zhuyin: String, ttsText: String) -> Unit,
-    onStartGradeQuiz: (Int) -> Unit,
+    onMarkLessonStudied: (String) -> Unit,
+    onStartLessonQuiz: (grade: Int, lessonNumber: Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
     var viewTab by rememberSaveable { mutableIntStateOf(0) } // 0 = Per-Lesson (1..10), 1 = Full Grade Overview
@@ -181,9 +185,24 @@ fun GradeLessonsScreen(
                 ) {
                     items(gradeLessons, key = { it.id }) { lesson ->
                         val isSelected = lesson.lessonNumber == (activeLesson?.lessonNumber ?: selectedLessonNumber)
+                        val best = preferences.quizBestScores[lesson.id]
+                        val isPassed = (best ?: 0) >= UserPreferencesRepository.PASS_THRESHOLD_PERCENT
+                        val isStudied = lesson.id in preferences.studiedLessonIds
                         FilterChip(
                             selected = isSelected,
                             onClick = { onSelectLessonNumber(lesson.lessonNumber) },
+                            leadingIcon = if (isPassed || isStudied) {
+                                {
+                                    Icon(
+                                        imageVector = Icons.Filled.CheckCircle,
+                                        contentDescription = if (isPassed) "Đã đạt kiểm tra" else "Đã học",
+                                        tint = if (isPassed) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.primary,
+                                        modifier = Modifier.size(16.dp)
+                                    )
+                                }
+                            } else {
+                                null
+                            },
                             label = {
                                 Text(
                                     text = "Bài ${lesson.lessonNumber} · 第${lesson.lessonNumber}課",
@@ -191,7 +210,7 @@ fun GradeLessonsScreen(
                                 )
                             },
                             modifier = Modifier
-                                .height(38.dp)
+                                .height(40.dp)
                                 .testTag("lesson_chip_${lesson.grade}_${lesson.lessonNumber}")
                         )
                     }
@@ -209,7 +228,12 @@ fun GradeLessonsScreen(
                                 lesson = activeLesson,
                                 totalLessons = gradeLessons.size,
                                 gradeInfo = currentGradeInfo,
-                                onStartGradeQuiz = { onStartGradeQuiz(selectedGrade) }
+                                isStudied = activeLesson.id in preferences.studiedLessonIds,
+                                bestQuizScore = preferences.quizBestScores[activeLesson.id],
+                                onMarkStudied = { onMarkLessonStudied(activeLesson.id) },
+                                onStartLessonQuiz = {
+                                    onStartLessonQuiz(activeLesson.grade, activeLesson.lessonNumber)
+                                }
                             )
                         }
 
@@ -220,6 +244,34 @@ fun GradeLessonsScreen(
                                     lessonId = activeLesson.id,
                                     reading = reading,
                                     globalShowZhuyin = preferences.showZhuyinRuby,
+                                    activeUtteranceId = activeUtteranceId,
+                                    onSpeakText = onSpeakText,
+                                    onStopSpeaking = onStopSpeaking
+                                )
+                            }
+                        }
+
+                        // Structured Grammar Explanation (文法講解) tailored for Vietnamese learners
+                        activeLesson.grammar?.let { grammar ->
+                            item(key = "grammar_${activeLesson.id}") {
+                                LessonGrammarCard(
+                                    lessonId = activeLesson.id,
+                                    grammar = grammar,
+                                    showZhuyin = preferences.showZhuyinRuby,
+                                    activeUtteranceId = activeUtteranceId,
+                                    onSpeakText = onSpeakText,
+                                    onStopSpeaking = onStopSpeaking
+                                )
+                            }
+                        }
+
+                        // Structured Grammar Explanation (文法講解) tailored for Vietnamese learners
+                        activeLesson.grammar?.let { grammar ->
+                            item(key = "grammar_${activeLesson.id}") {
+                                LessonGrammarCard(
+                                    lessonId = activeLesson.id,
+                                    grammar = grammar,
+                                    showZhuyin = preferences.showZhuyinRuby,
                                     activeUtteranceId = activeUtteranceId,
                                     onSpeakText = onSpeakText,
                                     onStopSpeaking = onStopSpeaking
@@ -242,9 +294,16 @@ fun GradeLessonsScreen(
                                 showHanViet = preferences.showHanViet,
                                 isPracticed = entry.char in practicedGlyphs,
                                 activeUtteranceId = activeUtteranceId,
-                                onSpeakChar = { onSpeakText(entry.char, "char_${entry.char}", false) },
-                                onSpeakExample = { onSpeakText(entry.exampleWord, "char_ex_${entry.char}", false) },
+                                onSpeakChar = {
+                                    onMarkLessonStudied(activeLesson.id)
+                                    onSpeakText(entry.char, "char_${entry.char}", false)
+                                },
+                                onSpeakExample = {
+                                    onMarkLessonStudied(activeLesson.id)
+                                    onSpeakText(entry.exampleWord, "char_ex_${entry.char}", false)
+                                },
                                 onOpenStrokeLab = {
+                                    onMarkLessonStudied(activeLesson.id)
                                     onOpenStrokeLab(
                                         entry.char,
                                         "${entry.char} · ${entry.meaningVi}",
@@ -427,7 +486,10 @@ private fun LessonOverviewCard(
     lesson: LessonEntry,
     totalLessons: Int,
     gradeInfo: GradeLevelInfo,
-    onStartGradeQuiz: () -> Unit
+    isStudied: Boolean,
+    bestQuizScore: Int?,
+    onMarkStudied: () -> Unit,
+    onStartLessonQuiz: () -> Unit
 ) {
     Card(
         shape = RoundedCornerShape(18.dp),
@@ -510,20 +572,49 @@ private fun LessonOverviewCard(
             }
 
             Spacer(modifier = Modifier.height(10.dp))
-            FilledTonalButton(
-                onClick = onStartGradeQuiz,
-                shape = RoundedCornerShape(12.dp),
-                modifier = Modifier
-                    .height(44.dp)
-                    .testTag("btn_quiz_grade_${lesson.grade}")
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(
-                    imageVector = Icons.Filled.Quiz,
-                    contentDescription = null,
-                    modifier = Modifier.size(16.dp)
-                )
-                Spacer(modifier = Modifier.width(6.dp))
-                Text("Kiểm tra kiến thức Lớp ${lesson.grade}")
+                FilledTonalButton(
+                    onClick = onStartLessonQuiz,
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(48.dp)
+                        .testTag("btn_quiz_lesson_${lesson.grade}_${lesson.lessonNumber}")
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.Quiz,
+                        contentDescription = null,
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    val quizLabel = if (bestQuizScore != null) {
+                        "Kiểm tra Bài ${lesson.lessonNumber} ($bestQuizScore%)"
+                    } else {
+                        "Kiểm tra Bài ${lesson.lessonNumber}"
+                    }
+                    Text(quizLabel, maxLines = 1)
+                }
+
+                OutlinedButton(
+                    onClick = onMarkStudied,
+                    enabled = !isStudied,
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier
+                        .height(48.dp)
+                        .testTag("btn_mark_studied_${lesson.id}")
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.CheckCircle,
+                        contentDescription = null,
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text(if (isStudied) "Đã học" else "Đánh dấu")
+                }
             }
         }
     }

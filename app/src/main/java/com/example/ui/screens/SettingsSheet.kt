@@ -8,7 +8,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
@@ -33,6 +35,7 @@ fun SettingsBottomSheet(
     preferences: UserPreferences,
     onLanguageChange: (UiLanguageMode) -> Unit,
     onSpeechRateChange: (Float) -> Unit,
+    onAudioVolumeChange: (Float) -> Unit,
     onShowZhuyinChange: (Boolean) -> Unit,
     onShowHanVietChange: (Boolean) -> Unit,
     onGridStyleChange: (PracticeGridStyle) -> Unit,
@@ -45,6 +48,7 @@ fun SettingsBottomSheet(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
                 .navigationBarsPadding()
                 .padding(horizontal = 20.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
@@ -117,6 +121,41 @@ fun SettingsBottomSheet(
                 }
             }
 
+            // Playback Volume Slider (default 80%)
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                val volPct = (preferences.audioVolume * 100).roundToInt()
+                Text(
+                    text = "Âm lượng phát âm · 播放音量 ($volPct%)",
+                    style = MaterialTheme.typography.titleMedium
+                )
+                Slider(
+                    value = preferences.audioVolume,
+                    onValueChange = onAudioVolumeChange,
+                    valueRange = 0.0f..1.0f,
+                    modifier = Modifier.testTag("pref_audio_volume_slider")
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FilterChip(
+                        selected = volPct in 45..55,
+                        onClick = { onAudioVolumeChange(0.5f) },
+                        label = { Text("50%") },
+                        modifier = Modifier.testTag("pref_volume_50")
+                    )
+                    FilterChip(
+                        selected = volPct in 75..85,
+                        onClick = { onAudioVolumeChange(0.8f) },
+                        label = { Text("80% Mặc định") },
+                        modifier = Modifier.testTag("pref_volume_80")
+                    )
+                    FilterChip(
+                        selected = volPct >= 95,
+                        onClick = { onAudioVolumeChange(1.0f) },
+                        label = { Text("100%") },
+                        modifier = Modifier.testTag("pref_volume_100")
+                    )
+                }
+            }
+
             // Toggles
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -140,8 +179,8 @@ fun SettingsBottomSheet(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("Hiện âm Hán-Việt", style = MaterialTheme.typography.titleMedium)
-                    Text("Giúp người Việt liên kết nhớ mặt chữ nhanh", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("Hiện từ liên tưởng (漢越聯想詞)", style = MaterialTheme.typography.titleMedium)
+                    Text("Gợi ý từ Việt cùng gốc để nhớ nghĩa (không phải cách đọc tiếng Trung)", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Switch(
                     checked = preferences.showHanViet,

@@ -4,6 +4,7 @@ import android.content.Context
 import android.media.AudioAttributes
 import android.media.MediaPlayer
 import android.media.PlaybackParams
+import android.os.Bundle
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import androidx.annotation.RawRes
@@ -93,16 +94,27 @@ class TaiwanTtsManager(context: Context) {
         })
     }
 
-    fun speak(text: String, speechRate: Float = 0.85f, utteranceId: String = text) {
+    fun speak(
+        text: String,
+        speechRate: Float = 0.85f,
+        utteranceId: String = text,
+        volume: Float = DEFAULT_VOLUME
+    ) {
         val trimmed = text.trim()
         if (trimmed.isEmpty()) return
+        val safeVolume = volume.coerceIn(0.0f, 1.0f)
 
         stopMediaPlayer()
         tts?.stop()
 
         val zhuyinRawRes = ZHUYIN_RAW_MAP[trimmed]
         if (zhuyinRawRes != null) {
-            playZhuyinClip(rawRes = zhuyinRawRes, speechRate = speechRate, utteranceId = utteranceId)
+            playZhuyinClip(
+                rawRes = zhuyinRawRes,
+                speechRate = speechRate,
+                volume = safeVolume,
+                utteranceId = utteranceId
+            )
             return
         }
 
@@ -110,13 +122,49 @@ class TaiwanTtsManager(context: Context) {
         if (!_isReady.value) return
         engine.setSpeechRate(speechRate.coerceIn(0.4f, 1.5f))
         engine.setPitch(1.0f)
+        val params = Bundle().apply {
+            putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, safeVolume)
+        }
         _activeUtteranceId.value = utteranceId
-        engine.speak(trimmed, TextToSpeech.QUEUE_FLUSH, null, utteranceId)
+        engine.speak(trimmed, TextToSpeech.QUEUE_FLUSH, params, utteranceId)
+    }
+
+    fun speakSequence(
+        items: List<Pair<String, String>>,
+        speechRate: Float = 0.85f,
+        volume: Float = DEFAULT_VOLUME,
+        pauseMs: Long = 450L
+    ) {
+        val validItems = items.filter { it.first.isNotBlank() }
+        if (validItems.isEmpty()) return
+        val safeVolume = volume.coerceIn(0.0f, 1.0f)
+
+        stopMediaPlayer()
+        val engine = tts ?: return
+        if (!_isReady.value) return
+        engine.stop()
+        engine.setSpeechRate(speechRate.coerceIn(0.4f, 1.5f))
+        engine.setPitch(1.0f)
+
+        val params = Bundle().apply {
+            putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, safeVolume)
+        }
+        validItems.forEachIndexed { idx, (text, utteranceId) ->
+            val queueMode = if (idx == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
+            if (idx == 0) {
+                _activeUtteranceId.value = utteranceId
+            }
+            engine.speak(text.trim(), queueMode, params, utteranceId)
+            if (idx < validItems.lastIndex && pauseMs > 0L) {
+                engine.playSilentUtterance(pauseMs, TextToSpeech.QUEUE_ADD, "${utteranceId}_pause")
+            }
+        }
     }
 
     private fun playZhuyinClip(
         @RawRes rawRes: Int,
         speechRate: Float,
+        volume: Float,
         utteranceId: String
     ) {
         try {
@@ -131,6 +179,7 @@ class TaiwanTtsManager(context: Context) {
                     setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
                 }
                 prepare()
+                setVolume(volume, volume)
                 val targetSpeed = if (speechRate < 0.72f) 0.70f else 1.0f
                 if (targetSpeed != 1.0f) {
                     runCatching {
@@ -194,6 +243,8 @@ class TaiwanTtsManager(context: Context) {
     }
 
     companion object {
+        const val DEFAULT_VOLUME = 0.8f
+
         // Official Taiwan MOE 《國語注音符號手冊》 audio mapping (CC BY 4.0)
         private val ZHUYIN_RAW_MAP: Map<String, Int> = mapOf(
             "ㄅ" to R.raw.zy_01,

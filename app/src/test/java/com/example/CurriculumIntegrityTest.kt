@@ -2,7 +2,10 @@ package com.example
 
 import com.example.data.Grade1To3CurriculumData
 import com.example.data.Grade4To6CurriculumData
+import com.example.data.LessonGrammarGrade1To3Data
+import com.example.data.LessonGrammarGrade4To6Data
 import com.example.data.RadicalsCurriculumData
+import com.example.data.TaiwanDialoguesData
 import com.example.data.ZhuyinCurriculumData
 import com.example.model.ZhuyinCategory
 import org.junit.Assert.assertEquals
@@ -47,6 +50,124 @@ class CurriculumIntegrityTest {
     }
 
     @Test
+    fun all60LessonsHaveStructuredGrammarWithValidZhuyin() {
+        val g1To3 = LessonGrammarGrade1To3Data.byLessonId
+        val g4To6 = LessonGrammarGrade4To6Data.byLessonId
+        assertEquals("No duplicate lesson IDs across grammar files", emptySet<String>(), g1To3.keys intersect g4To6.keys)
+
+        val allGrammar = g1To3 + g4To6
+        val expectedIds = (1..6).flatMap { g -> (1..10).map { l -> "g${g}_l${l}" } }.toSet()
+        assertEquals("Every one of the 60 lessons must have a grammar explanation", expectedIds, allGrammar.keys)
+
+        val trailingNeutralDot = Regex("[\\u3100-\\u312F]+˙")
+        val cjkChar = Regex("[\\u4E00-\\u9FFF]")
+        val zhuyinSyllable = Regex("[˙ˊˇˋ\\u3100-\\u312F]+")
+
+        allGrammar.forEach { (lessonId, grammar) ->
+            assertTrue("Empty titleZh in $lessonId", grammar.titleZh.isNotBlank())
+            assertTrue("Empty titleVi in $lessonId", grammar.titleVi.isNotBlank())
+            assertTrue("Empty pattern in $lessonId", grammar.pattern.isNotBlank())
+            assertTrue("Empty explanationVi in $lessonId", grammar.explanationVi.isNotBlank())
+            assertTrue("Expected >= 2 grammar examples in $lessonId", grammar.examples.size >= 2)
+
+            grammar.examples.forEachIndexed { idx, ex ->
+                assertTrue("Empty textZh in $lessonId ex$idx", ex.textZh.isNotBlank())
+                assertTrue("Empty zhuyin in $lessonId ex$idx", ex.zhuyin.isNotBlank())
+                assertTrue("Empty meaningVi in $lessonId ex$idx", ex.meaningVi.isNotBlank())
+                assertTrue(
+                    "Trailing neutral dot in $lessonId ex$idx: ${ex.zhuyin}",
+                    !trailingNeutralDot.containsMatchIn(ex.zhuyin)
+                )
+                assertEquals(
+                    "Zhuyin syllable count mismatch in $lessonId ex$idx: ${ex.textZh} | ${ex.zhuyin}",
+                    cjkChar.findAll(ex.textZh).count(),
+                    zhuyinSyllable.findAll(ex.zhuyin).count()
+                )
+            }
+        }
+    }
+
+    @Test
+    fun all60LessonsHaveStructuredGrammarWithValidZhuyin() {
+        val g1To3 = LessonGrammarGrade1To3Data.byLessonId
+        val g4To6 = LessonGrammarGrade4To6Data.byLessonId
+        assertEquals("No duplicate lesson IDs across grammar files", emptySet<String>(), g1To3.keys intersect g4To6.keys)
+
+        val allGrammar = g1To3 + g4To6
+        val expectedIds = (1..6).flatMap { g -> (1..10).map { l -> "g${g}_l${l}" } }.toSet()
+        assertEquals("Every one of the 60 lessons must have a grammar explanation", expectedIds, allGrammar.keys)
+
+        val trailingNeutralDot = Regex("[\\u3100-\\u312F]+˙")
+        val cjkChar = Regex("[\\u4E00-\\u9FFF]")
+        val zhuyinSyllable = Regex("[˙ˊˇˋ\\u3100-\\u312F]+")
+
+        allGrammar.forEach { (lessonId, grammar) ->
+            assertTrue("Empty titleZh in $lessonId", grammar.titleZh.isNotBlank())
+            assertTrue("Empty titleVi in $lessonId", grammar.titleVi.isNotBlank())
+            assertTrue("Empty pattern in $lessonId", grammar.pattern.isNotBlank())
+            assertTrue("Empty explanationVi in $lessonId", grammar.explanationVi.isNotBlank())
+            assertTrue("Expected >= 2 grammar examples in $lessonId", grammar.examples.size >= 2)
+
+            grammar.examples.forEachIndexed { idx, ex ->
+                assertTrue("Empty textZh in $lessonId ex$idx", ex.textZh.isNotBlank())
+                assertTrue("Empty zhuyin in $lessonId ex$idx", ex.zhuyin.isNotBlank())
+                assertTrue("Empty meaningVi in $lessonId ex$idx", ex.meaningVi.isNotBlank())
+                assertTrue(
+                    "Trailing neutral dot in $lessonId ex$idx: ${ex.zhuyin}",
+                    !trailingNeutralDot.containsMatchIn(ex.zhuyin)
+                )
+                assertEquals(
+                    "Zhuyin syllable count mismatch in $lessonId ex$idx: ${ex.textZh} | ${ex.zhuyin}",
+                    cjkChar.findAll(ex.textZh).count(),
+                    zhuyinSyllable.findAll(ex.zhuyin).count()
+                )
+            }
+        }
+    }
+
+    @Test
+    fun taiwanDialoguesHave8ScenariosWithValidZhuyinAndBothSpeakers() {
+        val scenarios = TaiwanDialoguesData.scenarios
+        assertEquals("Expected 8 real-life Taiwan dialogue scenarios", 8, scenarios.size)
+        assertEquals("Scenario IDs must be unique", 8, scenarios.map { it.id }.toSet().size)
+        assertEquals((1..8).toList(), scenarios.map { it.number })
+
+        val trailingNeutralDot = Regex("[\\u3100-\\u312F]+˙")
+        val seenLineIds = mutableSetOf<String>()
+        val seenPhraseIds = mutableSetOf<String>()
+
+        scenarios.forEach { scenario ->
+            assertTrue("Missing titles for ${scenario.id}", scenario.titleZh.isNotBlank() && scenario.titleVi.isNotBlank())
+            assertTrue("Missing cultureTipVi for ${scenario.id}", scenario.cultureTipVi.isNotBlank())
+            assertTrue("Expected >= 5 turns in ${scenario.id}", scenario.lines.size >= 5)
+            assertTrue("Scenario ${scenario.id} must include user-side lines", scenario.lines.any { it.isUserSide })
+            assertTrue("Scenario ${scenario.id} must include other-speaker lines", scenario.lines.any { !it.isUserSide })
+            assertEquals("Expected 4 key phrases in ${scenario.id}", 4, scenario.keyPhrases.size)
+
+            scenario.lines.forEach { line ->
+                assertTrue("Duplicate line ID ${line.id}", seenLineIds.add(line.id))
+                assertTrue("Empty Chinese text in ${line.id}", line.textZh.isNotBlank())
+                assertTrue("Empty Zhuyin in ${line.id}", line.zhuyin.isNotBlank())
+                assertTrue("Empty Pinyin in ${line.id}", line.pinyin.isNotBlank())
+                assertTrue("Empty Vietnamese meaning in ${line.id}", line.meaningVi.isNotBlank())
+                assertTrue(
+                    "Trailing neutral dot in ${line.id}: ${line.zhuyin}",
+                    !trailingNeutralDot.containsMatchIn(line.zhuyin)
+                )
+            }
+
+            scenario.keyPhrases.forEach { phrase ->
+                assertTrue("Duplicate phrase ID ${phrase.id}", seenPhraseIds.add(phrase.id))
+                assertTrue("Empty phrase fields in ${phrase.id}", phrase.textZh.isNotBlank() && phrase.zhuyin.isNotBlank() && phrase.meaningVi.isNotBlank())
+                assertTrue(
+                    "Trailing neutral dot in ${phrase.id}: ${phrase.zhuyin}",
+                    !trailingNeutralDot.containsMatchIn(phrase.zhuyin)
+                )
+            }
+        }
+    }
+
+    @Test
     fun zhuyinHasAll37SymbolsAnd5Tones() {
         val symbols = ZhuyinCurriculumData.symbols
         assertEquals(37, symbols.size)
@@ -72,14 +193,68 @@ class CurriculumIntegrityTest {
                 "Example word '${sym.exampleWord}' (${sym.exampleZhuyin}) for ${sym.symbol} must contain ${sym.symbol}",
                 sym.symbol in sym.exampleZhuyin
             )
+            assertEquals("Symbol ${sym.symbol} must have exactly 10 example words", 10, sym.examples.size)
+            assertEquals(
+                "First example word for ${sym.symbol} must match exampleWord",
+                sym.exampleWord,
+                sym.examples.first().word
+            )
+            assertEquals(
+                "First example Zhuyin for ${sym.symbol} must match exampleZhuyin",
+                sym.exampleZhuyin,
+                sym.examples.first().zhuyin
+            )
+
+            val trailingDot = Regex("[\\u3100-\\u312F]+˙")
+            val validZy = Regex("^[\\u3100-\\u312Fˊˇˋ˙ ]+$")
+            val seenWords = mutableSetOf<String>()
+            val seenFullZy = mutableSetOf<String>()
+            val targetSyllables = mutableSetOf<String>()
+
+            sym.examples.forEach { ex ->
+                assertTrue("Duplicate example word '${ex.word}' for ${sym.symbol}", seenWords.add(ex.word))
+                assertTrue("Duplicate full Zhuyin '${ex.zhuyin}' for ${sym.symbol}", seenFullZy.add(ex.zhuyin))
+                assertTrue("Invalid Zhuyin '${ex.zhuyin}' for '${ex.word}'", validZy.matches(ex.zhuyin))
+                assertTrue("Trailing neutral dot in '${ex.zhuyin}' for '${ex.word}'", !trailingDot.containsMatchIn(ex.zhuyin))
+                assertTrue("Missing target symbol ${sym.symbol} in '${ex.zhuyin}' (${ex.word})", sym.symbol in ex.zhuyin)
+                assertTrue("Missing pinyin for '${ex.word}'", ex.pinyin.isNotBlank())
+                assertTrue("Missing Vietnamese meaning for '${ex.word}'", ex.meaningVi.isNotBlank())
+
+                val sylls = ex.zhuyin.split(" ")
+                assertEquals("Syllable count mismatch between Zhuyin and pinyin for '${ex.word}'", sylls.size, ex.pinyin.split(" ").size)
+                val matching = sylls.filter { sym.symbol in it }
+                val primaryTarget = matching.firstOrNull { !it.startsWith('˙') } ?: matching.first()
+                targetSyllables.add(primaryTarget)
+            }
+
+            if (sym.symbol != "ㄦ") {
+                assertEquals(
+                    "Symbol ${sym.symbol} must have 10 distinct toned target-syllable pronunciations: $targetSyllables",
+                    10,
+                    targetSyllables.size
+                )
+            } else {
+                assertEquals("Symbol ㄦ must cover all 3 common tones", setOf("ㄦˊ", "ㄦˇ", "ㄦˋ"), targetSyllables)
+            }
         }
+
+        // Spot-check Taiwan MOE dictionary readings
+        val byWord = symbols.flatMap { it.examples }.associateBy { it.word }
+        assertEquals("ㄐㄧ ㄔㄤˊ", byWord["機場"]?.zhuyin)
+        assertEquals("ㄑㄧㄡˊ ㄔㄤˊ", byWord["球場"]?.zhuyin)
+        assertEquals("ㄉㄡˋ ˙ㄈㄨ", byWord["豆腐"]?.zhuyin)
+        assertEquals("ㄆㄧㄠˋ ˙ㄌㄧㄤ", byWord["漂亮"]?.zhuyin)
+        assertEquals("ㄧ ˙ㄈㄨ", byWord["衣服"]?.zhuyin)
+        assertEquals("ㄍㄨㄚ ㄋㄧㄡˊ", byWord["蝸牛"]?.zhuyin)
     }
 
     private data class ParsedRadicalExample(
         val char: String,
         val zhuyin: String,
         val hanViet: String,
-        val meaningVi: String
+        val meaningVi: String,
+        val pinyin: String,
+        val hanVietHint: String
     )
 
     private data class ParsedRadical(
@@ -87,6 +262,7 @@ class CurriculumIntegrityTest {
         val radical: String,
         val strokeCount: Int,
         val meaningVi: String,
+        val hanVietHint: String,
         val examples: List<ParsedRadicalExample>
     )
 
@@ -104,8 +280,10 @@ class CurriculumIntegrityTest {
         assertEquals("Expected 10 progressive radical lessons", 10, parsedLessons.size)
 
         val zhuyinRegex = Regex("^[\\u3100-\\u312Fˊˇˋ˙ ]+$")
+        val trailingNeutralDot = Regex("[\\u3100-\\u312F]+˙")
         val allKangxi = mutableListOf<Int>()
         val allRadicals = mutableMapOf<String, List<String>>()
+        val exampleMap = mutableMapOf<String, Triple<String, String, String>>()
         var prevAvgStrokes = 0.0
 
         parsedLessons.forEachIndexed { i, lesson ->
@@ -119,14 +297,22 @@ class CurriculumIntegrityTest {
                 allKangxi.add(rad.kangxiNumber)
                 strokeSum += rad.strokeCount
                 assertTrue("Meaning missing for ${rad.radical}", rad.meaningVi.isNotBlank())
+                assertTrue("hanVietHint missing for #${rad.kangxiNumber} ${rad.radical}", rad.hanVietHint.isNotBlank())
                 assertTrue("Expected >= 3 examples for #${rad.kangxiNumber} ${rad.radical}", rad.examples.size >= 3)
                 rad.examples.forEach { ex ->
                     assertTrue(
                         "Invalid Zhuyin '${ex.zhuyin}' for example '${ex.char}' under #${rad.kangxiNumber} ${rad.radical}",
                         zhuyinRegex.matches(ex.zhuyin)
                     )
+                    assertTrue(
+                        "Neutral tone dot must precede Zhuyin syllable for '${ex.char}': ${ex.zhuyin}",
+                        !trailingNeutralDot.containsMatchIn(ex.zhuyin)
+                    )
+                    assertTrue("Missing Pinyin for '${ex.char}' under #${rad.kangxiNumber}", ex.pinyin.isNotBlank())
+                    assertTrue("Missing hanVietHint for '${ex.char}' under #${rad.kangxiNumber}", ex.hanVietHint.isNotBlank())
                     assertTrue(ex.hanViet.isNotBlank())
                     assertTrue(ex.meaningVi.isNotBlank())
+                    exampleMap["${rad.kangxiNumber}_${ex.char}"] = Triple(ex.zhuyin, ex.pinyin, ex.hanViet)
                 }
                 allRadicals[rad.radical] = rad.examples.map { it.char }
             }
@@ -141,6 +327,54 @@ class CurriculumIntegrityTest {
 
         assertEquals("Expected exact Kangxi #1..#214", (1..214).toList(), allKangxi)
         assertEquals("Expected 214 unique radical glyphs", 214, allRadicals.size)
+
+        // Pronunciation accuracy regression checks (Mandarin Zhuyin + Pinyin vs Sino-Vietnamese Hán-Việt)
+        assertEquals(Triple("ㄗㄨㄛˋ", "zuò", "Tác"), exampleMap["9_作"])
+        assertEquals(Triple("ㄑㄧㄤˊ", "qiáng", "Tường"), exampleMap["90_爿"])
+        assertEquals(Triple("ㄈㄥˊ", "féng", "Phong"), exampleMap["34_夆"])
+        assertEquals(Triple("ㄑㄩㄣ", "qūn", "Thuân"), exampleMap["35_夋"])
+        assertEquals("˙ㄌㄜ", exampleMap["6_了"]?.first)
+        assertEquals("˙ㄉㄜ", exampleMap["106_的"]?.first)
+        assertEquals("˙ㄇㄜ", exampleMap["200_麼"]?.first)
+
+        // Memory-bridge compound checks for radicals and examples
+        val radicalHints = parsedLessons.flatMap { it.radicals }.associate { it.radical to it.hanVietHint }
+        val exampleHints = parsedLessons.flatMap { it.radicals }.flatMap { rad ->
+            rad.examples.map { "${rad.kangxiNumber}_${it.char}" to it.hanVietHint }
+        }.toMap()
+        assertEquals("cá 〔nhân〕 (個人)", radicalHints["人"])
+        assertEquals("hợp 〔tác〕 (合作)", exampleHints["9_作"])
+        assertEquals("kình 〔ngư〕 (鯨魚)", radicalHints["魚"])
+
+        // Ensure fallback radicals & examples also stay synced with memory bridges
+        RadicalsCurriculumData.radicals.forEach { rad ->
+            assertTrue("Fallback radical ${rad.radical} missing hanVietHint", rad.hanVietHint.isNotBlank())
+            rad.examples.forEach { ex ->
+                assertTrue("Fallback example ${ex.char} missing hanVietHint", ex.hanVietHint.isNotBlank())
+            }
+        }
+
+        val gradesRaw = locateAsset("grades_curriculum.json").readText(Charsets.UTF_8)
+        assertTrue(
+            "grades_curriculum.json must not have trailing neutral-tone dots",
+            !trailingNeutralDot.containsMatchIn(gradesRaw)
+        )
+        assertTrue(
+            "grades_curriculum.json must mark 惜 pinyin as xí matching Taiwan MOE ㄒㄧˊ",
+            gradesRaw.contains("\"char\": \"惜\",\n        \"zhuyin\": \"ㄒㄧˊ\",\n        \"pinyin\": \"xí\"")
+        )
+        assertTrue(
+            "grades_curriculum.json must mark 又便宜又好 pinyin with yí",
+            gradesRaw.contains("\"pinyin\": \"yòu pián yí yòu hǎo\"")
+        )
+        val gradeCharHints = Regex("\"char\"\\s*:\\s*\"([^\"]+)\"[\\s\\S]*?\"hanVietHint\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])+)\"")
+            .findAll(gradesRaw)
+            .map { it.groupValues[1] to it.groupValues[2] }
+            .toList()
+        assertEquals("Expected all 240 grade characters to carry hanVietHint", 240, gradeCharHints.size)
+        val gradeHintMap = gradeCharHints.toMap()
+        assertEquals("thống 〔nhất〕 (統一)", gradeHintMap["一"])
+        assertEquals("〔tứ〕 phương (四方)", gradeHintMap["四"])
 
         // Regression checks ensuring misclassified examples stay fixed
         assertTrue("聽 must not be under 口部", allRadicals.getValue("口").none { it == "聽" })
@@ -224,7 +458,8 @@ class CurriculumIntegrityTest {
     private fun parseRadicalLessonsFromJson(raw: String): List<ParsedRadicalLesson> {
         val lessonHeaderRegex = Regex("\"lessonNumber\"\\s*:\\s*(\\d+),\\s*\\n\\s*\"titleZh\"\\s*:\\s*\"([^\"]+)\",\\s*\\n\\s*\"titleVi\"\\s*:\\s*\"([^\"]+)\"")
         val radHeaderRegex = Regex("\"kangxiNumber\"\\s*:\\s*(\\d+),[\\s\\S]*?\"radical\"\\s*:\\s*\"([^\"]+)\",[\\s\\S]*?\"meaningVi\"\\s*:\\s*\"([^\"]+)\",\\s*\\n\\s*\"strokeCount\"\\s*:\\s*(\\d+)")
-        val exRegex = Regex("\"char\"\\s*:\\s*\"([^\"]+)\",\\s*\\n\\s*\"zhuyin\"\\s*:\\s*\"([^\"]+)\",\\s*\\n\\s*\"hanViet\"\\s*:\\s*\"([^\"]+)\",\\s*\\n\\s*\"meaningVi\"\\s*:\\s*\"([^\"]+)\"")
+        val exRegex = Regex("\"char\"\\s*:\\s*\"([^\"]+)\",\\s*\\n\\s*\"zhuyin\"\\s*:\\s*\"([^\"]+)\",\\s*\\n\\s*\"hanViet\"\\s*:\\s*\"([^\"]+)\",\\s*\\n\\s*\"meaningVi\"\\s*:\\s*\"([^\"]+)\",\\s*\\n\\s*\"pinyin\"\\s*:\\s*\"([^\"]+)\",\\s*\\n\\s*\"hanVietHint\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])+)\"")
+        val radHintRegex = Regex("\\],\\s*\\n\\s*\"hanVietHint\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])+)\"")
 
         val lessonMatches = lessonHeaderRegex.findAll(raw).toList()
         return lessonMatches.mapIndexed { idx, lMatch ->
@@ -242,15 +477,19 @@ class CurriculumIntegrityTest {
                         char = eMatch.groupValues[1],
                         zhuyin = eMatch.groupValues[2],
                         hanViet = eMatch.groupValues[3],
-                        meaningVi = eMatch.groupValues[4]
+                        meaningVi = eMatch.groupValues[4],
+                        pinyin = eMatch.groupValues[5],
+                        hanVietHint = eMatch.groupValues[6]
                     )
                 }.toList()
+                val radHint = radHintRegex.find(radBlock)?.groupValues?.get(1).orEmpty()
 
                 ParsedRadical(
                     kangxiNumber = rMatch.groupValues[1].toInt(),
                     radical = rMatch.groupValues[2],
                     meaningVi = rMatch.groupValues[3],
                     strokeCount = rMatch.groupValues[4].toInt(),
+                    hanVietHint = radHint,
                     examples = examples
                 )
             }

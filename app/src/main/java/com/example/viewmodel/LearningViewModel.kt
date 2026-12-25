@@ -10,16 +10,17 @@ import com.example.data.GradesCurriculumRepository
 import com.example.data.RadicalsCurriculumData
 import com.example.data.RadicalsCurriculumRepository
 import com.example.data.StrokeRepository
+import com.example.data.TaiwanDialoguesData
 import com.example.data.UserPreferences
 import com.example.data.UserPreferencesRepository
 import com.example.data.ZhuyinCurriculumData
 import com.example.model.CharacterEntry
 import com.example.model.CharacterStrokeData
+import com.example.model.DialogueScenario
 import com.example.model.GradeLevelInfo
 import com.example.model.LessonEntry
 import com.example.model.PracticeGridStyle
 import com.example.model.QuizMode
-import com.example.model.QuizOption
 import com.example.model.QuizQuestion
 import com.example.model.RadicalEntry
 import com.example.model.RadicalLesson
@@ -32,13 +33,19 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
 
 data class QuizSessionState(
-    val selectedGradeFilter: Int = 0, // 0 = All (Grades 1-6), 1..6 = Specific Grade
-    val selectedMode: QuizMode = QuizMode.LISTEN_AND_CHOOSE,
+    val selectedGrade: Int = 1,
+    val selectedLessonNumber: Int = 1,
+    val activeLessonId: String = "g1_l1",
+    val activeLessonTitleVi: String = "",
+    val activeLessonTitleZh: String = "",
+    val selectedMode: QuizMode = QuizMode.MIXED_LESSON,
     val questions: List<QuizQuestion> = emptyList(),
     val currentIndex: Int = 0,
     val selectedOptionId: String? = null,
@@ -65,6 +72,7 @@ class LearningViewModel(application: Application) : AndroidViewModel(application
     val zhuyinSymbols: List<ZhuyinSymbol> = ZhuyinCurriculumData.symbols
     val zhuyinTones: List<ZhuyinTone> = ZhuyinCurriculumData.tones
     val zhuyinCombos: List<ZhuyinComboExample> = ZhuyinCurriculumData.blenderCombos
+    val dialogueScenarios: List<DialogueScenario> = TaiwanDialoguesData.scenarios
 
     private val _radicalLessons = MutableStateFlow<List<RadicalLesson>>(emptyList())
     val radicalLessons: StateFlow<List<RadicalLesson>> = _radicalLessons.asStateFlow()
@@ -108,6 +116,10 @@ class LearningViewModel(application: Application) : AndroidViewModel(application
     private val _selectedLessonNumber = MutableStateFlow(1)
     val selectedLessonNumber: StateFlow<Int> = _selectedLessonNumber.asStateFlow()
 
+    // Active Real-Life Taiwan Dialogue selection
+    private val _selectedDialogueId = MutableStateFlow(TaiwanDialoguesData.scenarios.first().id)
+    val selectedDialogueId: StateFlow<String> = _selectedDialogueId.asStateFlow()
+
     // Active Stroke Lab character & strokes
     private val _practiceGlyph = MutableStateFlow("人")
     val practiceGlyph: StateFlow<String> = _practiceGlyph.asStateFlow()
@@ -147,13 +159,30 @@ class LearningViewModel(application: Application) : AndroidViewModel(application
         viewModelScope.launch {
             val loadedLessons = gradesRepo.getLessons()
             _lessons.value = loadedLessons
-            startQuiz(gradeFilter = 0, mode = QuizMode.LISTEN_AND_CHOOSE)
+            val savedPrefs = prefsRepo.preferencesFlow.firstOrNull()
+            val lastId = savedPrefs?.lastStudiedLessonId ?: "g1_l1"
+            val parsedLesson = loadedLessons.firstOrNull { it.id == lastId }
+                ?: loadedLessons.firstOrNull()
+            if (parsedLesson != null) {
+                _selectedGrade.value = parsedLesson.grade
+                _selectedLessonNumber.value = parsedLesson.lessonNumber
+                startQuiz(
+                    grade = parsedLesson.grade,
+                    lessonNumber = parsedLesson.lessonNumber,
+                    mode = QuizMode.MIXED_LESSON
+                )
+            }
         }
     }
 
     fun speak(text: String, utteranceId: String = text, slowOverride: Boolean = false) {
         val rate = if (slowOverride) 0.58f else preferences.value.speechRate
-        ttsManager.speak(text = text, speechRate = rate, utteranceId = utteranceId)
+        ttsManager.speak(
+            text = text,
+            speechRate = rate,
+            utteranceId = utteranceId,
+            volume = preferences.value.audioVolume
+        )
     }
 
     fun stopSpeaking() {
@@ -187,11 +216,46 @@ class LearningViewModel(application: Application) : AndroidViewModel(application
         if (_selectedGrade.value != clamped) {
             _selectedGrade.value = clamped
             _selectedLessonNumber.value = 1
+            viewModelScope.launch {
+                prefsRepo.setLastStudiedLesson("g${clamped}_l1")
+            }
         }
     }
 
     fun selectLessonNumber(lessonNumber: Int) {
-        _selectedLessonNumber.value = lessonNumber.coerceIn(1, 10)
+        val clamped = lessonNumber.coerceIn(1, 10)
+        _selectedLessonNumber.value = clamped
+        viewModelScope.launch {
+            prefsRepo.setLastStudiedLesson("g${_selectedGrade.value}_l$clamped")
+        }
+    }
+
+    fun markLessonStudied(lessonId: String) {
+        viewModelScope.launch {
+            prefsRepo.markLessonStudied(lessonId)
+        }
+    }
+
+    fun selectDialogue(dialogueId: String) {
+        stopSpeaking()
+        _selectedDialogueId.value = dialogueId
+    }
+
+    fun markDialoguePracticed(dialogueId: String) {
+        viewModelScope.launch {
+            prefsRepo.markDialoguePracticed(dialogueId)
+        }
+    }
+
+    fun speakDialogueSequence(scenario: DialogueScenario, slowOverride: Boolean = false) {
+        val rate = if (slowOverride) 0.58f else preferences.value.speechRate
+        val pairs = scenario.lines.map { line -> line.textZh to "dlg_line_${line.id}" }
+        ttsManager.speakSequence(
+            items = pairs,
+            speechRate = rate,
+            volume = preferences.value.audioVolume
+        )
+        markDialoguePracticed(scenario.id)
     }
 
     fun openInStrokeLab(
@@ -231,6 +295,10 @@ class LearningViewModel(application: Application) : AndroidViewModel(application
         viewModelScope.launch { prefsRepo.setSpeechRate(rate) }
     }
 
+    fun setAudioVolume(volume: Float) {
+        viewModelScope.launch { prefsRepo.setAudioVolume(volume) }
+    }
+
     fun setShowZhuyinRuby(show: Boolean) {
         viewModelScope.launch { prefsRepo.setShowZhuyinRuby(show) }
     }
@@ -243,11 +311,35 @@ class LearningViewModel(application: Application) : AndroidViewModel(application
         viewModelScope.launch { prefsRepo.setGridStyle(style) }
     }
 
-    // Quiz generation & flow
-    fun startQuiz(gradeFilter: Int, mode: QuizMode) {
-        val questions = buildQuizQuestions(gradeFilter, mode)
+    // Quiz generation & flow (60 lesson-linked quizzes: Grades 1–6 × Lessons 1–10)
+    fun startQuiz(
+        grade: Int,
+        lessonNumber: Int,
+        mode: QuizMode = QuizMode.MIXED_LESSON
+    ) {
+        val safeGrade = grade.coerceIn(1, 6)
+        val safeLessonNum = lessonNumber.coerceIn(1, 10)
+        val allLessons = _lessons.value
+        val targetLesson = allLessons.firstOrNull {
+            it.grade == safeGrade && it.lessonNumber == safeLessonNum
+        } ?: allLessons.firstOrNull()
+
+        val questions = if (targetLesson != null) {
+            QuizBuilder.buildLessonQuestions(
+                targetLesson = targetLesson,
+                allLessons = allLessons,
+                mode = mode
+            )
+        } else {
+            emptyList()
+        }
+
         _quizState.value = QuizSessionState(
-            selectedGradeFilter = gradeFilter,
+            selectedGrade = safeGrade,
+            selectedLessonNumber = safeLessonNum,
+            activeLessonId = targetLesson?.id ?: "g${safeGrade}_l$safeLessonNum",
+            activeLessonTitleVi = targetLesson?.titleVi.orEmpty(),
+            activeLessonTitleZh = targetLesson?.titleZh.orEmpty(),
             selectedMode = mode,
             questions = questions,
             currentIndex = 0,
@@ -274,6 +366,16 @@ class LearningViewModel(application: Application) : AndroidViewModel(application
         val current = _quizState.value
         val nextIdx = current.currentIndex + 1
         if (nextIdx >= current.questions.size) {
+            val total = current.questions.size.coerceAtLeast(1)
+            val pct = ((current.score * 100f) / total).roundToInt().coerceIn(0, 100)
+            val passed = pct >= UserPreferencesRepository.PASS_THRESHOLD_PERCENT
+            viewModelScope.launch {
+                prefsRepo.recordQuizScore(
+                    lessonId = current.activeLessonId,
+                    scorePercent = pct,
+                    passed = passed
+                )
+            }
             _quizState.value = current.copy(isCompleted = true)
         } else {
             _quizState.value = current.copy(
@@ -281,114 +383,6 @@ class LearningViewModel(application: Application) : AndroidViewModel(application
                 selectedOptionId = null,
                 isCurrentAnswered = false
             )
-        }
-    }
-
-    private fun buildQuizQuestions(gradeFilter: Int, mode: QuizMode): List<QuizQuestion> {
-        val loadedChars = _lessons.value.flatMap { it.characters }
-        val loadedVocab = _lessons.value.flatMap { it.vocabulary }
-        if (loadedChars.isEmpty() || loadedVocab.isEmpty()) return emptyList()
-
-        val charPool = if (gradeFilter in 1..6) {
-            loadedChars.filter { it.grade == gradeFilter }
-        } else {
-            loadedChars
-        }
-        val vocabPool = if (gradeFilter in 1..6) {
-            loadedVocab.filter { it.grade == gradeFilter }
-        } else {
-            loadedVocab
-        }
-
-        return when (mode) {
-            QuizMode.LISTEN_AND_CHOOSE -> {
-                charPool.shuffled().take(8).mapIndexed { idx, target ->
-                    val distractors = loadedChars
-                        .filter { it.char != target.char }
-                        .shuffled()
-                        .take(3)
-                    val options = (listOf(target) + distractors).shuffled().map {
-                        QuizOption(
-                            id = it.char,
-                            primaryText = it.char,
-                            secondaryText = it.zhuyin
-                        )
-                    }
-                    QuizQuestion(
-                        id = "listen_${gradeFilter}_$idx",
-                        promptZh = if (gradeFilter in 1..6) "聽發音，選出正確的國字" else "聽發音，選出正確的漢字",
-                        promptZhuyin = if (gradeFilter in 1..6) "Lớp $gradeFilter" else "ㄊㄧㄥ ㄈㄚ ㄧㄣ",
-                        promptVi = if (gradeFilter in 1..6) {
-                            "Nghe phát âm và chọn chữ Hán đúng (Lớp $gradeFilter)"
-                        } else {
-                            "Nghe phát âm tiếng Đài Loan và chọn chữ đúng"
-                        },
-                        ttsText = target.char,
-                        mode = mode,
-                        options = options,
-                        correctOptionId = target.char,
-                        explanationVi = "${target.char} (${target.zhuyin}) · Hán-Việt: ${target.hanViet} · ${target.meaningVi}"
-                    )
-                }
-            }
-
-            QuizMode.MEANING_MATCH -> {
-                charPool.shuffled().take(8).mapIndexed { idx, target ->
-                    val distractors = loadedChars
-                        .filter { it.char != target.char }
-                        .shuffled()
-                        .take(3)
-                    val options = (listOf(target) + distractors).shuffled().map {
-                        QuizOption(
-                            id = it.char,
-                            primaryText = it.meaningVi,
-                            secondaryText = "Hán-Việt: ${it.hanViet}"
-                        )
-                    }
-                    QuizQuestion(
-                        id = "meaning_${gradeFilter}_$idx",
-                        promptZh = target.char,
-                        promptZhuyin = target.zhuyin,
-                        promptVi = "Chọn nghĩa tiếng Việt đúng cho chữ trên",
-                        ttsText = target.char,
-                        mode = mode,
-                        options = options,
-                        correctOptionId = target.char,
-                        explanationVi = "${target.char} (${target.zhuyin}) nghĩa là '${target.meaningVi}'. Ví dụ: ${target.exampleWord} (${target.exampleWordVi})"
-                    )
-                }
-            }
-
-            QuizMode.VOCAB_CHALLENGE -> {
-                vocabPool.shuffled().take(6).mapIndexed { idx, target ->
-                    val distractors = loadedVocab
-                        .filter { it.id != target.id }
-                        .shuffled()
-                        .take(3)
-                    val options = (listOf(target) + distractors).shuffled().map {
-                        QuizOption(
-                            id = it.id,
-                            primaryText = it.meaningVi,
-                            secondaryText = it.hanViet
-                        )
-                    }
-                    QuizQuestion(
-                        id = "vocab_${gradeFilter}_$idx",
-                        promptZh = target.word,
-                        promptZhuyin = target.zhuyin,
-                        promptVi = if (target.isIdiom) {
-                            "Chọn nghĩa đúng cho thành ngữ lớp ${target.grade}"
-                        } else {
-                            "Chọn nghĩa đúng cho từ vựng lớp ${target.grade}"
-                        },
-                        ttsText = target.word,
-                        mode = mode,
-                        options = options,
-                        correctOptionId = target.id,
-                        explanationVi = "${target.word} (${target.zhuyin}): ${target.meaningVi}\nVí dụ: ${target.sentenceZh} (${target.sentenceVi})"
-                    )
-                }
-            }
         }
     }
 

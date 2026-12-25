@@ -20,6 +20,14 @@ enum class ZhuyinCategory {
 }
 
 @Immutable
+data class ZhuyinExample(
+    val word: String,
+    val zhuyin: String,
+    val pinyin: String,
+    val meaningVi: String
+)
+
+@Immutable
 data class ZhuyinSymbol(
     val symbol: String,
     val category: ZhuyinCategory,
@@ -32,7 +40,8 @@ data class ZhuyinSymbol(
     val chineseTip: String,
     val exampleWord: String,
     val exampleZhuyin: String,
-    val exampleVi: String
+    val exampleVi: String,
+    val examples: List<ZhuyinExample> = emptyList()
 )
 
 @Immutable
@@ -70,6 +79,7 @@ data class RadicalEntry(
     val meaningVi: String,
     val strokeCount: Int,
     val hanViet: String,
+    val hanVietHint: String = "",
     val examples: List<RadicalExample>
 )
 
@@ -78,7 +88,9 @@ data class RadicalExample(
     val char: String,
     val zhuyin: String,
     val hanViet: String,
-    val meaningVi: String
+    val meaningVi: String,
+    val pinyin: String = "",
+    val hanVietHint: String = ""
 )
 
 @Immutable
@@ -97,6 +109,7 @@ data class CharacterEntry(
     val zhuyin: String,
     val pinyin: String,
     val hanViet: String,
+    val hanVietHint: String = "",
     val meaningVi: String,
     val meaningZh: String,
     val radical: String,
@@ -158,6 +171,23 @@ data class LessonReading(
 )
 
 @Immutable
+data class GrammarExample(
+    val textZh: String,
+    val zhuyin: String,
+    val meaningVi: String
+)
+
+@Immutable
+data class LessonGrammar(
+    val titleZh: String,
+    val titleVi: String,
+    val pattern: String,
+    val explanationVi: String,
+    val examples: List<GrammarExample>,
+    val tipVi: String = ""
+)
+
+@Immutable
 data class LessonEntry(
     val id: String,
     val grade: Int,
@@ -168,13 +198,16 @@ data class LessonEntry(
     val grammarNoteVi: String,
     val characters: List<CharacterEntry>,
     val vocabulary: List<VocabEntry>,
-    val reading: LessonReading? = null
+    val reading: LessonReading? = null,
+    val grammar: LessonGrammar? = null
 )
 
 enum class QuizMode {
+    MIXED_LESSON,
     LISTEN_AND_CHOOSE,
     MEANING_MATCH,
-    VOCAB_CHALLENGE
+    VOCAB_CHALLENGE,
+    FILL_IN_BLANK
 }
 
 @Immutable
@@ -195,4 +228,37 @@ data class QuizOption(
     val id: String,
     val primaryText: String,
     val secondaryText: String
+)
+
+@Immutable
+data class DialogueLine(
+    val id: String,
+    val speakerZh: String,
+    val speakerVi: String,
+    val isUserSide: Boolean,
+    val textZh: String,
+    val zhuyin: String,
+    val pinyin: String,
+    val meaningVi: String
+)
+
+@Immutable
+data class DialoguePhrase(
+    val id: String,
+    val textZh: String,
+    val zhuyin: String,
+    val meaningVi: String
+)
+
+@Immutable
+data class DialogueScenario(
+    val id: String,
+    val number: Int,
+    val titleZh: String,
+    val titleVi: String,
+    val subtitleVi: String,
+    val levelLabel: String,
+    val lines: List<DialogueLine>,
+    val keyPhrases: List<DialoguePhrase>,
+    val cultureTipVi: String
 )

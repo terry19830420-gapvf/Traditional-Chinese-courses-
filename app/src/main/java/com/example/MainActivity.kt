@@ -2,15 +2,29 @@ package com.example
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.AccountTree
 import androidx.compose.material.icons.filled.Brush
 import androidx.compose.material.icons.filled.Home
@@ -21,6 +35,7 @@ import androidx.compose.material.icons.outlined.Brush
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.RecordVoiceOver
 import androidx.compose.material.icons.outlined.School
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -28,17 +43,22 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -54,9 +74,12 @@ import com.example.ui.screens.HomeScreen
 import com.example.ui.screens.PracticeHubScreen
 import com.example.ui.screens.RadicalsScreen
 import com.example.ui.screens.SettingsBottomSheet
+import com.example.ui.screens.TaiwanDialoguesScreen
 import com.example.ui.screens.ZhuyinScreen
 import com.example.ui.theme.HoaNguDaiTheme
 import com.example.viewmodel.LearningViewModel
+import com.example.viewmodel.NavHistoryEntry
+import com.example.viewmodel.NavHistoryTracker
 
 object AppRoutes {
     const val ROUTE_HOME = "home"
@@ -64,6 +87,7 @@ object AppRoutes {
     const val ROUTE_RADICALS = "radicals"
     const val ROUTE_GRADES = "grades"
     const val ROUTE_PRACTICE = "practice"
+    const val ROUTE_DIALOGUES = "dialogues"
 }
 
 private data class NavItem(
@@ -121,9 +145,12 @@ fun HoaNguDaiApp(
     val practiceStrokes by viewModel.practiceStrokes.collectAsStateWithLifecycle()
     val practicedGlyphs by viewModel.practicedGlyphs.collectAsStateWithLifecycle()
     val quizState by viewModel.quizState.collectAsStateWithLifecycle()
+    val selectedDialogueId by viewModel.selectedDialogueId.collectAsStateWithLifecycle()
 
     var showSettingsSheet by remember { mutableStateOf(false) }
     var practiceTabIndex by rememberSaveable { mutableIntStateOf(0) } // 0 = Stroke Lab, 1 = Quiz
+    val historyStack = remember { mutableStateListOf<NavHistoryEntry>() }
+    val previousHistoryEntry = historyStack.lastOrNull()
 
     val availableStrokeChars = remember(viewModel.zhuyinSymbols, radicals, allCharacters) {
         (viewModel.zhuyinSymbols.map { it.symbol } +
@@ -131,7 +158,23 @@ fun HoaNguDaiApp(
             allCharacters.map { it.char }).toSet()
     }
 
-    fun navigateToTab(route: String) {
+    fun captureCurrentEntry(): NavHistoryEntry = NavHistoryEntry(
+        route = currentRoute,
+        practiceTabIndex = practiceTabIndex,
+        grade = selectedGrade,
+        lessonNumber = selectedLessonNumber,
+        radicalLessonNumber = selectedRadicalLesson,
+        dialogueId = selectedDialogueId,
+        label = NavHistoryTracker.labelFor(
+            route = currentRoute,
+            practiceTabIndex = practiceTabIndex,
+            grade = selectedGrade,
+            lessonNumber = selectedLessonNumber,
+            radicalLessonNumber = selectedRadicalLesson
+        )
+    )
+
+    fun navigateDirect(route: String) {
         navController.navigate(route) {
             popUpTo(navController.graph.findStartDestination().id) {
                 saveState = true
@@ -141,10 +184,55 @@ fun HoaNguDaiApp(
         }
     }
 
+    fun navigateToTab(route: String, targetPracticeTab: Int = practiceTabIndex) {
+        val current = captureCurrentEntry()
+        NavHistoryTracker.pushIfChanged(
+            stack = historyStack,
+            current = current,
+            targetRoute = route,
+            targetPracticeTabIndex = targetPracticeTab
+        )
+        navigateDirect(route)
+    }
+
+    fun goBackStep() {
+        val prev = NavHistoryTracker.popPrevious(historyStack) ?: return
+        viewModel.stopSpeaking()
+        when (prev.route) {
+            AppRoutes.ROUTE_GRADES -> {
+                viewModel.selectGrade(prev.grade)
+                viewModel.selectLessonNumber(prev.lessonNumber)
+            }
+            AppRoutes.ROUTE_RADICALS -> {
+                viewModel.selectRadicalLesson(prev.radicalLessonNumber)
+            }
+            AppRoutes.ROUTE_DIALOGUES -> {
+                viewModel.selectDialogue(prev.dialogueId)
+            }
+            AppRoutes.ROUTE_PRACTICE -> {
+                practiceTabIndex = prev.practiceTabIndex
+            }
+        }
+        if (currentRoute != prev.route) {
+            navigateDirect(prev.route)
+        }
+    }
+
+    BackHandler(enabled = historyStack.isNotEmpty()) {
+        goBackStep()
+    }
+
     fun openInStrokeLab(glyph: String, title: String, zhuyin: String, ttsText: String) {
+        val current = captureCurrentEntry()
+        NavHistoryTracker.pushIfChanged(
+            stack = historyStack,
+            current = current,
+            targetRoute = AppRoutes.ROUTE_PRACTICE,
+            targetPracticeTabIndex = 0
+        )
         viewModel.openInStrokeLab(glyph, title, zhuyin, ttsText)
         practiceTabIndex = 0
-        navigateToTab(AppRoutes.ROUTE_PRACTICE)
+        navigateDirect(AppRoutes.ROUTE_PRACTICE)
     }
 
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
@@ -201,32 +289,145 @@ fun HoaNguDaiApp(
                     }
                 }
 
-                NavHost(
-                    navController = navController,
-                    startDestination = AppRoutes.ROUTE_HOME,
-                    modifier = Modifier.weight(1f)
-                ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    AnimatedVisibility(
+                        visible = previousHistoryEntry != null,
+                        enter = expandVertically() + fadeIn(),
+                        exit = shrinkVertically() + fadeOut()
+                    ) {
+                        previousHistoryEntry?.let { prev ->
+                            Surface(
+                                color = MaterialTheme.colorScheme.primaryContainer,
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Column {
+                                    Row(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .height(52.dp)
+                                            .clickable { goBackStep() }
+                                            .padding(horizontal = 12.dp)
+                                            .testTag("btn_back_previous_step"),
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        Surface(
+                                            shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp),
+                                            color = MaterialTheme.colorScheme.primary
+                                        ) {
+                                            Row(
+                                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                                                verticalAlignment = Alignment.CenterVertically
+                                            ) {
+                                                Icon(
+                                                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                                    contentDescription = "回上一步 / Quay lại",
+                                                    tint = MaterialTheme.colorScheme.onPrimary,
+                                                    modifier = Modifier.size(18.dp)
+                                                )
+                                                Spacer(modifier = Modifier.width(4.dp))
+                                                Text(
+                                                    text = "回上一步",
+                                                    style = MaterialTheme.typography.labelLarge,
+                                                    fontWeight = FontWeight.Bold,
+                                                    color = MaterialTheme.colorScheme.onPrimary
+                                                )
+                                            }
+                                        }
+                                        Spacer(modifier = Modifier.width(10.dp))
+                                        Text(
+                                            text = "Quay lại ${prev.label}",
+                                            style = MaterialTheme.typography.labelLarge,
+                                            fontWeight = FontWeight.Bold,
+                                            color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis,
+                                            modifier = Modifier.weight(1f)
+                                        )
+                                        if (historyStack.size > 1) {
+                                            Surface(
+                                                shape = androidx.compose.foundation.shape.CircleShape,
+                                                color = MaterialTheme.colorScheme.primary.copy(alpha = 0.18f),
+                                                modifier = Modifier.padding(start = 8.dp)
+                                            ) {
+                                                Text(
+                                                    text = "${historyStack.size}",
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    fontWeight = FontWeight.Bold,
+                                                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                                                )
+                                            }
+                                        }
+                                    }
+                                    HorizontalDivider(
+                                        thickness = 1.dp,
+                                        color = MaterialTheme.colorScheme.primary.copy(alpha = 0.28f)
+                                    )
+                                }
+                            }
+                        }
+                    }
+
+                    NavHost(
+                        navController = navController,
+                        startDestination = AppRoutes.ROUTE_HOME,
+                        modifier = Modifier.weight(1f)
+                    ) {
                     composable(AppRoutes.ROUTE_HOME) {
                         HomeScreen(
                             languageMode = preferences.languageMode,
                             gradeLevels = viewModel.gradeLevels,
                             practicedCount = practicedGlyphs.size,
+                            studiedLessonIds = preferences.studiedLessonIds,
+                            quizBestScores = preferences.quizBestScores,
+                            lastStudiedLessonId = preferences.lastStudiedLessonId,
+                            practicedDialogueCount = viewModel.dialogueScenarios.count { it.id in preferences.practicedDialogueIds },
+                            totalDialogueCount = viewModel.dialogueScenarios.size,
                             isTaiwanTtsAvailable = isTaiwanTtsAvailable,
                             onOpenZhuyin = { navigateToTab(AppRoutes.ROUTE_ZHUYIN) },
                             onOpenRadicals = { navigateToTab(AppRoutes.ROUTE_RADICALS) },
+                            onOpenDialogues = {
+                                navigateToTab(AppRoutes.ROUTE_DIALOGUES)
+                            },
                             onOpenGrade = { grade ->
+                                val current = captureCurrentEntry()
+                                NavHistoryTracker.pushIfChanged(historyStack, current, AppRoutes.ROUTE_GRADES)
                                 viewModel.selectGrade(grade)
-                                navigateToTab(AppRoutes.ROUTE_GRADES)
+                                navigateDirect(AppRoutes.ROUTE_GRADES)
+                            },
+                            onOpenLesson = { grade, lessonNum ->
+                                val current = captureCurrentEntry()
+                                NavHistoryTracker.pushIfChanged(historyStack, current, AppRoutes.ROUTE_GRADES)
+                                viewModel.selectGrade(grade)
+                                viewModel.selectLessonNumber(lessonNum)
+                                navigateDirect(AppRoutes.ROUTE_GRADES)
                             },
                             onOpenStrokeLab = {
+                                navigateToTab(AppRoutes.ROUTE_PRACTICE, targetPracticeTab = 0)
                                 practiceTabIndex = 0
-                                navigateToTab(AppRoutes.ROUTE_PRACTICE)
                             },
                             onOpenQuiz = {
+                                navigateToTab(AppRoutes.ROUTE_PRACTICE, targetPracticeTab = 1)
                                 practiceTabIndex = 1
-                                navigateToTab(AppRoutes.ROUTE_PRACTICE)
                             },
                             onOpenSettings = { showSettingsSheet = true }
+                        )
+                    }
+
+                    composable(AppRoutes.ROUTE_DIALOGUES) {
+                        TaiwanDialoguesScreen(
+                            scenarios = viewModel.dialogueScenarios,
+                            selectedScenarioId = selectedDialogueId,
+                            practicedDialogueIds = preferences.practicedDialogueIds,
+                            showZhuyinDefault = preferences.showZhuyinRuby,
+                            activeUtteranceId = activeUtteranceId,
+                            onBack = ::goBackStep,
+                            onSelectScenario = viewModel::selectDialogue,
+                            onPlayFullDialogue = viewModel::speakDialogueSequence,
+                            onStopSpeaking = viewModel::stopSpeaking,
+                            onSpeakText = { text, id, slow -> viewModel.speak(text, id, slow) },
+                            onMarkPracticed = viewModel::markDialoguePracticed,
+                            showInlineBackButton = previousHistoryEntry == null
                         )
                     }
 
@@ -274,10 +475,18 @@ fun HoaNguDaiApp(
                             onSpeakText = { text, id, slow -> viewModel.speak(text, id, slow) },
                             onStopSpeaking = viewModel::stopSpeaking,
                             onOpenStrokeLab = ::openInStrokeLab,
-                            onStartGradeQuiz = { grade ->
-                                viewModel.startQuiz(grade, QuizMode.MEANING_MATCH)
+                            onMarkLessonStudied = viewModel::markLessonStudied,
+                            onStartLessonQuiz = { grade, lessonNum ->
+                                val current = captureCurrentEntry()
+                                NavHistoryTracker.pushIfChanged(
+                                    stack = historyStack,
+                                    current = current,
+                                    targetRoute = AppRoutes.ROUTE_PRACTICE,
+                                    targetPracticeTabIndex = 1
+                                )
+                                viewModel.startQuiz(grade, lessonNum, QuizMode.MIXED_LESSON)
                                 practiceTabIndex = 1
-                                navigateToTab(AppRoutes.ROUTE_PRACTICE)
+                                navigateDirect(AppRoutes.ROUTE_PRACTICE)
                             }
                         )
                     }
@@ -285,7 +494,16 @@ fun HoaNguDaiApp(
                     composable(AppRoutes.ROUTE_PRACTICE) {
                         PracticeHubScreen(
                             activeTab = practiceTabIndex,
-                            onSelectTab = { practiceTabIndex = it },
+                            onSelectTab = { nextTab ->
+                                val current = captureCurrentEntry()
+                                NavHistoryTracker.pushIfChanged(
+                                    stack = historyStack,
+                                    current = current,
+                                    targetRoute = AppRoutes.ROUTE_PRACTICE,
+                                    targetPracticeTabIndex = nextTab
+                                )
+                                practiceTabIndex = nextTab
+                            },
                             currentGlyph = practiceGlyph,
                             metaTitle = practiceMetaTitle,
                             metaZhuyin = practiceMetaZhuyin,
@@ -296,6 +514,10 @@ fun HoaNguDaiApp(
                             zhuyinSymbols = viewModel.zhuyinSymbols,
                             radicals = radicals,
                             characters = allCharacters,
+                            lessons = lessons,
+                            studiedLessonIds = preferences.studiedLessonIds,
+                            quizBestScores = preferences.quizBestScores,
+                            lastStudiedLessonId = preferences.lastStudiedLessonId,
                             quizState = quizState,
                             activeUtteranceId = activeUtteranceId,
                             onSelectGlyph = { g, t, z, tts ->
@@ -312,9 +534,17 @@ fun HoaNguDaiApp(
                             },
                             onMarkPracticed = viewModel::markGlyphPracticed,
                             onStartQuiz = viewModel::startQuiz,
+                            onOpenLesson = { grade, lessonNum ->
+                                val current = captureCurrentEntry()
+                                NavHistoryTracker.pushIfChanged(historyStack, current, AppRoutes.ROUTE_GRADES)
+                                viewModel.selectGrade(grade)
+                                viewModel.selectLessonNumber(lessonNum)
+                                navigateDirect(AppRoutes.ROUTE_GRADES)
+                            },
                             onSelectQuizOption = viewModel::submitQuizAnswer,
                             onNextQuizQuestion = viewModel::nextQuizQuestion
                         )
+                    }
                     }
                 }
             }
@@ -326,6 +556,7 @@ fun HoaNguDaiApp(
             preferences = preferences,
             onLanguageChange = viewModel::setLanguageMode,
             onSpeechRateChange = viewModel::setSpeechRate,
+            onAudioVolumeChange = viewModel::setAudioVolume,
             onShowZhuyinChange = viewModel::setShowZhuyinRuby,
             onShowHanVietChange = viewModel::setShowHanViet,
             onGridStyleChange = viewModel::setGridStyle,

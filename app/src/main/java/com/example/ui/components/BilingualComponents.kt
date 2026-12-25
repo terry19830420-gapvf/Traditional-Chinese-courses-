@@ -28,8 +28,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.model.CharacterEntry
@@ -47,6 +52,43 @@ fun bilingualText(
         UiLanguageMode.VIETNAMESE -> vi
         UiLanguageMode.CHINESE -> zh
         UiLanguageMode.BILINGUAL -> "$zh · $vi"
+    }
+}
+
+/**
+ * Highlights 〔syllable〕 markers inside Vietnamese Hán-Việt memory-bridge phrases
+ * so learners immediately spot the anchor syllable inside a familiar compound word.
+ */
+fun highlightBridgeText(
+    text: String,
+    highlightColor: Color
+): AnnotatedString {
+    return buildAnnotatedString {
+        var cursor = 0
+        while (cursor < text.length) {
+            val openIdx = text.indexOf('〔', cursor)
+            if (openIdx < 0) {
+                append(text.substring(cursor))
+                break
+            }
+            val closeIdx = text.indexOf('〕', openIdx + 1)
+            if (closeIdx < 0) {
+                append(text.substring(cursor))
+                break
+            }
+            if (openIdx > cursor) {
+                append(text.substring(cursor, openIdx))
+            }
+            withStyle(
+                SpanStyle(
+                    color = highlightColor,
+                    fontWeight = FontWeight.Bold
+                )
+            ) {
+                append(text.substring(openIdx, closeIdx + 1))
+            }
+            cursor = closeIdx + 1
+        }
     }
 }
 
@@ -141,15 +183,22 @@ fun CharacterLearningCard(
 
                     Spacer(modifier = Modifier.height(2.dp))
 
-                    val metaLine = buildString {
-                        if (showHanViet) append("Hán-Việt: ${entry.hanViet} · ")
-                        append("Bộ ${entry.radical} · ${entry.strokeCount} nét")
-                    }
                     Text(
-                        text = metaLine,
+                        text = "Bộ ${entry.radical} · ${entry.strokeCount} nét",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
+                    if (showHanViet) {
+                        val bridgeText = entry.hanVietHint.ifBlank { entry.hanViet }
+                        Text(
+                            text = buildAnnotatedString {
+                                append("聯想詞 (Hán-Việt): ")
+                                append(highlightBridgeText(bridgeText, MaterialTheme.colorScheme.secondary))
+                            },
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                 }
 
                 TtsIconButton(
@@ -239,9 +288,9 @@ fun VocabLearningCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         Surface(
                             shape = RoundedCornerShape(8.dp),
@@ -264,9 +313,10 @@ fun VocabLearningCard(
                         }
                         if (showHanViet) {
                             Text(
-                                text = "Hán-Việt: ${entry.hanViet}",
+                                text = "漢越音 (Âm Hán-Việt): ${entry.hanViet}",
                                 style = MaterialTheme.typography.labelMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                color = MaterialTheme.colorScheme.secondary,
+                                modifier = Modifier.align(Alignment.CenterVertically)
                             )
                         }
                     }

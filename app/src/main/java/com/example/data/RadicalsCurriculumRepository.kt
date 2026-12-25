@@ -48,7 +48,9 @@ class RadicalsCurriculumRepository(private val context: Context) {
                                 char = ex.getString("char"),
                                 zhuyin = ex.getString("zhuyin"),
                                 hanViet = ex.getString("hanViet"),
-                                meaningVi = ex.getString("meaningVi")
+                                meaningVi = ex.getString("meaningVi"),
+                                pinyin = ex.optString("pinyin", ""),
+                                hanVietHint = ex.optString("hanVietHint", "")
                             )
                         )
                     }
@@ -63,6 +65,7 @@ class RadicalsCurriculumRepository(private val context: Context) {
                             meaningVi = r.getString("meaningVi"),
                             strokeCount = r.getInt("strokeCount"),
                             hanViet = r.getString("hanViet"),
+                            hanVietHint = r.optString("hanVietHint", ""),
                             examples = examples
                         )
                     )

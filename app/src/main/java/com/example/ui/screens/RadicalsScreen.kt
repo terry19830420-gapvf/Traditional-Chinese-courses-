@@ -49,6 +49,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -57,6 +58,7 @@ import com.example.model.RadicalEntry
 import com.example.model.RadicalLesson
 import com.example.ui.components.TtsIconButton
 import com.example.ui.components.TtsPillButton
+import com.example.ui.components.highlightBridgeText
 import com.example.ui.theme.TraditionalChineseFontFamily
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -97,10 +99,15 @@ fun RadicalsScreen(
                 rad.radical.contains(q) ||
                     rad.variants.contains(q) ||
                     rad.hanViet.lowercase().contains(qLower) ||
+                    rad.hanVietHint.lowercase().contains(qLower) ||
                     rad.nameVi.lowercase().contains(qLower) ||
                     rad.meaningVi.lowercase().contains(qLower) ||
                     rad.kangxiNumber.toString() == q ||
-                    rad.examples.any { it.char.contains(q) || it.meaningVi.lowercase().contains(qLower) }
+                    rad.examples.any {
+                        it.char.contains(q) ||
+                            it.meaningVi.lowercase().contains(qLower) ||
+                            it.hanVietHint.lowercase().contains(qLower)
+                    }
             }
         }
     }
@@ -306,9 +313,19 @@ fun RadicalsScreen(
                                 )
                                 Spacer(modifier = Modifier.height(4.dp))
                                 Text(
-                                    text = "Hán-Việt: ${selectedRadical.hanViet} · Biến thể: ${selectedRadical.variants} · ${selectedRadical.strokeCount} nét",
+                                    text = "Biến thể: ${selectedRadical.variants} · ${selectedRadical.strokeCount} nét",
                                     style = MaterialTheme.typography.labelLarge,
                                     color = MaterialTheme.colorScheme.onSurface
+                                )
+                                Spacer(modifier = Modifier.height(2.dp))
+                                val radBridge = selectedRadical.hanVietHint.ifBlank { selectedRadical.hanViet }
+                                Text(
+                                    text = buildAnnotatedString {
+                                        append("聯想詞 (Hán-Việt): ")
+                                        append(highlightBridgeText(radBridge, MaterialTheme.colorScheme.secondary))
+                                    },
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                                 Spacer(modifier = Modifier.height(2.dp))
                                 Text(
@@ -353,15 +370,46 @@ fun RadicalsScreen(
                                         )
                                         Spacer(modifier = Modifier.width(12.dp))
                                         Column(modifier = Modifier.weight(1f)) {
-                                            Text(
-                                                text = "${ex.zhuyin} · Hán-Việt: ${ex.hanViet}",
-                                                style = MaterialTheme.typography.labelMedium,
-                                                color = MaterialTheme.colorScheme.primary
-                                            )
+                                            Row(
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                            ) {
+                                                Surface(
+                                                    shape = RoundedCornerShape(6.dp),
+                                                    color = MaterialTheme.colorScheme.primaryContainer
+                                                ) {
+                                                    Text(
+                                                        text = ex.zhuyin,
+                                                        fontFamily = TraditionalChineseFontFamily,
+                                                        style = MaterialTheme.typography.labelMedium,
+                                                        fontWeight = FontWeight.SemiBold,
+                                                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                                                    )
+                                                }
+                                                if (ex.pinyin.isNotBlank()) {
+                                                    Text(
+                                                        text = ex.pinyin,
+                                                        style = MaterialTheme.typography.labelMedium,
+                                                        color = MaterialTheme.colorScheme.primary
+                                                    )
+                                                }
+                                            }
+                                            Spacer(modifier = Modifier.height(2.dp))
                                             Text(
                                                 text = ex.meaningVi,
                                                 style = MaterialTheme.typography.bodyMedium,
+                                                fontWeight = FontWeight.Medium,
                                                 color = MaterialTheme.colorScheme.onSurface
+                                            )
+                                            val exBridge = ex.hanVietHint.ifBlank { ex.hanViet }
+                                            Text(
+                                                text = buildAnnotatedString {
+                                                    append("聯想詞: ")
+                                                    append(highlightBridgeText(exBridge, MaterialTheme.colorScheme.secondary))
+                                                },
+                                                style = MaterialTheme.typography.labelSmall,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant
                                             )
                                         }
                                         TtsIconButton(
