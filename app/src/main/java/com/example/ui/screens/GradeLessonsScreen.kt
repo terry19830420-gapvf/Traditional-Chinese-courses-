@@ -265,20 +265,6 @@ fun GradeLessonsScreen(
                             }
                         }
 
-                        // Structured Grammar Explanation (文法講解) tailored for Vietnamese learners
-                        activeLesson.grammar?.let { grammar ->
-                            item(key = "grammar_${activeLesson.id}") {
-                                LessonGrammarCard(
-                                    lessonId = activeLesson.id,
-                                    grammar = grammar,
-                                    showZhuyin = preferences.showZhuyinRuby,
-                                    activeUtteranceId = activeUtteranceId,
-                                    onSpeakText = onSpeakText,
-                                    onStopSpeaking = onStopSpeaking
-                                )
-                            }
-                        }
-
                         // Characters Section
                         item(key = "chars_title_${activeLesson.id}") {
                             SectionTitleRow(

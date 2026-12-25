@@ -88,44 +88,6 @@ class CurriculumIntegrityTest {
     }
 
     @Test
-    fun all60LessonsHaveStructuredGrammarWithValidZhuyin() {
-        val g1To3 = LessonGrammarGrade1To3Data.byLessonId
-        val g4To6 = LessonGrammarGrade4To6Data.byLessonId
-        assertEquals("No duplicate lesson IDs across grammar files", emptySet<String>(), g1To3.keys intersect g4To6.keys)
-
-        val allGrammar = g1To3 + g4To6
-        val expectedIds = (1..6).flatMap { g -> (1..10).map { l -> "g${g}_l${l}" } }.toSet()
-        assertEquals("Every one of the 60 lessons must have a grammar explanation", expectedIds, allGrammar.keys)
-
-        val trailingNeutralDot = Regex("[\\u3100-\\u312F]+˙")
-        val cjkChar = Regex("[\\u4E00-\\u9FFF]")
-        val zhuyinSyllable = Regex("[˙ˊˇˋ\\u3100-\\u312F]+")
-
-        allGrammar.forEach { (lessonId, grammar) ->
-            assertTrue("Empty titleZh in $lessonId", grammar.titleZh.isNotBlank())
-            assertTrue("Empty titleVi in $lessonId", grammar.titleVi.isNotBlank())
-            assertTrue("Empty pattern in $lessonId", grammar.pattern.isNotBlank())
-            assertTrue("Empty explanationVi in $lessonId", grammar.explanationVi.isNotBlank())
-            assertTrue("Expected >= 2 grammar examples in $lessonId", grammar.examples.size >= 2)
-
-            grammar.examples.forEachIndexed { idx, ex ->
-                assertTrue("Empty textZh in $lessonId ex$idx", ex.textZh.isNotBlank())
-                assertTrue("Empty zhuyin in $lessonId ex$idx", ex.zhuyin.isNotBlank())
-                assertTrue("Empty meaningVi in $lessonId ex$idx", ex.meaningVi.isNotBlank())
-                assertTrue(
-                    "Trailing neutral dot in $lessonId ex$idx: ${ex.zhuyin}",
-                    !trailingNeutralDot.containsMatchIn(ex.zhuyin)
-                )
-                assertEquals(
-                    "Zhuyin syllable count mismatch in $lessonId ex$idx: ${ex.textZh} | ${ex.zhuyin}",
-                    cjkChar.findAll(ex.textZh).count(),
-                    zhuyinSyllable.findAll(ex.zhuyin).count()
-                )
-            }
-        }
-    }
-
-    @Test
     fun taiwanDialoguesHave8ScenariosWithValidZhuyinAndBothSpeakers() {
         val scenarios = TaiwanDialoguesData.scenarios
         assertEquals("Expected 8 real-life Taiwan dialogue scenarios", 8, scenarios.size)
