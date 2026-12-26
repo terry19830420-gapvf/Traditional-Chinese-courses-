@@ -126,7 +126,7 @@ class TaiwanTtsManager(context: Context) {
             putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, safeVolume)
         }
         _activeUtteranceId.value = utteranceId
-        engine.speak(trimmed, TextToSpeech.QUEUE_FLUSH, params, utteranceId)
+        engine.speak(normalizeForTaiwanTts(trimmed), TextToSpeech.QUEUE_FLUSH, params, utteranceId)
     }
 
     fun speakSequence(
@@ -154,7 +154,7 @@ class TaiwanTtsManager(context: Context) {
             if (idx == 0) {
                 _activeUtteranceId.value = utteranceId
             }
-            engine.speak(text.trim(), queueMode, params, utteranceId)
+            engine.speak(normalizeForTaiwanTts(text.trim()), queueMode, params, utteranceId)
             if (idx < validItems.lastIndex && pauseMs > 0L) {
                 engine.playSilentUtterance(pauseMs, TextToSpeech.QUEUE_ADD, "${utteranceId}_pause")
             }
@@ -244,6 +244,39 @@ class TaiwanTtsManager(context: Context) {
 
     companion object {
         const val DEFAULT_VOLUME = 0.8f
+
+        // Longest-phrase-first single-tone homophone map so Android zh-TW TTS pronounces
+        // polyphonic verbs correctly (e.g. 數 as 3rd tone ㄕㄨˇ) without changing display text.
+        private val POLYPHONIC_TTS_REPLACEMENTS: List<Pair<String, String>> = listOf(
+            "數一二三" to "鼠一二三",
+            "數一數二" to "鼠一鼠二",
+            "數一數" to "鼠一鼠",
+            "數數字" to "鼠數字",
+            "數到" to "鼠到",
+            "數著" to "鼠著",
+            "數了" to "鼠了",
+            "數出" to "鼠出",
+            "背著書包" to "杯著書包",
+            "背書包" to "杯書包",
+            "背著" to "杯著",
+            "背三個詞" to "貝三個詞",
+            "死背" to "死貝",
+            "背單字" to "貝單字",
+            "背課文" to "貝課文",
+            "背書" to "貝書",
+            "長出" to "掌出",
+            "長高" to "掌高"
+        )
+
+        internal fun normalizeForTaiwanTts(text: String): String {
+            var normalized = text
+            for ((source, spoken) in POLYPHONIC_TTS_REPLACEMENTS) {
+                if (source in normalized) {
+                    normalized = normalized.replace(source, spoken)
+                }
+            }
+            return normalized
+        }
 
         // Official Taiwan MOE 《國語注音符號手冊》 audio mapping (CC BY 4.0)
         private val ZHUYIN_RAW_MAP: Map<String, Int> = mapOf(

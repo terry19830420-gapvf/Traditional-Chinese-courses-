@@ -51,6 +51,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.data.ZhuyinArticulationData
 import com.example.model.ZhuyinCategory
 import com.example.model.ZhuyinComboExample
 import com.example.model.ZhuyinExample
@@ -58,6 +59,7 @@ import com.example.model.ZhuyinSymbol
 import com.example.model.ZhuyinTone
 import com.example.ui.components.TtsIconButton
 import com.example.ui.components.TtsPillButton
+import com.example.ui.components.ZhuyinMouthAnimationCard
 import com.example.ui.theme.Tone1Color
 import com.example.ui.theme.Tone2Color
 import com.example.ui.theme.Tone3Color
@@ -216,6 +218,18 @@ private fun ZhuyinSymbolsTab(
                     }
 
                     Spacer(modifier = Modifier.height(12.dp))
+
+                    // Animated mouth-shape & sagittal tongue articulation guide
+                    val articulationProfile = ZhuyinArticulationData.bySymbol[selectedSymbol.symbol]
+                    if (articulationProfile != null) {
+                        val animUttId = "zy_anim_${selectedSymbol.symbol}"
+                        ZhuyinMouthAnimationCard(
+                            profile = articulationProfile,
+                            isSpeaking = activeUtteranceId == animUttId || activeUtteranceId == uttId,
+                            onSpeakSynced = { slow -> onSpeakText(selectedSymbol.symbol, animUttId, slow) }
+                        )
+                        Spacer(modifier = Modifier.height(12.dp))
+                    }
 
                     // Vietnamese pronunciation guide
                     Surface(

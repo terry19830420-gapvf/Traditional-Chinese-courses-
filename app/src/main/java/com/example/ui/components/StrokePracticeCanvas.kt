@@ -194,8 +194,8 @@ fun StrokePracticeBoard(
                 .clipToBounds()
                 .testTag("stroke_practice_canvas")
         ) {
-            // Optional large typography ghost watermark in writing mode
-            if (isWritingMode && showGuideWatermark) {
+            // Large typography ghost watermark in writing mode, or clear reference when no stroke animation exists
+            if ((isWritingMode && showGuideWatermark) || (!isWritingMode && strokeData == null)) {
                 Box(
                     modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.Center
@@ -205,8 +205,26 @@ fun StrokePracticeBoard(
                         fontFamily = TraditionalChineseFontFamily,
                         fontSize = MaterialTheme.typography.displayLarge.fontSize * 5.2f,
                         fontWeight = FontWeight.Normal,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.10f)
+                        color = MaterialTheme.colorScheme.onSurface.copy(
+                            alpha = if (isWritingMode) 0.10f else 0.72f
+                        )
                     )
+                    if (!isWritingMode && strokeData == null) {
+                        Surface(
+                            shape = RoundedCornerShape(10.dp),
+                            color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.94f),
+                            modifier = Modifier
+                                .align(Alignment.BottomCenter)
+                                .padding(10.dp)
+                        ) {
+                            Text(
+                                text = "Chưa có nét động · chạm Tập viết để luyện",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                            )
+                        }
+                    }
                 }
             }
 

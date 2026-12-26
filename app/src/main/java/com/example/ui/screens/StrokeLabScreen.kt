@@ -117,8 +117,10 @@ fun StrokeLabScreen(
                             color = MaterialTheme.colorScheme.onSurface,
                             maxLines = 1
                         )
+                        val strokeCount = strokeData?.strokes?.size ?: 0
+                        val strokeSummary = if (strokeCount > 0) "$strokeCount nét" else "Tự luyện viết"
                         Text(
-                            text = "Chú Âm: $metaZhuyin · ${strokeData?.strokes?.size ?: 0} nét",
+                            text = "Chú Âm: $metaZhuyin · $strokeSummary",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.primary
                         )

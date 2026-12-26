@@ -1,5 +1,6 @@
 package com.example
 
+import com.example.audio.TaiwanTtsManager
 import com.example.data.Grade1To3CurriculumData
 import com.example.data.Grade4To6CurriculumData
 import com.example.data.LessonGrammarGrade1To3Data
@@ -8,6 +9,7 @@ import com.example.data.PictographRadicalFamilyData
 import com.example.data.PictureMatchGrade1To2Data
 import com.example.data.RadicalsCurriculumData
 import com.example.data.TaiwanDialoguesData
+import com.example.data.ZhuyinArticulationData
 import com.example.data.ZhuyinCurriculumData
 import com.example.model.CharacterEntry
 import com.example.model.ZhuyinCategory
@@ -53,10 +55,79 @@ class CurriculumIntegrityTest {
     }
 
     @Test
+    fun taiwanTtsNormalizesPolyphonicPhrasesWithoutAlteringFourToneCountWords() {
+        assertEquals("我們一起鼠一二三！", TaiwanTtsManager.normalizeForTaiwanTts("我們一起數一二三！"))
+        assertEquals("鼠一鼠", TaiwanTtsManager.normalizeForTaiwanTts("數一數"))
+        assertEquals("我們一起鼠一鼠。", TaiwanTtsManager.normalizeForTaiwanTts("我們一起數一數。"))
+        assertEquals("鼠一鼠二", TaiwanTtsManager.normalizeForTaiwanTts("數一數二"))
+        assertEquals("鼠數字", TaiwanTtsManager.normalizeForTaiwanTts("數數字"))
+
+        // 4th-tone 數 (ㄕㄨˋ) words must remain untouched
+        assertEquals("數位科技", TaiwanTtsManager.normalizeForTaiwanTts("數位科技"))
+        assertEquals("我們認識了數百個正體字。", TaiwanTtsManager.normalizeForTaiwanTts("我們認識了數百個正體字。"))
+        assertEquals("數字五", TaiwanTtsManager.normalizeForTaiwanTts("數字五"))
+
+        // 背 (ㄅㄟ carry vs ㄅㄟˋ memorize) and 長 (ㄓㄤˇ grow)
+        assertEquals("我杯著書包去上學。", TaiwanTtsManager.normalizeForTaiwanTts("我背著書包去上學。"))
+        assertEquals("杯書包", TaiwanTtsManager.normalizeForTaiwanTts("背書包"))
+        assertEquals("一天貝三個詞", TaiwanTtsManager.normalizeForTaiwanTts("一天背三個詞"))
+        assertEquals("死貝", TaiwanTtsManager.normalizeForTaiwanTts("死背"))
+        assertEquals("貝書", TaiwanTtsManager.normalizeForTaiwanTts("背書"))
+        assertEquals("泥土裡掌出青草。", TaiwanTtsManager.normalizeForTaiwanTts("泥土裡長出青草。"))
+    }
+
+    @Test
+    fun polyphonicZhuyinEntriesMatchTaiwanMoeReadings() {
+        val gradesRaw = locateAsset("grades_curriculum.json").readText(Charsets.UTF_8)
+        assertTrue(gradesRaw.contains("\"titleZhuyin\": \"ㄕㄨˇ ㄧˋ ㄕㄨˇ\""))
+        assertTrue(gradesRaw.contains("\"exampleWord\": \"校園\",\n        \"exampleWordZhuyin\": \"ㄒㄧㄠˋ ㄩㄢˊ\""))
+        assertTrue(gradesRaw.contains("\"exampleWord\": \"究竟\",\n        \"exampleWordZhuyin\": \"ㄐㄧㄡˋ ㄐㄧㄥˋ\""))
+        assertTrue(!gradesRaw.contains("ㄕㄨˇ ㄧˊ ㄕㄨˇ"))
+
+        val radicalsRaw = locateAsset("radicals_curriculum.json").readText(Charsets.UTF_8)
+        assertTrue(radicalsRaw.contains("\"char\": \"長大\",\n            \"zhuyin\": \"ㄓㄤˇ ㄉㄚˋ\""))
+        assertTrue(radicalsRaw.contains("\"pinyin\": \"zhǎng dà\""))
+
+        val pianYi = ZhuyinCurriculumData.symbols
+            .flatMap { it.examples }
+            .firstOrNull { it.word == "便宜" }
+        assertEquals("ㄆㄧㄢˊ ㄧˊ", pianYi?.zhuyin)
+        assertEquals("pián yí", pianYi?.pinyin)
+    }
+
+    @Test
+    fun zhuyinArticulationCoversAll37SymbolsWithValidPoses() {
+        val expected = ZhuyinCurriculumData.symbols.map { it.symbol }.toSet()
+        val profiles = ZhuyinArticulationData.profiles
+        assertEquals("Expected 37 articulation profiles", 37, profiles.size)
+        assertEquals("Articulation profiles must match all 37 Zhuyin symbols", expected, profiles.map { it.symbol }.toSet())
+
+        profiles.forEach { p ->
+            assertTrue("Empty labels/cue for ${p.symbol}", p.groupLabelZh.isNotBlank() && p.groupLabelVi.isNotBlank() && p.airBadgeZh.isNotBlank() && p.cueVi.isNotBlank())
+            listOf(p.startPose, p.endPose).forEach { pose ->
+                val coords = listOf(
+                    pose.lipOpen, pose.lipRound, pose.lowerLipToTeeth,
+                    pose.tongueTipX, pose.tongueTipY,
+                    pose.tongueBodyX, pose.tongueBodyY, pose.tongueCurl
+                )
+                assertTrue("Out-of-range pose coordinate for ${p.symbol}: $coords", coords.all { it in 0f..1f })
+            }
+        }
+        // Spot-check key phonetic features
+        assertTrue(ZhuyinArticulationData.bySymbol.getValue("ㄆ").aspirated)
+        assertTrue(ZhuyinArticulationData.bySymbol.getValue("ㄇ").nasal)
+        assertTrue(ZhuyinArticulationData.bySymbol.getValue("ㄢ").nasal)
+        assertTrue(ZhuyinArticulationData.bySymbol.getValue("ㄤ").nasal)
+        assertTrue(ZhuyinArticulationData.bySymbol.getValue("ㄈ").startPose.lowerLipToTeeth >= 0.9f)
+        assertTrue(ZhuyinArticulationData.bySymbol.getValue("ㄓ").startPose.tongueCurl >= 0.9f)
+        assertTrue(ZhuyinArticulationData.bySymbol.getValue("ㄦ").endPose.tongueCurl >= 0.9f)
+    }
+
+    @Test
     fun pictographRadicalFamiliesAreValidAndLinkedToRadicals() {
         val families = PictographRadicalFamilyData.families
-        assertEquals("Expected 28 curated pictographic radical families", 28, families.size)
-        assertEquals("All radical family keys must be unique", 28, families.map { it.radical }.toSet().size)
+        assertEquals("Expected 104 curated pictographic/basic radical families", 104, families.size)
+        assertEquals("All radical family keys must be unique", 104, families.map { it.radical }.toSet().size)
 
         val radicalLessons = parseRadicalLessonsFromJson(locateAsset("radicals_curriculum.json").readText(Charsets.UTF_8))
         val validKangxiRadicals = radicalLessons.flatMap { it.radicals }.map { it.radical }.toSet()
@@ -79,6 +150,12 @@ class CurriculumIntegrityTest {
                 assertTrue("Trailing neutral dot in ${fam.radical}/${child.char}: ${child.zhuyin}", !trailingDot.containsMatchIn(child.zhuyin))
                 assertTrue("Child pictogram must not be raw CJK in ${fam.radical}/${child.char}", !cjk.containsMatchIn(child.pictogram))
                 assertTrue("Empty meaningVi in ${fam.radical}/${child.char}", child.meaningVi.isNotBlank())
+                if (child.wordExample.isNotBlank()) {
+                    assertTrue(
+                        "wordExample '${child.wordExample}' must contain child char '${child.char}' under ${fam.radical}",
+                        child.char in child.wordExample
+                    )
+                }
             }
         }
 

@@ -344,7 +344,8 @@ fun GradeLessonsScreen(
                                     lessonId = activeLesson.id,
                                     families = lessonFamilies,
                                     activeUtteranceId = activeUtteranceId,
-                                    onSpeakText = { text, uttId -> onSpeakText(text, uttId, false) }
+                                    onSpeakText = { text, uttId -> onSpeakText(text, uttId, false) },
+                                    onOpenStrokeLab = onOpenStrokeLab
                                 )
                             }
                         }

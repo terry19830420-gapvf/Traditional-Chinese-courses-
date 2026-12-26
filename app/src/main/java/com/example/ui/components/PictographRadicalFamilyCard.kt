@@ -14,6 +14,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -22,11 +23,14 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.Brush
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material3.Card
@@ -35,6 +39,7 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -84,6 +89,7 @@ fun PictographRadicalFamilyCard(
     activeUtteranceId: String?,
     onSpeakText: (text: String, utteranceId: String) -> Unit,
     modifier: Modifier = Modifier,
+    onOpenStrokeLab: ((glyph: String, title: String, zhuyin: String, ttsText: String) -> Unit)? = null,
     utterancePrefix: String = "fam"
 ) {
     val palette = motifPalette(family.motif)
@@ -213,6 +219,15 @@ fun PictographRadicalFamilyCard(
                             )
                         }
                     }
+
+                    if (onOpenStrokeLab != null) {
+                        Spacer(modifier = Modifier.height(8.dp))
+                        FamilyStrokePillRow(
+                            family = family,
+                            onOpenStrokeLab = onOpenStrokeLab,
+                            tagPrefix = "btn_family_stroke"
+                        )
+                    }
                 }
             }
 
@@ -255,7 +270,8 @@ fun LessonRadicalFamilyCard(
     families: List<PictographRadicalFamily>,
     activeUtteranceId: String?,
     onSpeakText: (text: String, utteranceId: String) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onOpenStrokeLab: ((glyph: String, title: String, zhuyin: String, ttsText: String) -> Unit)? = null
 ) {
     if (families.isEmpty()) return
 
@@ -328,13 +344,13 @@ fun LessonRadicalFamilyCard(
             ) {
                 Column(modifier = Modifier.padding(top = 10.dp)) {
                     if (families.size > 1) {
-                        Row(
+                        LazyRow(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(bottom = 10.dp)
                         ) {
-                            families.forEachIndexed { idx, fam ->
+                            itemsIndexed(families, key = { _, fam -> fam.radical }) { idx, fam ->
                                 FilterChip(
                                     selected = idx == safeIdx,
                                     onClick = { selectedIdx = idx },
@@ -412,6 +428,15 @@ fun LessonRadicalFamilyCard(
                                     )
                                 }
                             }
+
+                            if (onOpenStrokeLab != null) {
+                                Spacer(modifier = Modifier.height(8.dp))
+                                FamilyStrokePillRow(
+                                    family = activeFamily,
+                                    onOpenStrokeLab = onOpenStrokeLab,
+                                    tagPrefix = "btn_lesson_family_stroke"
+                                )
+                            }
                         }
                     }
 
@@ -423,6 +448,50 @@ fun LessonRadicalFamilyCard(
                         lineHeight = 18.sp
                     )
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun FamilyStrokePillRow(
+    family: PictographRadicalFamily,
+    onOpenStrokeLab: (glyph: String, title: String, zhuyin: String, ttsText: String) -> Unit,
+    tagPrefix: String
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        family.children.forEach { child ->
+            OutlinedButton(
+                onClick = {
+                    onOpenStrokeLab(
+                        child.char,
+                        "${child.char} · ${child.meaningVi}",
+                        child.zhuyin,
+                        child.char
+                    )
+                },
+                shape = RoundedCornerShape(12.dp),
+                contentPadding = PaddingValues(horizontal = 6.dp, vertical = 4.dp),
+                modifier = Modifier
+                    .weight(1f)
+                    .height(48.dp)
+                    .testTag("${tagPrefix}_${family.radical}_${child.char}")
+            ) {
+                Icon(
+                    imageVector = Icons.Filled.Brush,
+                    contentDescription = null,
+                    modifier = Modifier.size(15.dp)
+                )
+                Spacer(modifier = Modifier.width(4.dp))
+                Text(
+                    text = "寫 ${child.char}",
+                    fontFamily = TraditionalChineseFontFamily,
+                    style = MaterialTheme.typography.labelMedium,
+                    maxLines = 1
+                )
             }
         }
     }

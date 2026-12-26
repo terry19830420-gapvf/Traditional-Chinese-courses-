@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -343,7 +344,7 @@ fun RadicalsScreen(
                         Spacer(modifier = Modifier.height(10.dp))
 
                         Text(
-                            text = "Chữ ví dụ dùng bộ ${selectedRadical.radical}:",
+                            text = "Chữ ví dụ dùng bộ ${selectedRadical.radical} (chạm 🖌 để xem & luyện nét):",
                             style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.onSurface
                         )
@@ -352,74 +353,142 @@ fun RadicalsScreen(
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             selectedRadical.examples.forEach { ex ->
                                 val exUttId = "rad_ex_${ex.char}"
+                                val singleChars = ex.char.map { it.toString() }.distinct()
+                                val primaryStrokeChar = singleChars.firstOrNull().orEmpty()
+                                val openPrimaryStroke = {
+                                    if (primaryStrokeChar.isNotEmpty()) {
+                                        onOpenStrokeLab(
+                                            primaryStrokeChar,
+                                            "${ex.char} · ${ex.meaningVi}",
+                                            ex.zhuyin,
+                                            ex.char
+                                        )
+                                    }
+                                }
                                 Surface(
                                     shape = RoundedCornerShape(14.dp),
                                     color = MaterialTheme.colorScheme.surfaceContainer,
-                                    modifier = Modifier.fillMaxWidth()
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .clickable(onClick = openPrimaryStroke)
+                                        .testTag("rad_ex_card_${ex.char}")
                                 ) {
-                                    Row(
+                                    Column(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .padding(horizontal = 12.dp, vertical = 8.dp),
-                                        verticalAlignment = Alignment.CenterVertically
+                                            .padding(horizontal = 12.dp, vertical = 8.dp)
                                     ) {
-                                        Text(
-                                            text = ex.char,
-                                            fontFamily = TraditionalChineseFontFamily,
-                                            fontSize = 26.sp,
-                                            fontWeight = FontWeight.Bold,
-                                            color = MaterialTheme.colorScheme.onSurface
-                                        )
-                                        Spacer(modifier = Modifier.width(12.dp))
-                                        Column(modifier = Modifier.weight(1f)) {
-                                            Row(
-                                                verticalAlignment = Alignment.CenterVertically,
-                                                horizontalArrangement = Arrangement.spacedBy(8.dp)
-                                            ) {
-                                                Surface(
-                                                    shape = RoundedCornerShape(6.dp),
-                                                    color = MaterialTheme.colorScheme.primaryContainer
-                                                ) {
-                                                    Text(
-                                                        text = ex.zhuyin,
-                                                        fontFamily = TraditionalChineseFontFamily,
-                                                        style = MaterialTheme.typography.labelMedium,
-                                                        fontWeight = FontWeight.SemiBold,
-                                                        color = MaterialTheme.colorScheme.onPrimaryContainer,
-                                                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
-                                                    )
-                                                }
-                                                if (ex.pinyin.isNotBlank()) {
-                                                    Text(
-                                                        text = ex.pinyin,
-                                                        style = MaterialTheme.typography.labelMedium,
-                                                        color = MaterialTheme.colorScheme.primary
-                                                    )
-                                                }
-                                            }
-                                            Spacer(modifier = Modifier.height(2.dp))
+                                        Row(
+                                            modifier = Modifier.fillMaxWidth(),
+                                            verticalAlignment = Alignment.CenterVertically
+                                        ) {
                                             Text(
-                                                text = ex.meaningVi,
-                                                style = MaterialTheme.typography.bodyMedium,
-                                                fontWeight = FontWeight.Medium,
+                                                text = ex.char,
+                                                fontFamily = TraditionalChineseFontFamily,
+                                                fontSize = 26.sp,
+                                                fontWeight = FontWeight.Bold,
                                                 color = MaterialTheme.colorScheme.onSurface
                                             )
-                                            val exBridge = ex.hanVietHint.ifBlank { ex.hanViet }
-                                            Text(
-                                                text = buildAnnotatedString {
-                                                    append("聯想詞: ")
-                                                    append(highlightBridgeText(exBridge, MaterialTheme.colorScheme.secondary))
-                                                },
-                                                style = MaterialTheme.typography.labelSmall,
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                            Spacer(modifier = Modifier.width(12.dp))
+                                            Column(modifier = Modifier.weight(1f)) {
+                                                Row(
+                                                    verticalAlignment = Alignment.CenterVertically,
+                                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                                ) {
+                                                    Surface(
+                                                        shape = RoundedCornerShape(6.dp),
+                                                        color = MaterialTheme.colorScheme.primaryContainer
+                                                    ) {
+                                                        Text(
+                                                            text = ex.zhuyin,
+                                                            fontFamily = TraditionalChineseFontFamily,
+                                                            style = MaterialTheme.typography.labelMedium,
+                                                            fontWeight = FontWeight.SemiBold,
+                                                            color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                                                        )
+                                                    }
+                                                    if (ex.pinyin.isNotBlank()) {
+                                                        Text(
+                                                            text = ex.pinyin,
+                                                            style = MaterialTheme.typography.labelMedium,
+                                                            color = MaterialTheme.colorScheme.primary
+                                                        )
+                                                    }
+                                                }
+                                                Spacer(modifier = Modifier.height(2.dp))
+                                                Text(
+                                                    text = ex.meaningVi,
+                                                    style = MaterialTheme.typography.bodyMedium,
+                                                    fontWeight = FontWeight.Medium,
+                                                    color = MaterialTheme.colorScheme.onSurface
+                                                )
+                                                val exBridge = ex.hanVietHint.ifBlank { ex.hanViet }
+                                                Text(
+                                                    text = buildAnnotatedString {
+                                                        append("聯想詞: ")
+                                                        append(highlightBridgeText(exBridge, MaterialTheme.colorScheme.secondary))
+                                                    },
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                                )
+                                            }
+                                            IconButton(
+                                                onClick = openPrimaryStroke,
+                                                modifier = Modifier.testTag("btn_rad_ex_stroke_${ex.char}")
+                                            ) {
+                                                Icon(
+                                                    imageVector = Icons.Filled.Brush,
+                                                    contentDescription = "Xem nét & luyện viết ${primaryStrokeChar}",
+                                                    tint = MaterialTheme.colorScheme.secondary,
+                                                    modifier = Modifier.size(20.dp)
+                                                )
+                                            }
+                                            TtsIconButton(
+                                                isSpeaking = activeUtteranceId == exUttId,
+                                                onClick = { onSpeakText(ex.char, exUttId) },
+                                                contentDescription = "Phát âm ${ex.char}",
+                                                testTag = "btn_rad_ex_${ex.char}"
                                             )
                                         }
-                                        TtsIconButton(
-                                            isSpeaking = activeUtteranceId == exUttId,
-                                            onClick = { onSpeakText(ex.char, exUttId) },
-                                            contentDescription = "Phát âm ${ex.char}",
-                                            testTag = "btn_rad_ex_${ex.char}"
-                                        )
+
+                                        if (singleChars.size > 1) {
+                                            Spacer(modifier = Modifier.height(6.dp))
+                                            FlowRow(
+                                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                                verticalArrangement = Arrangement.spacedBy(4.dp)
+                                            ) {
+                                                singleChars.forEach { ch ->
+                                                    OutlinedButton(
+                                                        onClick = {
+                                                            onOpenStrokeLab(
+                                                                ch,
+                                                                "$ch (trong ${ex.char}) · ${ex.meaningVi}",
+                                                                ex.zhuyin,
+                                                                ch
+                                                            )
+                                                        },
+                                                        shape = RoundedCornerShape(10.dp),
+                                                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+                                                        modifier = Modifier
+                                                            .height(48.dp)
+                                                            .testTag("btn_rad_ex_char_stroke_${ex.char}_$ch")
+                                                    ) {
+                                                        Icon(
+                                                            imageVector = Icons.Filled.Brush,
+                                                            contentDescription = null,
+                                                            modifier = Modifier.size(14.dp)
+                                                        )
+                                                        Spacer(modifier = Modifier.width(4.dp))
+                                                        Text(
+                                                            text = "Luyện $ch",
+                                                            fontFamily = TraditionalChineseFontFamily,
+                                                            style = MaterialTheme.typography.labelMedium
+                                                        )
+                                                    }
+                                                }
+                                            }
+                                        }
                                     }
                                 }
                             }
@@ -474,6 +543,7 @@ fun RadicalsScreen(
                         family = selectedFamily,
                         activeUtteranceId = activeUtteranceId,
                         onSpeakText = onSpeakText,
+                        onOpenStrokeLab = onOpenStrokeLab,
                         utterancePrefix = "rad_fam"
                     )
                 }
@@ -525,7 +595,7 @@ fun RadicalsScreen(
                     color = MaterialTheme.colorScheme.onBackground
                 )
                 Text(
-                    text = "✦ = có sơ đồ 象形部首家族 (28 bộ phổ biến) · chạm bộ thủ để xem ngay",
+                    text = "✦ = có sơ đồ 象形部首家族 (${PictographRadicalFamilyData.families.size} bộ cơ bản) · chạm bộ thủ để xem ngay",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

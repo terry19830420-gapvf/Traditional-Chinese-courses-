@@ -23,7 +23,7 @@ internal object ZhuyinInitialExamplesData {
             ZhuyinExample("漂亮", "ㄆㄧㄠˋ ˙ㄌㄧㄤ", "piào liang", "Xinh đẹp"),
             ZhuyinExample("跑步", "ㄆㄠˇ ㄅㄨˋ", "pǎo bù", "Chạy bộ"),
             ZhuyinExample("葡萄", "ㄆㄨˊ ㄊㄠˊ", "pú táo", "Quả nho"),
-            ZhuyinExample("便宜", "ㄆㄧㄢˊ ˙ㄧ", "pián yi", "Rẻ"),
+            ZhuyinExample("便宜", "ㄆㄧㄢˊ ㄧˊ", "pián yí", "Rẻ"),
             ZhuyinExample("爬山", "ㄆㄚˊ ㄕㄢ", "pá shān", "Leo núi"),
             ZhuyinExample("旁邊", "ㄆㄤˊ ㄅㄧㄢ", "páng biān", "Bên cạnh"),
             ZhuyinExample("拍手", "ㄆㄞ ㄕㄡˇ", "pāi shǒu", "Vỗ tay"),
