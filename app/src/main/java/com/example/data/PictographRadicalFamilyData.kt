@@ -329,7 +329,7 @@ object PictographRadicalFamilyData {
             originVi = "Hình chiếc thước vuông của người thợ — gợi công việc, sự khéo léo, đo đạc.",
             children = listOf(
                 RadicalFamilyChild("左", "ㄗㄨㄛˇ", "⬅️", "Bên trái", "左邊"),
-                RadicalFamilyChild("巧", "ㄑㄧㄠˇ", "🎨", "Khéo léo / trùng hợp", "巧克力"),
+                RadicalFamilyChild("巧", "ㄑㄧㄠˇ", "💡", "Khéo léo", "巧妙"),
                 RadicalFamilyChild("差", "ㄔㄚ", "⚖️", "Chênh lệch / kém", "差不多")
             )
         ),

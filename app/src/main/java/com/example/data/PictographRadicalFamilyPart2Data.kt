@@ -22,7 +22,7 @@ internal object PictographRadicalFamilyPart2Data {
             children = listOf(
                 RadicalFamilyChild("爸", "ㄅㄚˋ", "👨", "Bố / ba", "爸爸"),
                 RadicalFamilyChild("爺", "ㄧㄝˊ", "👴", "Ông nội", "爺爺"),
-                RadicalFamilyChild("爹", "ㄉㄧㄝ", "🧑", "Cha (thân mật)", "爹地")
+                RadicalFamilyChild("爹", "ㄉㄧㄝ", "🧑", "Cha (thân mật)", "老爹")
             )
         ),
         PictographRadicalFamily(

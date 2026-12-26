@@ -49,8 +49,8 @@ internal object ZhuyinMedialFinalExamplesData {
             ZhuyinExample("馬", "ㄇㄚˇ", "mǎ", "Con ngựa"),
             ZhuyinExample("怕", "ㄆㄚˋ", "pà", "Sợ"),
             ZhuyinExample("沙灘", "ㄕㄚ ㄊㄢ", "shā tān", "Bãi cát"),
-            ZhuyinExample("卡車", "ㄎㄚˇ ㄔㄜ", "kǎ chē", "Xe tải"),
-            ZhuyinExample("拉麵", "ㄌㄚ ㄇㄧㄢˋ", "lā miàn", "Mì kéo / Ramen"),
+            ZhuyinExample("打球", "ㄉㄚˇ ㄑㄧㄡˊ", "dǎ qiú", "Chơi bóng"),
+            ZhuyinExample("拉麵", "ㄌㄚ ㄇㄧㄢˋ", "lā miàn", "Mì kéo sợi"),
             ZhuyinExample("鴨子", "ㄧㄚ ˙ㄗ", "yā zi", "Con vịt")
         ),
         "ㄛ" to listOf(
@@ -69,7 +69,7 @@ internal object ZhuyinMedialFinalExamplesData {
             ZhuyinExample("喝", "ㄏㄜ", "hē", "Uống"),
             ZhuyinExample("哥哥", "ㄍㄜ ˙ㄍㄜ", "gē ge", "Anh trai"),
             ZhuyinExample("車子", "ㄔㄜ ˙ㄗ", "chē zi", "Xe cộ"),
-            ZhuyinExample("可樂", "ㄎㄜˇ ㄌㄜˋ", "kě lè", "Coca-Cola / Nước ngọt"),
+            ZhuyinExample("可愛", "ㄎㄜˇ ㄞˋ", "kě ài", "Đáng yêu"),
             ZhuyinExample("熱水", "ㄖㄜˋ ㄕㄨㄟˇ", "rè shuǐ", "Nước nóng"),
             ZhuyinExample("顏色", "ㄧㄢˊ ㄙㄜˋ", "yán sè", "Màu sắc"),
             ZhuyinExample("特別", "ㄊㄜˋ ㄅㄧㄝˊ", "tè bié", "Đặc biệt"),

@@ -54,7 +54,7 @@ object PictureMatchGrade1To2Data {
         PictureMatchItem(
             id = "pm_g1_l2_3", lessonId = "g1_l2", targetChar = "八", targetZhuyin = "ㄅㄚ",
             correct = PictureChoice("pm_g1_l2_3_c", "8️⃣", "八", "ㄅㄚ", "Số tám (8)"),
-            distractor = PictureChoice("pm_g1_l2_3_d", "🚌", "巴士", "ㄅㄚ ㄕˋ", "Xe buýt"),
+            distractor = PictureChoice("pm_g1_l2_3_d", "👨", "爸爸", "ㄅㄚˋ ˙ㄅㄚ", "Bố / Ba"),
             contrastNoteVi = "「八」(ㄅㄚ) là số 8; đừng nhầm với 「爸」(ㄅㄚˋ) là bố."
         ),
         PictureMatchItem(
@@ -373,7 +373,7 @@ object PictureMatchGrade1To2Data {
         PictureMatchItem(
             id = "pm_g2_l4_4", lessonId = "g2_l4", targetChar = "麵", targetZhuyin = "ㄇㄧㄢˋ",
             correct = PictureChoice("pm_g2_l4_4_c", "🍜", "牛肉麵", "ㄋㄧㄡˊ ㄖㄡˋ ㄇㄧㄢˋ", "Mì bò Đài Loan"),
-            distractor = PictureChoice("pm_g2_l4_4_d", "🍞", "吐司", "ㄊㄨˇ ㄙ", "Bánh mì lát"),
+            distractor = PictureChoice("pm_g2_l4_4_d", "🍞", "麵包", "ㄇㄧㄢˋ ㄅㄠ", "Bánh mì"),
             contrastNoteVi = "「麵」 là mì sợi; ở Đài Loan 「麵包」 mới là bánh mì."
         ),
 

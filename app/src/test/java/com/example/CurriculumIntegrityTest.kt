@@ -93,6 +93,28 @@ class CurriculumIntegrityTest {
             .firstOrNull { it.word == "便宜" }
         assertEquals("ㄆㄧㄢˊ ㄧˊ", pianYi?.zhuyin)
         assertEquals("pián yí", pianYi?.pinyin)
+
+        // Ensure associations use meaningful native words instead of transliterated loanwords
+        val gongQiao = PictographRadicalFamilyData.byRadical["工"]
+            ?.children
+            ?.firstOrNull { it.char == "巧" }
+        assertEquals("巧妙", gongQiao?.wordExample)
+        val fuDie = PictographRadicalFamilyData.byRadical["父"]
+            ?.children
+            ?.firstOrNull { it.char == "爹" }
+        assertEquals("老爹", fuDie?.wordExample)
+
+        val allZhuyinWords = ZhuyinCurriculumData.symbols.flatMap { it.examples }.map { it.word }.toSet()
+        listOf("巧克力", "咖啡", "卡車", "可樂").forEach { banned ->
+            assertTrue("Transliterated Zhuyin example must not remain: $banned", banned !in allZhuyinWords)
+        }
+        val allPmWords = PictureMatchGrade1To2Data.items.flatMap { listOf(it.correct.wordZh, it.distractor.wordZh) }.toSet()
+        listOf("巴士", "吐司").forEach { banned ->
+            assertTrue("Transliterated picture-match choice must not remain: $banned", banned !in allPmWords)
+        }
+        listOf("萊卡", "羅漢", "捷豹", "巴黎", "亂倫").forEach { banned ->
+            assertTrue("Banned hint must not remain in radicals_curriculum.json: $banned", !radicalsRaw.contains(banned))
+        }
     }
 
     @Test

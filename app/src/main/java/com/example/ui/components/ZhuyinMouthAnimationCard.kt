@@ -57,7 +57,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.data.MouthPose
 import com.example.data.ZhuyinArticulationProfile
@@ -132,20 +131,21 @@ fun ZhuyinMouthAnimationCard(
             }
     ) {
         Column(modifier = Modifier.padding(12.dp)) {
-            // Header + Phonetic badges
-            Row(
+            // Header + full-width readable phonetic badge (prevents ellipsis truncation)
+            Column(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+                verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
                     Icon(
                         imageVector = Icons.Filled.RecordVoiceOver,
                         contentDescription = null,
                         tint = scheme.primary,
                         modifier = Modifier.size(18.dp)
                     )
-                    Spacer(modifier = Modifier.width(6.dp))
                     Text(
                         text = "發音嘴型動畫 · Khẩu hình",
                         style = MaterialTheme.typography.labelLarge,
@@ -173,8 +173,7 @@ fun ZhuyinMouthAnimationCard(
                             profile.voiced -> scheme.onTertiaryContainer
                             else -> scheme.onPrimaryContainer
                         },
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                        maxLines = 2,
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
                     )
                 }
@@ -253,10 +252,10 @@ fun ZhuyinMouthAnimationCard(
                                 tongueColor = tongueColor,
                                 lipColor = lipColor,
                                 toothColor = toothColor,
-                                airColor = airColor,
-                                nasalColor = nasalColor,
+                                airColor = lerp(scheme.tertiary, scheme.tertiaryContainer, 0.22f),
+                                nasalColor = scheme.secondary,
                                 voiceColor = voiceColor,
-                                outlineColor = scheme.onSurfaceVariant.copy(alpha = 0.45f)
+                                outlineColor = scheme.onSurfaceVariant.copy(alpha = 0.55f)
                             )
                         }
                     }
@@ -270,6 +269,24 @@ fun ZhuyinMouthAnimationCard(
             }
 
             Spacer(modifier = Modifier.height(8.dp))
+
+            val isRetroflex = profile.startPose.tongueCurl > 0.25f || profile.endPose.tongueCurl > 0.25f
+            if (isRetroflex) {
+                Surface(
+                    shape = RoundedCornerShape(8.dp),
+                    color = scheme.secondaryContainer.copy(alpha = 0.65f),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        text = "↻ 箭頭：舌尖往上捲、靠近或頂住硬顎 · Mũi tên: uốn đầu lưỡi cong lên vòm cứng",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Medium,
+                        color = scheme.onSecondaryContainer,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                    )
+                }
+                Spacer(modifier = Modifier.height(6.dp))
+            }
 
             // Cue strip
             Row(
@@ -529,23 +546,24 @@ private fun DrawScope.drawFrontMouth(
         )
     }
 
-    // Aspirated / fricative airflow puffs fanning from mouth
+    // Aspirated / fricative airflow puffs fanning horizontally outward from lips
     if ((profile.aspirated || profile.fricative) && airIntensity > 0.08f) {
         val burstProgress = ((phase - 0.24f) / 0.48f).coerceIn(0f, 1f)
         val count = if (profile.aspirated) 5 else 3
+        val centerSpread = mouthCy
         for (i in 0 until count) {
-            val angleDeg = -28f + i * (56f / (count - 1).coerceAtLeast(1))
-            val rad = angleDeg * PI.toFloat() / 180f
-            val dist = if (profile.aspirated) {
-                w * (0.08f + burstProgress * 0.22f)
+            val offsetNorm = if (count == 1) 0f else (i - (count - 1) / 2f) / ((count - 1) / 2f)
+            val progress = if (profile.aspirated) {
+                burstProgress
             } else {
-                w * (0.09f + ((phase * 3f + i * 0.2f) % 1f) * 0.14f)
+                (phase * 2.4f + i * 0.28f) % 1f
             }
-            val dotX = cx + dist * sin(rad)
-            val dotY = mouthCy + h * 0.04f + dist * kotlin.math.cos(rad) * 0.72f
+            val radial = w * (0.04f + progress * if (profile.aspirated) 0.20f else 0.12f)
+            val dotX = cx + offsetNorm * (halfWidth * 0.55f + radial * 0.68f)
+            val dotY = centerSpread - kotlin.math.abs(offsetNorm) * h * 0.02f + (if (i % 2 == 0) -1f else 1f) * progress * h * 0.045f
             drawCircle(
-                color = airColor.copy(alpha = (0.72f * airIntensity).coerceIn(0f, 0.85f)),
-                radius = (if (profile.aspirated) 4.2f else 2.8f).dp.toPx(),
+                color = airColor.copy(alpha = (0.72f * airIntensity * (1f - progress * 0.35f)).coerceIn(0f, 0.85f)),
+                radius = (if (profile.aspirated) 4.0f else 2.6f).dp.toPx(),
                 center = Offset(dotX, dotY)
             )
         }
@@ -615,22 +633,29 @@ private fun DrawScope.drawSagittalCutaway(
     }
     drawPath(oralCavity, color = cavityColor)
 
-    // Hard palate + alveolar ridge
+    // Hard palate + pronounced alveolar ridge bump behind upper teeth
     val palatePath = Path().apply {
-        moveTo(w * 0.28f, h * 0.48f)
-        quadraticTo(w * 0.48f, h * 0.38f, w * 0.62f, h * 0.44f)
+        moveTo(w * 0.29f, h * 0.49f)
+        // Alveolar ridge bump right behind upper incisors
+        cubicTo(
+            w * 0.34f, h * 0.485f,
+            w * 0.37f, h * 0.435f,
+            w * 0.43f, h * 0.415f
+        )
+        // Domed hard palate arching back toward velum
+        quadraticTo(w * 0.53f, h * 0.385f, w * 0.63f, h * 0.44f)
     }
     drawPath(
         path = palatePath,
         color = palateColor,
-        style = Stroke(width = 6.dp.toPx(), cap = StrokeCap.Round)
+        style = Stroke(width = 6.5.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
     )
 
     // Animated soft palate (velum): drops down to open nasal passage when profile.nasal == true
     val velumDrop = if (profile.nasal) h * 0.095f else 0f
     val velumPath = Path().apply {
-        moveTo(w * 0.62f, h * 0.44f)
-        quadraticTo(w * 0.69f, h * 0.47f + velumDrop * 0.4f, w * (if (profile.nasal) 0.67f else 0.74f), h * 0.51f + velumDrop)
+        moveTo(w * 0.63f, h * 0.44f)
+        quadraticTo(w * 0.70f, h * 0.47f + velumDrop * 0.4f, w * (if (profile.nasal) 0.67f else 0.74f), h * 0.51f + velumDrop)
     }
     drawPath(
         path = velumPath,
@@ -642,18 +667,18 @@ private fun DrawScope.drawSagittalCutaway(
     drawRoundRect(
         color = toothColor,
         topLeft = Offset(w * 0.26f, h * 0.48f),
-        size = Size(w * 0.05f, h * 0.075f),
+        size = Size(w * 0.052f, h * 0.075f),
         cornerRadius = CornerRadius(2.dp.toPx(), 2.dp.toPx())
     )
     val jawOffset = pose.lipOpen * h * 0.08f
     drawRoundRect(
         color = toothColor,
         topLeft = Offset(w * 0.27f, h * 0.585f + jawOffset - pose.lowerLipToTeeth * h * 0.02f),
-        size = Size(w * 0.05f, h * 0.068f),
+        size = Size(w * 0.052f, h * 0.068f),
         cornerRadius = CornerRadius(2.dp.toPx(), 2.dp.toPx())
     )
 
-    // Upper & lower lips cross-section
+    // Upper & lower lips cross-section (fixed jawOffset pixel-unit calculation)
     drawCircle(
         color = lipColor,
         radius = 5.5.dp.toPx(),
@@ -664,32 +689,137 @@ private fun DrawScope.drawSagittalCutaway(
         radius = 5.5.dp.toPx(),
         center = Offset(
             w * (0.21f - pose.lipRound * 0.025f + pose.lowerLipToTeeth * 0.055f),
-            h * (0.61f + jawOffset * 0.9f - pose.lowerLipToTeeth * 0.065f)
+            h * (0.61f - pose.lowerLipToTeeth * 0.065f) + jawOffset * 0.9f
         )
     )
 
-    // Animated Tongue Body + Tip (including retroflex curl for ㄓㄔㄕㄖㄦ!)
-    val tipX = w * (0.31f + pose.tongueTipX * 0.20f)
-    val tipY = h * (0.69f - pose.tongueTipY * 0.22f + jawOffset * 0.35f)
-    val bodyX = w * (0.40f + pose.tongueBodyX * 0.24f)
-    val bodyY = h * (0.68f - pose.tongueBodyY * 0.22f)
-    val curlBackX = tipX + w * pose.tongueCurl * 0.05f
-    val curlUpY = tipY - h * pose.tongueCurl * 0.035f
+    // Animated Tongue Body + Tip (fixed jawOffset pixel-unit bug + unmistakable J-hook curl for ㄓㄔㄕㄖㄦ)
+    val isRetroflexPose = pose.tongueCurl > 0.25f
+    val tongueRootBack = Offset(w * 0.65f, h * 0.64f)
+    val tongueBaseBack = Offset(w * 0.57f, h * 0.87f)
+    val tongueBaseFront = Offset(w * 0.34f, h * 0.78f + jawOffset * 0.28f)
+    val tipX = w * (0.31f + pose.tongueTipX * 0.19f)
+    val tipY = h * (0.69f - pose.tongueTipY * 0.23f) + jawOffset * 0.22f
+    val bodyX = w * (0.42f + pose.tongueBodyX * 0.23f)
+    val bodyY = h * (0.69f - pose.tongueBodyY * 0.23f)
 
-    val tonguePath = Path().apply {
-        moveTo(w * 0.33f, h * 0.72f + jawOffset * 0.35f)
-        quadraticTo(tipX - w * 0.03f, tipY + h * 0.02f, curlBackX, curlUpY)
-        quadraticTo(bodyX, bodyY, w * 0.65f, h * 0.62f)
-        quadraticTo(w * 0.66f, h * 0.78f, w * 0.56f, h * 0.86f)
-        lineTo(w * 0.33f, h * 0.78f + jawOffset * 0.3f)
-        close()
+    if (isRetroflexPose) {
+        // Explicit retroflex J-curl: underside faces forward, tip curls up & slightly backward to hard palate
+        val curl = pose.tongueCurl.coerceIn(0f, 1f)
+        val contactX = w * 0.485f
+        val contactY = h * (0.455f + (1f - pose.tongueTipY) * 0.09f)
+        val bladeFrontX = w * 0.355f
+
+        val retroPath = Path().apply {
+            // Start at front floor of tongue
+            moveTo(tongueBaseFront.x, tongueBaseFront.y)
+            // Sweeps up along the front underside of the curled tip
+            cubicTo(
+                bladeFrontX - w * 0.03f, h * 0.57f,
+                contactX - w * (0.09f * curl + 0.02f), contactY + h * 0.01f,
+                contactX + w * (0.01f * curl), contactY
+            )
+            // Rounded tip curving backward into a tiny cup/dip behind the curled tip
+            cubicTo(
+                contactX + w * (0.055f * curl), contactY - h * 0.005f,
+                contactX + w * 0.025f, contactY + h * (0.075f * curl),
+                w * 0.525f, h * (0.61f - pose.tongueBodyY * 0.08f)
+            )
+            // Back of tongue smoothly sloping into pharynx
+            quadraticTo(w * 0.61f, h * 0.59f, tongueRootBack.x, tongueRootBack.y)
+            quadraticTo(w * 0.66f, h * 0.78f, tongueBaseBack.x, tongueBaseBack.y)
+            lineTo(tongueBaseFront.x, tongueBaseFront.y)
+            close()
+        }
+        drawPath(retroPath, color = tongueColor)
+        // Subtle underside highlight ribbon so learner immediately reads which face curls UP
+        val undersideHighlight = Path().apply {
+            moveTo(bladeFrontX + w * 0.01f, h * 0.675f + jawOffset * 0.22f)
+            cubicTo(
+                bladeFrontX + w * 0.005f, h * 0.575f,
+                contactX - w * 0.065f, contactY + h * 0.032f,
+                contactX - w * 0.005f, contactY + h * 0.016f
+            )
+        }
+        drawPath(
+            path = undersideHighlight,
+            color = toothColor.copy(alpha = 0.52f),
+            style = Stroke(width = 2.6.dp.toPx(), cap = StrokeCap.Round)
+        )
+        drawPath(
+            path = retroPath,
+            color = outlineColor,
+            style = Stroke(width = 1.6.dp.toPx(), join = StrokeJoin.Round)
+        )
+
+        // Pulsing palate contact / near-contact target marker on the hard palate
+        val pulse = 0.5f + 0.5f * sin(phase * 14f)
+        val targetCenter = Offset(contactX, h * 0.415f)
+        drawCircle(
+            color = airColor.copy(alpha = 0.28f + 0.35f * pulse),
+            radius = (5.dp.toPx() + 3.dp.toPx() * pulse),
+            center = targetCenter
+        )
+        drawCircle(
+            color = airColor,
+            radius = 2.8.dp.toPx(),
+            center = targetCenter
+        )
+
+        // Curved guide arrow inside open cavity showing UP-and-BACK retroflex curl toward hard palate
+        val arrowPath = Path().apply {
+            moveTo(w * 0.335f, h * 0.58f)
+            quadraticTo(w * 0.345f, h * 0.46f, w * 0.435f, h * 0.45f)
+        }
+        drawPath(
+            path = arrowPath,
+            color = airColor.copy(alpha = 0.95f),
+            style = Stroke(width = 2.4.dp.toPx(), cap = StrokeCap.Round)
+        )
+        // Arrowhead pointing right-up toward hard palate contact spot
+        val arrowHead = Path().apply {
+            moveTo(w * 0.412f, h * 0.425f)
+            lineTo(w * 0.445f, h * 0.45f)
+            lineTo(w * 0.415f, h * 0.478f)
+        }
+        drawPath(
+            path = arrowHead,
+            color = airColor.copy(alpha = 0.95f),
+            style = Stroke(width = 2.4.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
+        )
+    } else {
+        val tonguePath = Path().apply {
+            moveTo(tongueBaseFront.x, h * 0.72f + jawOffset * 0.25f)
+            quadraticTo(tipX - w * 0.02f, tipY, tipX + w * 0.025f, tipY)
+            quadraticTo(bodyX, bodyY, tongueRootBack.x, tongueRootBack.y)
+            quadraticTo(w * 0.66f, h * 0.78f, tongueBaseBack.x, tongueBaseBack.y)
+            lineTo(tongueBaseFront.x, tongueBaseFront.y)
+            close()
+        }
+        drawPath(tonguePath, color = tongueColor)
+        drawPath(
+            path = tonguePath,
+            color = outlineColor,
+            style = Stroke(width = 1.4.dp.toPx(), join = StrokeJoin.Round)
+        )
+
+        // Highlight contact point when alveolar tip (ㄉㄊㄋㄌㄗㄘㄙㄢㄣ) or velar back (ㄍㄎㄏㄤㄥ) rises high
+        val highTip = pose.tongueTipY >= 0.78f
+        val highBody = pose.tongueBodyY >= 0.84f
+        if (highTip || highBody) {
+            val dotCenter = if (highTip) Offset(tipX + w * 0.01f, tipY) else Offset(bodyX, (bodyY + h * 0.44f) * 0.5f)
+            drawCircle(
+                color = airColor.copy(alpha = 0.28f),
+                radius = 5.dp.toPx(),
+                center = dotCenter
+            )
+            drawCircle(
+                color = airColor,
+                radius = 2.3.dp.toPx(),
+                center = dotCenter
+            )
+        }
     }
-    drawPath(tonguePath, color = tongueColor)
-    drawPath(
-        path = tonguePath,
-        color = outlineColor,
-        style = Stroke(width = 1.2.dp.toPx(), join = StrokeJoin.Round)
-    )
 
     // Animated Nasal Airflow curving up and out through nose
     if (profile.nasal && airIntensity > 0.1f) {

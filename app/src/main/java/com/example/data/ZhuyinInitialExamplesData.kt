@@ -115,7 +115,7 @@ internal object ZhuyinInitialExamplesData {
         ),
         "ㄎ" to listOf(
             ZhuyinExample("開心", "ㄎㄞ ㄒㄧㄣ", "kāi xīn", "Vui vẻ"),
-            ZhuyinExample("咖啡", "ㄎㄚ ㄈㄟ", "kā fēi", "Cà phê"),
+            ZhuyinExample("肯定", "ㄎㄣˇ ㄉㄧㄥˋ", "kěn dìng", "Khẳng định, chắc chắn"),
             ZhuyinExample("可以", "ㄎㄜˇ ㄧˇ", "kě yǐ", "Có thể"),
             ZhuyinExample("考試", "ㄎㄠˇ ㄕˋ", "kǎo shì", "Thi cử"),
             ZhuyinExample("門口", "ㄇㄣˊ ㄎㄡˇ", "mén kǒu", "Cửa ra vào"),
@@ -155,7 +155,7 @@ internal object ZhuyinInitialExamplesData {
             ZhuyinExample("汽車", "ㄑㄧˋ ㄔㄜ", "qì chē", "Xe ô tô"),
             ZhuyinExample("起床", "ㄑㄧˇ ㄔㄨㄤˊ", "qǐ chuáng", "Thức dậy"),
             ZhuyinExample("前面", "ㄑㄧㄢˊ ㄇㄧㄢˋ", "qián miàn", "Phía trước"),
-            ZhuyinExample("巧克力", "ㄑㄧㄠˇ ㄎㄜˋ ㄌㄧˋ", "qiǎo kè lì", "Sô-cô-la"),
+            ZhuyinExample("巧妙", "ㄑㄧㄠˇ ㄇㄧㄠˋ", "qiǎo miào", "Khéo léo, tinh xảo"),
             ZhuyinExample("秋天", "ㄑㄧㄡ ㄊㄧㄢ", "qiū tiān", "Mùa thu"),
             ZhuyinExample("親愛", "ㄑㄧㄣ ㄞˋ", "qīn ài", "Thân yêu"),
             ZhuyinExample("去玩", "ㄑㄩˋ ㄨㄢˊ", "qù wán", "Đi chơi"),
