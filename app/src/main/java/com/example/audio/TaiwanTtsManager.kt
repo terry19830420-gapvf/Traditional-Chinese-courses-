@@ -29,6 +29,10 @@ class TaiwanTtsManager(context: Context) {
 
     private var tts: TextToSpeech? = null
     private var mediaPlayer: MediaPlayer? = null
+    @Volatile
+    private var activeSequenceIds: Set<String> = emptySet()
+    @Volatile
+    private var sequenceLastUtteranceId: String? = null
 
     init {
         tts = TextToSpeech(appContext) { status ->
@@ -66,14 +70,25 @@ class TaiwanTtsManager(context: Context) {
         }
 
         _isTaiwanLocaleAvailable.value = configured
+        engine.setAudioAttributes(SPEECH_AUDIO_ATTRIBUTES)
         _isReady.value = true
 
         engine.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
             override fun onStart(utteranceId: String?) {
+                if (utteranceId == null || utteranceId.endsWith(PAUSE_SUFFIX)) return
                 _activeUtteranceId.value = utteranceId
             }
 
             override fun onDone(utteranceId: String?) {
+                if (utteranceId == null || utteranceId.endsWith(PAUSE_SUFFIX)) return
+                if (utteranceId in activeSequenceIds && utteranceId != sequenceLastUtteranceId) {
+                    // Hold activeUtteranceId steady through silent inter-sentence pauses.
+                    return
+                }
+                if (utteranceId == sequenceLastUtteranceId) {
+                    activeSequenceIds = emptySet()
+                    sequenceLastUtteranceId = null
+                }
                 if (_activeUtteranceId.value == utteranceId) {
                     _activeUtteranceId.value = null
                 }
@@ -81,12 +96,22 @@ class TaiwanTtsManager(context: Context) {
 
             @Deprecated("Deprecated in Java")
             override fun onError(utteranceId: String?) {
+                if (utteranceId == null || utteranceId.endsWith(PAUSE_SUFFIX)) return
+                if (utteranceId in activeSequenceIds) {
+                    activeSequenceIds = emptySet()
+                    sequenceLastUtteranceId = null
+                }
                 if (_activeUtteranceId.value == utteranceId) {
                     _activeUtteranceId.value = null
                 }
             }
 
             override fun onError(utteranceId: String?, errorCode: Int) {
+                if (utteranceId == null || utteranceId.endsWith(PAUSE_SUFFIX)) return
+                if (utteranceId in activeSequenceIds) {
+                    activeSequenceIds = emptySet()
+                    sequenceLastUtteranceId = null
+                }
                 if (_activeUtteranceId.value == utteranceId) {
                     _activeUtteranceId.value = null
                 }
@@ -104,6 +129,8 @@ class TaiwanTtsManager(context: Context) {
         if (trimmed.isEmpty()) return
         val safeVolume = volume.coerceIn(0.0f, 1.0f)
 
+        activeSequenceIds = emptySet()
+        sequenceLastUtteranceId = null
         stopMediaPlayer()
         tts?.stop()
 
@@ -149,6 +176,8 @@ class TaiwanTtsManager(context: Context) {
         val params = Bundle().apply {
             putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, safeVolume)
         }
+        activeSequenceIds = validItems.map { it.second }.toSet()
+        sequenceLastUtteranceId = validItems.last().second
         validItems.forEachIndexed { idx, (text, utteranceId) ->
             val queueMode = if (idx == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
             if (idx == 0) {
@@ -156,7 +185,7 @@ class TaiwanTtsManager(context: Context) {
             }
             engine.speak(normalizeForTaiwanTts(text.trim()), queueMode, params, utteranceId)
             if (idx < validItems.lastIndex && pauseMs > 0L) {
-                engine.playSilentUtterance(pauseMs, TextToSpeech.QUEUE_ADD, "${utteranceId}_pause")
+                engine.playSilentUtterance(pauseMs, TextToSpeech.QUEUE_ADD, "${utteranceId}$PAUSE_SUFFIX")
             }
         }
     }
@@ -169,12 +198,7 @@ class TaiwanTtsManager(context: Context) {
     ) {
         try {
             val player = MediaPlayer().apply {
-                setAudioAttributes(
-                    AudioAttributes.Builder()
-                        .setUsage(AudioAttributes.USAGE_MEDIA)
-                        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
-                        .build()
-                )
+                setAudioAttributes(SPEECH_AUDIO_ATTRIBUTES)
                 appContext.resources.openRawResourceFd(rawRes).use { afd ->
                     setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
                 }
@@ -229,12 +253,16 @@ class TaiwanTtsManager(context: Context) {
     }
 
     fun stop() {
+        activeSequenceIds = emptySet()
+        sequenceLastUtteranceId = null
         stopMediaPlayer()
         tts?.stop()
         _activeUtteranceId.value = null
     }
 
     fun shutdown() {
+        activeSequenceIds = emptySet()
+        sequenceLastUtteranceId = null
         stopMediaPlayer()
         tts?.stop()
         tts?.shutdown()
@@ -244,6 +272,16 @@ class TaiwanTtsManager(context: Context) {
 
     companion object {
         const val DEFAULT_VOLUME = 0.8f
+        private const val PAUSE_SUFFIX = "__tts_pause"
+
+        // Shared audio stream attributes so MediaPlayer (37 MOE Zhuyin clips normalized to -18 LUFS)
+        // and Android zh-TW TextToSpeech share the exact same output path, volume curve, and routing.
+        private val SPEECH_AUDIO_ATTRIBUTES: AudioAttributes by lazy {
+            AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_MEDIA)
+                .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                .build()
+        }
 
         // Longest-phrase-first single-tone homophone map so Android zh-TW TTS pronounces
         // polyphonic verbs correctly (e.g. 數 as 3rd tone ㄕㄨˇ) without changing display text.

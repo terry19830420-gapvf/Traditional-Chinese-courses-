@@ -9,6 +9,7 @@ import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.example.model.LessonProgressHelper
 import com.example.model.PracticeGridStyle
 import com.example.model.UiLanguageMode
 import kotlinx.coroutines.flow.Flow
@@ -130,7 +131,7 @@ class UserPreferencesRepository(private val context: Context) {
     }
 
     companion object {
-        const val PASS_THRESHOLD_PERCENT = 67
+        const val PASS_THRESHOLD_PERCENT = LessonProgressHelper.PASS_SCORE_PERCENT
 
         internal fun decodeScores(raw: String?): Map<String, Int> {
             if (raw.isNullOrBlank()) return emptyMap()

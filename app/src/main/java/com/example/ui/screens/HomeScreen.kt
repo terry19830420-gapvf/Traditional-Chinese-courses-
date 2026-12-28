@@ -53,11 +53,15 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.data.UserPreferencesRepository
 import com.example.model.GradeLevelInfo
+import com.example.model.LessonProgressHelper
+import com.example.model.LessonQuizStatus
+import com.example.model.LearningProgressSummary
 import com.example.model.UiLanguageMode
 import com.example.ui.components.bilingualText
 import com.example.ui.theme.TraditionalChineseFontFamily
@@ -93,9 +97,14 @@ fun HomeScreen(
     modifier: Modifier = Modifier
 ) {
     val passThreshold = UserPreferencesRepository.PASS_THRESHOLD_PERCENT
-    val totalPassedQuizzes = remember(quizBestScores) {
-        quizBestScores.count { it.value >= passThreshold }
+    val progressSummary = remember(studiedLessonIds, quizBestScores, lastStudiedLessonId) {
+        LessonProgressHelper.computeSummary(
+            studiedLessonIds = studiedLessonIds,
+            quizBestScores = quizBestScores,
+            lastStudiedLessonId = lastStudiedLessonId
+        )
     }
+    val totalPassedQuizzes = progressSummary.passedCount
     val hasStartedGrades = studiedLessonIds.isNotEmpty() || totalPassedQuizzes > 0
 
     // Parse last studied lesson ID (e.g. "g2_l4") safely
@@ -327,6 +336,25 @@ fun HomeScreen(
                 }
             }
 
+            // Dedicated Read & 100%-Pass Progress Bar Card
+            item {
+                LearningProgressOverviewCard(
+                    summary = progressSummary,
+                    studiedLessonIds = studiedLessonIds,
+                    quizBestScores = quizBestScores,
+                    onClickRead = {
+                        val target = progressSummary.latestStudied
+                        if (target != null) {
+                            onOpenLesson(target.grade, target.lessonNumber)
+                        } else {
+                            onOpenLesson(1, 1)
+                        }
+                    },
+                    onClickPassed = onOpenQuiz,
+                    modifier = Modifier.padding(bottom = 14.dp)
+                )
+            }
+
             if (!isTaiwanTtsAvailable) {
                 item {
                     Surface(
@@ -479,9 +507,264 @@ fun HomeScreen(
                             modifier = Modifier.weight(1f)
                         )
                     }
+                    Spacer(modifier = Modifier.height(12.dp))
+                    Text(
+                        text = "開發者 · Nhà phát triển: Terry Tai & Denise Do",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("home_developer_credits")
+                    )
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun LearningProgressOverviewCard(
+    summary: LearningProgressSummary,
+    studiedLessonIds: Set<String>,
+    quizBestScores: Map<String, Int>,
+    onClickRead: () -> Unit,
+    onClickPassed: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val totalLessons = LessonProgressHelper.TOTAL_LESSONS.toFloat()
+    val readFraction = (summary.studiedCount / totalLessons).coerceIn(0f, 1f)
+    val passedFraction = (summary.passedCount / totalLessons).coerceIn(0f, 1f)
+
+    Card(
+        shape = RoundedCornerShape(22.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        modifier = modifier
+            .fillMaxWidth()
+            .testTag("home_learning_progress_card")
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "學習與通關進度 · Tiến độ học & thi",
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                if (summary.attemptedBelow100Count > 0) {
+                    Surface(
+                        shape = RoundedCornerShape(8.dp),
+                        color = MaterialTheme.colorScheme.tertiaryContainer
+                    ) {
+                        Text(
+                            text = "待補滿 ${summary.attemptedBelow100Count}",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onTertiaryContainer,
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                        )
+                    }
+                }
+            }
+
+            // Progress Bar 1: Read progress (目前已讀到哪一年級哪一課)
+            Surface(
+                onClick = onClickRead,
+                shape = RoundedCornerShape(14.dp),
+                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.28f),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.28f)),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("home_progress_read_row")
+            ) {
+                Column(
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "目前已讀到 · Đã học đến",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            Text(
+                                text = summary.latestStudied?.let { "${it.labelZh} · ${it.labelVi}" }
+                                    ?: "尚未開始 · Chưa bắt đầu",
+                                fontFamily = TraditionalChineseFontFamily,
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.primary,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = "${summary.studiedCount}/${LessonProgressHelper.TOTAL_LESSONS}",
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                    LinearProgressIndicator(
+                        progress = { readFraction },
+                        color = MaterialTheme.colorScheme.primary,
+                        trackColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(8.dp)
+                            .clip(RoundedCornerShape(4.dp))
+                    )
+                }
+            }
+
+            // Progress Bar 2: Passed progress (100% 過關到哪一年級哪一課)
+            Surface(
+                onClick = onClickPassed,
+                shape = RoundedCornerShape(14.dp),
+                color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.34f),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.secondary.copy(alpha = 0.32f)),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("home_progress_passed_row")
+            ) {
+                Column(
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "已考過關（100分）· Đã đạt 100%",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            Text(
+                                text = summary.latestPassed?.let { "${it.labelZh} · ${it.labelVi}" }
+                                    ?: "尚未過關 · Chưa đạt bài nào",
+                                fontFamily = TraditionalChineseFontFamily,
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.secondary,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = "${summary.passedCount}/${LessonProgressHelper.TOTAL_LESSONS}",
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.secondary
+                        )
+                    }
+                    LinearProgressIndicator(
+                        progress = { passedFraction },
+                        color = MaterialTheme.colorScheme.secondary,
+                        trackColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(8.dp)
+                            .clip(RoundedCornerShape(4.dp))
+                    )
+                }
+            }
+
+            // 6-Grade x 10-Lesson Micro-Progress Strip
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    for (grade in 1..6) {
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(3.dp)
+                        ) {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(8.dp)
+                                    .clip(RoundedCornerShape(4.dp)),
+                                horizontalArrangement = Arrangement.spacedBy(1.5.dp)
+                            ) {
+                                for (lessonNum in 1..10) {
+                                    val id = "g${grade}_l$lessonNum"
+                                    val status = LessonProgressHelper.quizStatus(quizBestScores[id])
+                                    val color = when {
+                                        status == LessonQuizStatus.PASSED_100 -> MaterialTheme.colorScheme.secondary
+                                        status == LessonQuizStatus.ATTEMPTED_BELOW_100 -> MaterialTheme.colorScheme.tertiary
+                                        id in studiedLessonIds -> MaterialTheme.colorScheme.primary.copy(alpha = 0.55f)
+                                        else -> MaterialTheme.colorScheme.surfaceContainerHigh
+                                    }
+                                    Box(
+                                        modifier = Modifier
+                                            .weight(1f)
+                                            .fillMaxHeight()
+                                            .background(color)
+                                    )
+                                }
+                            }
+                            Text(
+                                text = "${grade}年",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    ProgressLegendItem(color = MaterialTheme.colorScheme.surfaceContainerHigh, label = "未考")
+                    ProgressLegendItem(color = MaterialTheme.colorScheme.primary.copy(alpha = 0.55f), label = "已讀")
+                    ProgressLegendItem(color = MaterialTheme.colorScheme.tertiary, label = "<100分")
+                    ProgressLegendItem(color = MaterialTheme.colorScheme.secondary, label = "100分過關")
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ProgressLegendItem(color: Color, label: String) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(4.dp)
+    ) {
+        Box(
+            modifier = Modifier
+                .size(8.dp)
+                .clip(CircleShape)
+                .background(color)
+        )
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
     }
 }
 

@@ -1185,7 +1185,7 @@
       "titleVi": "Chào buổi sáng, xin chào",
       "sentences": [
         {
-          "textZh": "早上好！太陽出來了。",
+          "textZh": "早安！太陽出來了。",
           "textVi": "Chào buổi sáng! Mặt trời mọc rồi.",
           "tokens": [
             [
@@ -1193,12 +1193,8 @@
               "ㄗㄠˇ"
             ],
             [
-              "上",
-              "ㄕㄤˋ"
-            ],
-            [
-              "好",
-              "ㄏㄠˇ"
+              "安",
+              "ㄢ"
             ],
             [
               "！",
@@ -3463,7 +3459,7 @@
           ]
         },
         {
-          "textZh": "我拿出鉛筆，在作業本上寫字。",
+          "textZh": "我拿出鉛筆，在作業簿上寫字。",
           "textVi": "Em lấy bút chì ra, viết chữ vào vở bài tập.",
           "tokens": [
             [
@@ -3503,8 +3499,8 @@
               "ㄧㄝˋ"
             ],
             [
-              "本",
-              "ㄅㄣˇ"
+              "簿",
+              "ㄅㄨˋ"
             ],
             [
               "上",
@@ -4021,9 +4017,9 @@
         "meaningZh": "煮熟的米飯或三餐。",
         "radical": "食",
         "strokeCount": 12,
-        "exampleWord": "午飯",
-        "exampleWordZhuyin": "ㄨˇ ㄈㄢˋ",
-        "exampleWordVi": "Cơm trưa",
+        "exampleWord": "白飯",
+        "exampleWordZhuyin": "ㄅㄞˊ ㄈㄢˋ",
+        "exampleWordVi": "Cơm trắng",
         "hanVietHint": "cơm (hiếm ghép Hán-Việt)"
       },
       {
@@ -4077,7 +4073,7 @@
       "titleVi": "Món ăn vặt Đài Loan thật ngon",
       "sentences": [
         {
-          "textZh": "中午了，肚子好餓，我們去吃午飯吧！",
+          "textZh": "中午了，肚子好餓，我們去吃午餐吧！",
           "textVi": "Đến trưa rồi, bụng đói quá, chúng ta đi ăn cơm trưa thôi!",
           "tokens": [
             [
@@ -4137,8 +4133,8 @@
               "ㄨˇ"
             ],
             [
-              "飯",
-              "ㄈㄢˋ"
+              "餐",
+              "ㄘㄢ"
             ],
             [
               "吧",
@@ -7748,7 +7744,7 @@
         "pinyin": "tīng",
         "hanViet": "Sảnh",
         "meaningVi": "Phòng khách / Sảnh lớn",
-        "meaningZh": "寬敞的會客室或公共大堂。",
+        "meaningZh": "寬敞的會客室或公共大廳。",
         "radical": "广",
         "strokeCount": 25,
         "exampleWord": "客廳",
@@ -9969,7 +9965,7 @@
           ]
         },
         {
-          "textZh": "好朋友遞給她一張紙巾，給她一個溫暖的微笑。",
+          "textZh": "好朋友遞給她一張面紙，給她一個溫暖的微笑。",
           "textVi": "Người bạn thân đưa cho cô ấy tờ khăn giấy và dành cho cô một nụ cười ấm áp.",
           "tokens": [
             [
@@ -10005,12 +10001,12 @@
               "ㄓㄤ"
             ],
             [
-              "紙",
-              "ㄓˇ"
+              "面",
+              "ㄇㄧㄢˋ"
             ],
             [
-              "巾",
-              "ㄐㄧㄣ"
+              "紙",
+              "ㄓˇ"
             ],
             [
               "，",
@@ -10711,7 +10707,7 @@
           ]
         },
         {
-          "textZh": "大家收拾好輕便的行李，早上就去搭台灣高鐵。",
+          "textZh": "大家整理好輕便的行李，早上就去搭台灣高鐵。",
           "textVi": "Mọi người thu dọn hành lý gọn nhẹ, buổi sáng liền đi tàu cao tốc Đài Loan.",
           "tokens": [
             [
@@ -10723,12 +10719,12 @@
               "ㄐㄧㄚ"
             ],
             [
-              "收",
-              "ㄕㄡ"
+              "整",
+              "ㄓㄥˇ"
             ],
             [
-              "拾",
-              "ㄕˊ"
+              "理",
+              "ㄌㄧˇ"
             ],
             [
               "好",
@@ -16509,7 +16505,7 @@
           ]
         },
         {
-          "textZh": "少用一次性的塑膠製品，能大大減少海洋污染。",
+          "textZh": "少用免洗的塑膠製品，能大大減少海洋汙染。",
           "textVi": "Giảm dùng đồ nhựa dùng một lần có thể giảm thiểu rất nhiều ô nhiễm đại dương.",
           "tokens": [
             [
@@ -16521,16 +16517,12 @@
               "ㄩㄥˋ"
             ],
             [
-              "一",
-              "ㄧˊ"
+              "免",
+              "ㄇㄧㄢˇ"
             ],
             [
-              "次",
-              "ㄘˋ"
-            ],
-            [
-              "性",
-              "ㄒㄧㄥˋ"
+              "洗",
+              "ㄒㄧˇ"
             ],
             [
               "的",
@@ -16585,7 +16577,7 @@
               "ㄧㄤˊ"
             ],
             [
-              "污",
+              "汙",
               "ㄨ"
             ],
             [

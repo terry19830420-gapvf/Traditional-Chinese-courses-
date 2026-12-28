@@ -16,6 +16,9 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -56,11 +59,16 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.model.DialogueLine
@@ -583,6 +591,7 @@ fun TaiwanDialoguesScreen(
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun DialogueTurnBubble(
     line: DialogueLine,
@@ -594,6 +603,28 @@ private fun DialogueTurnBubble(
     onSpeakSlow: () -> Unit
 ) {
     val isActive = isSpeakingNormal || isSpeakingSlow
+    val bringIntoViewRequester = remember(line.id) { BringIntoViewRequester() }
+    var bubbleSize by remember(line.id) { mutableStateOf(IntSize.Zero) }
+    val density = LocalDensity.current
+    val verticalPadPx = remember(density) { with(density) { 48.dp.toPx() } }
+
+    LaunchedEffect(isActive, line.id) {
+        if (isActive) {
+            withFrameNanos { }
+            val rect = if (bubbleSize.height > 0) {
+                Rect(
+                    left = 0f,
+                    top = -verticalPadPx,
+                    right = bubbleSize.width.toFloat(),
+                    bottom = bubbleSize.height.toFloat() + verticalPadPx
+                )
+            } else {
+                null
+            }
+            bringIntoViewRequester.bringIntoView(rect)
+        }
+    }
+
     val containerColor = if (line.isUserSide) {
         MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.72f)
     } else {
@@ -612,7 +643,10 @@ private fun DialogueTurnBubble(
     }
 
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .onSizeChanged { bubbleSize = it }
+            .bringIntoViewRequester(bringIntoViewRequester),
         horizontalArrangement = if (line.isUserSide) Arrangement.End else Arrangement.Start
     ) {
         Surface(

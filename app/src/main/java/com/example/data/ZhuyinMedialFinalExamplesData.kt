@@ -61,7 +61,7 @@ internal object ZhuyinMedialFinalExamplesData {
             ZhuyinExample("很多", "ㄏㄣˇ ㄉㄨㄛ", "hěn duō", "Rất nhiều"),
             ZhuyinExample("火車", "ㄏㄨㄛˇ ㄔㄜ", "huǒ chē", "Tàu hỏa"),
             ZhuyinExample("說話", "ㄕㄨㄛ ㄏㄨㄚˋ", "shuō huà", "Nói chuyện"),
-            ZhuyinExample("做飯", "ㄗㄨㄛˋ ㄈㄢˋ", "zuò fàn", "Nấu cơm"),
+            ZhuyinExample("坐下", "ㄗㄨㄛˋ ㄒㄧㄚˋ", "zuò xià", "Ngồi xuống"),
             ZhuyinExample("廁所", "ㄘㄜˋ ㄙㄨㄛˇ", "cè suǒ", "Nhà vệ sinh"),
             ZhuyinExample("蘿蔔", "ㄌㄨㄛˊ ˙ㄅㄛ", "luó bo", "Củ cải")
         ),

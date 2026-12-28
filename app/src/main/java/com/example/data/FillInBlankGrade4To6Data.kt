@@ -267,7 +267,7 @@ object FillInBlankGrade4To6Data {
         ),
         FillInBlankItem(
             id = "g5_l7_fb1", lessonId = "g5_l7",
-            sentenceWithBlank = "他寫作業的時候非常認□，很少寫錯。",
+            sentenceWithBlank = "他寫功課的時候非常認□，很少寫錯。",
             answerChar = "真", answerZhuyin = "ㄓㄣ", answerMeaningVi = "Chăm chỉ / nghiêm túc",
             distractors = listOf(Triple("甜", "ㄊㄧㄢˊ", "Ngọt"), Triple("冷", "ㄌㄥˇ", "Lạnh"), Triple("貴", "ㄍㄨㄟˋ", "Đắt")),
             hintVi = "Cậu ấy làm bài tập rất nghiêm ___, ít khi viết sai.",

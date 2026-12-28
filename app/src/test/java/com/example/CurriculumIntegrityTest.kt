@@ -13,6 +13,7 @@ import com.example.data.ZhuyinArticulationData
 import com.example.data.ZhuyinCurriculumData
 import com.example.model.CharacterEntry
 import com.example.model.ZhuyinCategory
+import com.example.ui.components.ReadingUtteranceIds
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -77,6 +78,31 @@ class CurriculumIntegrityTest {
     }
 
     @Test
+    fun readingUtteranceIdsDoNotCollideAcrossLessonsOrSpeeds() {
+        val g1l1Title = ReadingUtteranceIds.title("g1_l1", slow = false)
+        val g1l1SlowTitle = ReadingUtteranceIds.title("g1_l1", slow = true)
+        val g1l1Sent2 = ReadingUtteranceIds.seqSentence("g1_l1", 2, slow = false)
+        val g1l1SlowSent2 = ReadingUtteranceIds.seqSentence("g1_l1", 2, slow = true)
+        val g1l1Single1 = ReadingUtteranceIds.singleSentence("g1_l1", 1)
+        val g1l10Sent0 = ReadingUtteranceIds.seqSentence("g1_l10", 0, slow = false)
+
+        assertTrue(ReadingUtteranceIds.isFullNormal(g1l1Title, "g1_l1"))
+        assertTrue(!ReadingUtteranceIds.isFullSlow(g1l1Title, "g1_l1"))
+        assertTrue(ReadingUtteranceIds.isFullSlow(g1l1SlowTitle, "g1_l1"))
+        assertTrue(!ReadingUtteranceIds.isFullNormal(g1l1SlowTitle, "g1_l1"))
+        assertTrue(ReadingUtteranceIds.isTitleActive(g1l1Title, "g1_l1"))
+        assertTrue(ReadingUtteranceIds.isTitleActive(g1l1SlowTitle, "g1_l1"))
+        assertEquals(null, ReadingUtteranceIds.activeSentenceIndex(g1l1Title, "g1_l1"))
+        assertEquals(2, ReadingUtteranceIds.activeSentenceIndex(g1l1Sent2, "g1_l1"))
+        assertEquals(2, ReadingUtteranceIds.activeSentenceIndex(g1l1SlowSent2, "g1_l1"))
+        assertEquals(1, ReadingUtteranceIds.activeSentenceIndex(g1l1Single1, "g1_l1"))
+        assertTrue(!ReadingUtteranceIds.isFullNormal(g1l1Single1, "g1_l1"))
+        assertTrue(!ReadingUtteranceIds.isAnyForLesson(g1l10Sent0, "g1_l1"))
+        assertEquals(null, ReadingUtteranceIds.activeSentenceIndex(g1l10Sent0, "g1_l1"))
+        assertEquals(0, ReadingUtteranceIds.activeSentenceIndex(g1l10Sent0, "g1_l10"))
+    }
+
+    @Test
     fun polyphonicZhuyinEntriesMatchTaiwanMoeReadings() {
         val gradesRaw = locateAsset("grades_curriculum.json").readText(Charsets.UTF_8)
         assertTrue(gradesRaw.contains("\"titleZhuyin\": \"ㄕㄨˇ ㄧˋ ㄕㄨˇ\""))
@@ -114,6 +140,43 @@ class CurriculumIntegrityTest {
         }
         listOf("萊卡", "羅漢", "捷豹", "巴黎", "亂倫").forEach { banned ->
             assertTrue("Banned hint must not remain in radicals_curriculum.json: $banned", !radicalsRaw.contains(banned))
+        }
+    }
+
+    @Test
+    fun taiwanWordingExcludesMainlandExpressions() {
+        val bannedTerms = listOf("早上好", "午飯", "寫作業", "作業本", "買單", "紙巾", "一次性", "大堂", "污染", "收拾好", "質量", "污衊", "污辱")
+        val gradesRaw = locateAsset("grades_curriculum.json").readText(Charsets.UTF_8)
+        val radicalsRaw = locateAsset("radicals_curriculum.json").readText(Charsets.UTF_8)
+        val grammarRaw = (LessonGrammarGrade1To3Data.byLessonId + LessonGrammarGrade4To6Data.byLessonId)
+            .values
+            .flatMap { g -> listOf(g.titleZh, g.pattern) + g.examples.map { it.textZh } }
+            .joinToString("\n")
+        val dialoguesRaw = TaiwanDialoguesData.scenarios
+            .flatMap { s -> s.lines.map { it.textZh } + s.keyPhrases.map { it.textZh } }
+            .joinToString("\n")
+
+        bannedTerms.forEach { term ->
+            assertTrue("Mainland wording '$term' found in grades_curriculum.json", !gradesRaw.contains(term))
+            assertTrue("Mainland wording '$term' found in radicals_curriculum.json", !radicalsRaw.contains(term))
+            assertTrue("Mainland wording '$term' found in lesson grammar", !grammarRaw.contains(term))
+            assertTrue("Mainland wording '$term' found in Taiwan dialogues", !dialoguesRaw.contains(term))
+        }
+        assertTrue(gradesRaw.contains("\"textZh\": \"早安！太陽出來了。\""))
+        assertTrue(gradesRaw.contains("\"exampleWord\": \"白飯\""))
+        assertTrue(gradesRaw.contains("\"textZh\": \"少用免洗的塑膠製品，能大大減少海洋汙染。\""))
+        assertTrue(dialoguesRaw.contains("麻煩幫我結帳"))
+        assertTrue(grammarRaw.contains("肚子好餓，我們去吃午餐吧！"))
+        assertTrue(grammarRaw.contains("少用塑膠製品，能大大減少汙染。"))
+        assertTrue(radicalsRaw.contains("số 〔lượng〕 (數量)"))
+        val fillInPath = listOf(
+            File("src/main/java/com/example/data/FillInBlankGrade4To6Data.kt"),
+            File("app/src/main/java/com/example/data/FillInBlankGrade4To6Data.kt")
+        ).firstOrNull { it.exists() }
+        if (fillInPath != null) {
+            val fillInRaw = fillInPath.readText(Charsets.UTF_8)
+            assertTrue("寫作業 must not remain in FillInBlankGrade4To6Data.kt", !fillInRaw.contains("寫作業"))
+            assertTrue(fillInRaw.contains("他寫功課的時候非常認□"))
         }
     }
 

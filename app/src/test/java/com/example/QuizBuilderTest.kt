@@ -3,9 +3,13 @@ package com.example
 import com.example.data.FillInBlankGrade1To3Data
 import com.example.data.FillInBlankGrade4To6Data
 import com.example.data.UserPreferencesRepository
+import com.example.model.LessonProgressHelper
+import com.example.model.LessonQuizStatus
 import com.example.model.CharacterEntry
 import com.example.model.LessonEntry
+import com.example.model.LessonReading
 import com.example.model.QuizMode
+import com.example.model.ReadingSentence
 import com.example.model.VocabEntry
 import com.example.viewmodel.QuizBuilder
 import org.junit.Assert.assertEquals
@@ -95,7 +99,7 @@ class QuizBuilderTest {
             val targetVocabIds = target.vocabulary.map { it.id }.toSet()
 
             questions.forEach { q ->
-                val expectedOpts = if (q.mode == QuizMode.LOOK_AND_CIRCLE) 2 else 4
+                val expectedOpts = 4
                 assertEquals("Each question must have $expectedOpts options for ${q.id}", expectedOpts, q.options.size)
                 assertEquals("Option IDs must be unique", expectedOpts, q.options.map { it.id }.toSet().size)
                 assertTrue(
@@ -176,7 +180,54 @@ class QuizBuilderTest {
             random = Random(42)
         )
         assertEquals(4, pictureQs.size)
-        assertTrue(pictureQs.all { it.mode == QuizMode.LOOK_AND_CIRCLE && it.options.size == 2 })
+        assertTrue(pictureQs.all { it.mode == QuizMode.LOOK_AND_CIRCLE && it.options.size == 4 })
+    }
+
+    @Test
+    fun expandedFillInBlankDerivesFromReadingAndVocabAndCapsStandaloneAt6() {
+        val baseLessons = buildAll60Lessons()
+        val richLesson = baseLessons.first { it.id == "g2_l4" }.let { lesson ->
+            val chars = listOf("飯", "麵", "湯", "茶").mapIndexed { idx, ch ->
+                lesson.characters[idx].copy(
+                    char = ch,
+                    exampleWord = if (idx == 0) "白飯" else if (idx == 1) "牛肉麵" else if (idx == 2) "熱湯" else "綠茶"
+                )
+            }
+            lesson.copy(
+                characters = chars,
+                reading = LessonReading(
+                    titleZh = "吃午餐",
+                    titleZhuyin = "ㄔ ㄨˇ ㄘㄢ",
+                    titleVi = "Ăn trưa",
+                    sentences = listOf(
+                        ReadingSentence("中午一起吃飯真開心。", "Buổi trưa ăn cơm vui lắm.", emptyList()),
+                        ReadingSentence("爸爸喜歡喝熱騰騰的湯。", "Bố thích uống canh nóng.", emptyList()),
+                        ReadingSentence("這碗牛肉麵非常好吃。", "Bát mì bò này rất ngon.", emptyList()),
+                        ReadingSentence("飯後我們再喝一杯茶。", "Ăn xong uống một ly trà.", emptyList())
+                    )
+                )
+            )
+        }
+        val pool = baseLessons.map { if (it.id == richLesson.id) richLesson else it }
+
+        val standalone = QuizBuilder.buildLessonQuestions(
+            targetLesson = richLesson,
+            allLessons = pool,
+            mode = QuizMode.FILL_IN_BLANK,
+            random = Random(11)
+        )
+        assertEquals(6, standalone.size)
+        standalone.forEach { q ->
+            assertEquals(1, q.promptZh.count { it == '□' })
+            assertEquals(4, q.options.size)
+            assertEquals(4, q.options.map { it.id }.toSet().size)
+            assertTrue(q.correctOptionId in q.ttsText && '□' !in q.ttsText)
+        }
+
+        val promptsRun1 = (0 until 20).flatMap { seed ->
+            QuizBuilder.buildLessonQuestions(richLesson, pool, QuizMode.FILL_IN_BLANK, Random(seed)).map { it.promptZh }
+        }.toSet()
+        assertTrue("Expected > 6 distinct fill-in-blank prompts across retries, got ${promptsRun1.size}", promptsRun1.size > 6)
     }
 
     @Test
@@ -266,7 +317,7 @@ class QuizBuilderTest {
 
     @Test
     fun scoreEncodingRoundTripsClampsAndIgnoresInvalidEntries() {
-        assertEquals(67, UserPreferencesRepository.PASS_THRESHOLD_PERCENT)
+        assertEquals(100, UserPreferencesRepository.PASS_THRESHOLD_PERCENT)
 
         val encoded = UserPreferencesRepository.encodeScores(
             mapOf("g2_l3" to 83, "g1_l1" to 150, "g6_l10" to -10)
@@ -280,5 +331,30 @@ class QuizBuilderTest {
         )
         assertTrue(UserPreferencesRepository.decodeScores(null).isEmpty())
         assertTrue(UserPreferencesRepository.decodeScores("   ").isEmpty())
+    }
+
+    @Test
+    fun lessonProgressHelperClassifiesThreeStatusesAndTracksHighestReadAndPassed() {
+        assertEquals(LessonQuizStatus.NOT_ATTEMPTED, LessonProgressHelper.quizStatus(null))
+        assertEquals(LessonQuizStatus.ATTEMPTED_BELOW_100, LessonProgressHelper.quizStatus(0))
+        assertEquals(LessonQuizStatus.ATTEMPTED_BELOW_100, LessonProgressHelper.quizStatus(99))
+        assertEquals(LessonQuizStatus.PASSED_100, LessonProgressHelper.quizStatus(100))
+
+        val summary = LessonProgressHelper.computeSummary(
+            studiedLessonIds = setOf("g1_l1", "g1_l10", "g2_l3", "invalid"),
+            quizBestScores = mapOf("g1_l1" to 100, "g1_l6" to 100, "g1_l7" to 80, "g2_l1" to 90),
+            lastStudiedLessonId = "g2_l2"
+        )
+        assertEquals(3, summary.studiedCount)
+        assertEquals(2, summary.attemptedBelow100Count)
+        assertEquals(2, summary.passedCount)
+        assertEquals("g2_l3", summary.latestStudied?.lessonId)
+        assertEquals("g1_l6", summary.latestPassed?.lessonId)
+
+        val empty = LessonProgressHelper.computeSummary(emptySet(), emptyMap(), "g1_l1")
+        assertEquals(0, empty.studiedCount)
+        assertEquals(0, empty.passedCount)
+        assertEquals(null, empty.latestStudied)
+        assertEquals(null, empty.latestPassed)
     }
 }

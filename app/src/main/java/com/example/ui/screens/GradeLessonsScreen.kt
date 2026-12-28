@@ -26,7 +26,9 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Quiz
+import androidx.compose.material.icons.filled.Replay
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -57,12 +59,16 @@ import com.example.data.UserPreferencesRepository
 import com.example.model.CharacterEntry
 import com.example.model.GradeLevelInfo
 import com.example.model.LessonEntry
+import com.example.model.LessonProgressHelper
+import com.example.model.LessonQuizStatus
+import com.example.model.LessonReading
 import com.example.model.VocabEntry
 import com.example.ui.components.CharacterLearningCard
 import com.example.ui.components.LessonGrammarCard
 import com.example.ui.components.LessonRadicalFamilyCard
 import com.example.ui.components.LessonReadingCard
 import com.example.ui.components.PictureMatchWorksheetCard
+import com.example.ui.components.ReadingUtteranceIds
 import com.example.ui.components.VocabLearningCard
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -81,6 +87,7 @@ fun GradeLessonsScreen(
     onSelectGrade: (Int) -> Unit,
     onSelectLessonNumber: (Int) -> Unit,
     onSpeakText: (text: String, utteranceId: String, slow: Boolean) -> Unit,
+    onSpeakReadingSequence: (lessonId: String, reading: LessonReading, slow: Boolean) -> Unit,
     onStopSpeaking: () -> Unit,
     onOpenStrokeLab: (glyph: String, title: String, zhuyin: String, ttsText: String) -> Unit,
     onMarkLessonStudied: (String) -> Unit,
@@ -105,6 +112,17 @@ fun GradeLessonsScreen(
             lessonStripState.animateScrollToItem(idx)
         }
         contentListState.scrollToItem(0)
+    }
+
+    LaunchedEffect(activeUtteranceId, activeLesson?.id) {
+        val lesson = activeLesson ?: return@LaunchedEffect
+        if (lesson.reading == null) return@LaunchedEffect
+        if (!ReadingUtteranceIds.isAnyForLesson(activeUtteranceId, lesson.id)) return@LaunchedEffect
+        val readingKey = "reading_${lesson.id}"
+        val isReadingVisible = contentListState.layoutInfo.visibleItemsInfo.any { it.key == readingKey }
+        if (!isReadingVisible) {
+            contentListState.animateScrollToItem(1)
+        }
     }
 
     Box(
@@ -190,17 +208,31 @@ fun GradeLessonsScreen(
                     items(gradeLessons, key = { it.id }) { lesson ->
                         val isSelected = lesson.lessonNumber == (activeLesson?.lessonNumber ?: selectedLessonNumber)
                         val best = preferences.quizBestScores[lesson.id]
-                        val isPassed = (best ?: 0) >= UserPreferencesRepository.PASS_THRESHOLD_PERCENT
+                        val quizStatus = LessonProgressHelper.quizStatus(best)
+                        val isPassed = quizStatus == LessonQuizStatus.PASSED_100
+                        val isAttempted = quizStatus == LessonQuizStatus.ATTEMPTED_BELOW_100
                         val isStudied = lesson.id in preferences.studiedLessonIds
                         FilterChip(
                             selected = isSelected,
                             onClick = { onSelectLessonNumber(lesson.lessonNumber) },
-                            leadingIcon = if (isPassed || isStudied) {
+                            leadingIcon = if (isPassed || isAttempted || isStudied) {
                                 {
                                     Icon(
-                                        imageVector = Icons.Filled.CheckCircle,
-                                        contentDescription = if (isPassed) "Đã đạt kiểm tra" else "Đã học",
-                                        tint = if (isPassed) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.primary,
+                                        imageVector = when {
+                                            isPassed -> Icons.Filled.CheckCircle
+                                            isAttempted -> Icons.Filled.Replay
+                                            else -> Icons.Filled.CheckCircle
+                                        },
+                                        contentDescription = when {
+                                            isPassed -> "Đã đạt 100%"
+                                            isAttempted -> "Đang ôn (<100%)"
+                                            else -> "Đã học"
+                                        },
+                                        tint = when {
+                                            isPassed -> MaterialTheme.colorScheme.secondary
+                                            isAttempted -> MaterialTheme.colorScheme.tertiary
+                                            else -> MaterialTheme.colorScheme.primary
+                                        },
                                         modifier = Modifier.size(16.dp)
                                     )
                                 }
@@ -250,6 +282,7 @@ fun GradeLessonsScreen(
                                     globalShowZhuyin = preferences.showZhuyinRuby,
                                     activeUtteranceId = activeUtteranceId,
                                     onSpeakText = onSpeakText,
+                                    onSpeakReadingSequence = onSpeakReadingSequence,
                                     onStopSpeaking = onStopSpeaking
                                 )
                             }
@@ -596,26 +629,51 @@ private fun LessonOverviewCard(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
+                val quizStatus = LessonProgressHelper.quizStatus(bestQuizScore)
+                val quizContainer = when (quizStatus) {
+                    LessonQuizStatus.PASSED_100 -> MaterialTheme.colorScheme.secondaryContainer
+                    LessonQuizStatus.ATTEMPTED_BELOW_100 -> MaterialTheme.colorScheme.tertiaryContainer
+                    LessonQuizStatus.NOT_ATTEMPTED -> MaterialTheme.colorScheme.surfaceContainerHigh
+                }
+                val quizContent = when (quizStatus) {
+                    LessonQuizStatus.PASSED_100 -> MaterialTheme.colorScheme.onSecondaryContainer
+                    LessonQuizStatus.ATTEMPTED_BELOW_100 -> MaterialTheme.colorScheme.onTertiaryContainer
+                    LessonQuizStatus.NOT_ATTEMPTED -> MaterialTheme.colorScheme.onSurface
+                }
+                val quizBorder = when (quizStatus) {
+                    LessonQuizStatus.PASSED_100 -> MaterialTheme.colorScheme.secondary
+                    LessonQuizStatus.ATTEMPTED_BELOW_100 -> MaterialTheme.colorScheme.tertiary
+                    LessonQuizStatus.NOT_ATTEMPTED -> MaterialTheme.colorScheme.outline
+                }
                 FilledTonalButton(
                     onClick = onStartLessonQuiz,
                     shape = RoundedCornerShape(12.dp),
+                    colors = ButtonDefaults.filledTonalButtonColors(
+                        containerColor = quizContainer,
+                        contentColor = quizContent
+                    ),
+                    border = BorderStroke(1.dp, quizBorder.copy(alpha = 0.7f)),
                     modifier = Modifier
                         .weight(1f)
                         .height(48.dp)
                         .testTag("btn_quiz_lesson_${lesson.grade}_${lesson.lessonNumber}")
                 ) {
                     Icon(
-                        imageVector = Icons.Filled.Quiz,
+                        imageVector = when (quizStatus) {
+                            LessonQuizStatus.PASSED_100 -> Icons.Filled.CheckCircle
+                            LessonQuizStatus.ATTEMPTED_BELOW_100 -> Icons.Filled.Replay
+                            LessonQuizStatus.NOT_ATTEMPTED -> Icons.Filled.Quiz
+                        },
                         contentDescription = null,
                         modifier = Modifier.size(16.dp)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
-                    val quizLabel = if (bestQuizScore != null) {
-                        "Kiểm tra Bài ${lesson.lessonNumber} ($bestQuizScore%)"
-                    } else {
-                        "Kiểm tra Bài ${lesson.lessonNumber}"
+                    val quizLabel = when (quizStatus) {
+                        LessonQuizStatus.PASSED_100 -> "Bài ${lesson.lessonNumber} · 100%"
+                        LessonQuizStatus.ATTEMPTED_BELOW_100 -> "Bài ${lesson.lessonNumber} · ${bestQuizScore}%"
+                        LessonQuizStatus.NOT_ATTEMPTED -> "Kiểm tra Bài ${lesson.lessonNumber}"
                     }
-                    Text(quizLabel, maxLines = 1)
+                    Text(quizLabel, maxLines = 1, fontWeight = FontWeight.SemiBold)
                 }
 
                 OutlinedButton(

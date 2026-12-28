@@ -161,7 +161,7 @@ object LessonGrammarGrade1To3Data {
             pattern = "我們去 + 動詞 + 吧！ ／ 動詞1 + 完 + 再 + 動詞2",
             explanationVi = "Đặt trợ từ 「吧」 (˙ㄅㄚ) cuối câu để rủ rê, đề xuất một cách thân thiện ('nhé/nha'). Chữ 「再」 dùng để nối hai hành động xảy ra tuần tự (làm A xong rồi mới làm B).",
             examples = listOf(
-                GrammarExample("肚子好餓，我們去吃午飯吧！", "ㄉㄨˋ ˙ㄗ ㄏㄠˇ ㄜˋ，ㄨㄛˇ ˙ㄇㄣ ㄑㄩˋ ㄔ ㄨˇ ㄈㄢˋ ˙ㄅㄚ！", "Đói bụng quá, tụi mình đi ăn trưa nhé!"),
+                GrammarExample("肚子好餓，我們去吃午餐吧！", "ㄉㄨˋ ˙ㄗ ㄏㄠˇ ㄜˋ，ㄨㄛˇ ˙ㄇㄣ ㄑㄩˋ ㄔ ㄨˇ ㄘㄢ ˙ㄅㄚ！", "Đói bụng quá, tụi mình đi ăn trưa nhé!"),
                 GrammarExample("吃完飯再喝一杯熱茶。", "ㄔ ㄨㄢˊ ㄈㄢˋ ㄗㄞˋ ㄏㄜ ㄧˋ ㄅㄟ ㄖㄜˋ ㄔㄚˊ。", "Ăn cơm xong rồi uống thêm một ly trà nóng.")
             ),
             tipVi = "Ở Đài Loan, chữ 「魯」 trong 「魯肉飯」 cũng thường được viết là 「滷肉飯」 và đều đọc là 「ㄌㄨˇ ㄖㄡˋ ㄈㄢˋ」."

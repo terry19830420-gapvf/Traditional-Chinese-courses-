@@ -473,6 +473,7 @@ fun HoaNguDaiApp(
                             onSelectGrade = viewModel::selectGrade,
                             onSelectLessonNumber = viewModel::selectLessonNumber,
                             onSpeakText = { text, id, slow -> viewModel.speak(text, id, slow) },
+                            onSpeakReadingSequence = viewModel::speakReadingSequence,
                             onStopSpeaking = viewModel::stopSpeaking,
                             onOpenStrokeLab = ::openInStrokeLab,
                             onMarkLessonStudied = viewModel::markLessonStudied,

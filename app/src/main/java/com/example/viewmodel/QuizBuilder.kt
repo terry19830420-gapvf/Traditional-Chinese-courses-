@@ -6,6 +6,7 @@ import com.example.data.FillInBlankItem
 import com.example.data.PictureMatchGrade1To2Data
 import com.example.model.CharacterEntry
 import com.example.model.LessonEntry
+import com.example.model.PictureChoice
 import com.example.model.PictureMatchItem
 import com.example.model.QuizMode
 import com.example.model.QuizOption
@@ -20,6 +21,11 @@ import kotlin.random.Random
  */
 object QuizBuilder {
 
+    private data class DistractorPool<T>(
+        val items: List<T>,
+        val progressedCount: Int
+    )
+
     private val curatedFillInBlankByLesson: Map<String, List<FillInBlankItem>> by lazy {
         (FillInBlankGrade1To3Data.items + FillInBlankGrade4To6Data.items).groupBy { it.lessonId }
     }
@@ -33,7 +39,6 @@ object QuizBuilder {
         val grade = targetLesson.grade
         val lessonNumber = targetLesson.lessonNumber
 
-        // Prioritize distractors from same grade up to the current lesson, then rest of grade, then adjacent grades.
         val charDistractorPool = buildCharDistractorPool(targetLesson, allLessons)
         val vocabDistractorPool = buildVocabDistractorPool(targetLesson, allLessons)
 
@@ -133,7 +138,7 @@ object QuizBuilder {
                 )
             }
 
-            QuizMode.FILL_IN_BLANK -> fillItems.shuffled(random).mapIndexed { idx, item ->
+            QuizMode.FILL_IN_BLANK -> fillItems.shuffled(random).take(MAX_STANDALONE_FILL_IN_BLANK).mapIndexed { idx, item ->
                 buildFillInBlankQuestion(
                     id = "${targetLesson.id}_fb_$idx",
                     item = item,
@@ -158,6 +163,15 @@ object QuizBuilder {
         }
     }
 
+    private const val MAX_STANDALONE_FILL_IN_BLANK = 6
+    private const val PICTURE_MATCH_OPTION_COUNT = 4
+
+    private val allPictureChoices: List<PictureChoice> by lazy {
+        PictureMatchGrade1To2Data.items
+            .flatMap { listOf(it.correct, it.distractor) }
+            .distinctBy { it.wordZh }
+    }
+
     private fun buildPictureMatchQuestion(
         id: String,
         item: PictureMatchItem,
@@ -165,7 +179,24 @@ object QuizBuilder {
         lessonNumber: Int,
         random: Random
     ): QuizQuestion {
-        val options = listOf(item.correct, item.distractor)
+        val baseChoices = listOf(item.correct, item.distractor)
+        val usedWords = baseChoices.map { it.wordZh }.toMutableSet()
+        val usedZhuyin = baseChoices.map { it.zhuyin }.toMutableSet()
+        val usedPictograms = baseChoices.map { it.pictogram }.toMutableSet()
+
+        val extraDistractors = allPictureChoices
+            .shuffled(random)
+            .filter { candidate ->
+                candidate.wordZh !in usedWords &&
+                    candidate.zhuyin !in usedZhuyin &&
+                    candidate.pictogram !in usedPictograms &&
+                    usedWords.add(candidate.wordZh) &&
+                    usedZhuyin.add(candidate.zhuyin) &&
+                    usedPictograms.add(candidate.pictogram)
+            }
+            .take((PICTURE_MATCH_OPTION_COUNT - baseChoices.size).coerceAtLeast(0))
+
+        val options = (baseChoices + extraDistractors)
             .shuffled(random)
             .map { choice ->
                 QuizOption(
@@ -191,20 +222,81 @@ object QuizBuilder {
 
     private fun getFillInBlankItemsForLesson(
         targetLesson: LessonEntry,
-        charDistractorPool: List<CharacterEntry>,
+        charDistractorPool: DistractorPool<CharacterEntry>,
         random: Random
     ): List<FillInBlankItem> {
-        val curated = curatedFillInBlankByLesson[targetLesson.id]
-        if (!curated.isNullOrEmpty()) return curated
+        val curated = curatedFillInBlankByLesson[targetLesson.id].orEmpty()
+        val seenKeys = mutableSetOf<Pair<String, String>>()
+        curated.forEach { seenKeys.add(it.answerChar to it.fullSentenceZh.trim()) }
 
-        // Fallback for synthetic/test lessons not present in the curated bank
+        val derived = mutableListOf<FillInBlankItem>()
+        var autoIdx = 0
+
+        fun addDerivedIfValid(target: CharacterEntry, textZh: String, hintVi: String, fullVi: String) {
+            val cleanText = textZh.trim()
+            if (target.char.length != 1) return
+            val targetChar = target.char[0]
+            if (cleanText.count { it == targetChar } != 1) return
+            val key = target.char to cleanText
+            if (!seenKeys.add(key)) return
+
+            val blanked = cleanText.replaceFirst(target.char, "□")
+            if ('□' !in blanked) return
+            val distractors = pickCharDistractors(target, charDistractorPool, random).map {
+                Triple(it.char, it.zhuyin, it.meaningVi)
+            }
+            if (distractors.size < 3) return
+            derived.add(
+                FillInBlankItem(
+                    id = "${targetLesson.id}_auto_fb_${autoIdx++}",
+                    lessonId = targetLesson.id,
+                    sentenceWithBlank = blanked,
+                    answerChar = target.char,
+                    answerZhuyin = target.zhuyin,
+                    answerMeaningVi = target.meaningVi,
+                    distractors = distractors,
+                    hintVi = hintVi.trim().ifBlank { target.meaningVi },
+                    fullSentenceVi = fullVi.trim().ifBlank { target.meaningVi }
+                )
+            )
+        }
+
+        // Derive authentic cloze items from lesson reading sentences
+        targetLesson.reading?.sentences.orEmpty().forEach { sentence ->
+            if (sentence.textZh.length >= 4) {
+                targetLesson.characters.forEach { ch ->
+                    addDerivedIfValid(ch, sentence.textZh, sentence.textVi, sentence.textVi)
+                }
+            }
+        }
+
+        // Derive from vocabulary example sentences
+        targetLesson.vocabulary.forEach { vocab ->
+            if (vocab.sentenceZh.length >= 4) {
+                targetLesson.characters.forEach { ch ->
+                    addDerivedIfValid(ch, vocab.sentenceZh, vocab.sentenceVi, vocab.sentenceVi)
+                }
+            }
+        }
+
+        // Derive from character example words
+        targetLesson.characters.forEach { ch ->
+            if (ch.exampleWord.length >= 2) {
+                addDerivedIfValid(ch, ch.exampleWord, ch.exampleWordVi, ch.exampleWordVi)
+            }
+        }
+
+        val combined = curated + derived
+        if (combined.isNotEmpty()) return combined
+
+        // Fallback for synthetic lessons without matching sentences
         return targetLesson.characters.take(2).mapIndexed { idx, ch ->
             val distractors = pickCharDistractors(ch, charDistractorPool, random).map {
                 Triple(it.char, it.zhuyin, it.meaningVi)
             }
             val wordWithBlank = ch.exampleWord.replaceFirst(ch.char, "□")
             FillInBlankItem(
-                id = "${targetLesson.id}_auto_fb_$idx",
+                id = "${targetLesson.id}_fallback_fb_$idx",
                 lessonId = targetLesson.id,
                 sentenceWithBlank = if ("□" in wordWithBlank) wordWithBlank else "□",
                 answerChar = ch.char,
@@ -250,10 +342,11 @@ object QuizBuilder {
     private fun buildCharDistractorPool(
         targetLesson: LessonEntry,
         allLessons: List<LessonEntry>
-    ): List<CharacterEntry> {
+    ): DistractorPool<CharacterEntry> {
         val progressedSameGrade = allLessons
             .filter { it.grade == targetLesson.grade && it.lessonNumber <= targetLesson.lessonNumber && it.id != targetLesson.id }
             .flatMap { it.characters }
+            .distinctBy { it.char }
         val restSameGrade = allLessons
             .filter { it.grade == targetLesson.grade && it.lessonNumber > targetLesson.lessonNumber }
             .flatMap { it.characters }
@@ -261,16 +354,18 @@ object QuizBuilder {
             .filter { it.grade != targetLesson.grade }
             .sortedBy { kotlin.math.abs(it.grade - targetLesson.grade) }
             .flatMap { it.characters }
-        return (progressedSameGrade + restSameGrade + otherGrades).distinctBy { it.char }
+        val items = (progressedSameGrade + restSameGrade + otherGrades).distinctBy { it.char }
+        return DistractorPool(items = items, progressedCount = progressedSameGrade.size)
     }
 
     private fun buildVocabDistractorPool(
         targetLesson: LessonEntry,
         allLessons: List<LessonEntry>
-    ): List<VocabEntry> {
+    ): DistractorPool<VocabEntry> {
         val progressedSameGrade = allLessons
             .filter { it.grade == targetLesson.grade && it.lessonNumber <= targetLesson.lessonNumber && it.id != targetLesson.id }
             .flatMap { it.vocabulary }
+            .distinctBy { it.id }
         val restSameGrade = allLessons
             .filter { it.grade == targetLesson.grade && it.lessonNumber > targetLesson.lessonNumber }
             .flatMap { it.vocabulary }
@@ -278,33 +373,37 @@ object QuizBuilder {
             .filter { it.grade != targetLesson.grade }
             .sortedBy { kotlin.math.abs(it.grade - targetLesson.grade) }
             .flatMap { it.vocabulary }
-        return (progressedSameGrade + restSameGrade + otherGrades).distinctBy { it.id }
+        val items = (progressedSameGrade + restSameGrade + otherGrades).distinctBy { it.id }
+        return DistractorPool(items = items, progressedCount = progressedSameGrade.size)
     }
 
     private fun pickCharDistractors(
         target: CharacterEntry,
-        pool: List<CharacterEntry>,
+        pool: DistractorPool<CharacterEntry>,
         random: Random
     ): List<CharacterEntry> {
-        val candidates = pool.filter { it.char != target.char }
-        val primaryBucket = candidates.take(12).shuffled(random)
-        return (primaryBucket + candidates.drop(12).shuffled(random)).take(3)
+        val candidates = pool.items.filter { it.char != target.char }
+        // Prioritize all progressed same-grade candidates up to the full pool; keep minimum 12-item bucket for early lessons.
+        val bucketSize = maxOf(12, pool.progressedCount).coerceAtMost(candidates.size)
+        val primaryBucket = candidates.take(bucketSize).shuffled(random)
+        return (primaryBucket + candidates.drop(bucketSize).shuffled(random)).take(3)
     }
 
     private fun pickVocabDistractors(
         target: VocabEntry,
-        pool: List<VocabEntry>,
+        pool: DistractorPool<VocabEntry>,
         random: Random
     ): List<VocabEntry> {
-        val candidates = pool.filter { it.id != target.id }
-        val primaryBucket = candidates.take(10).shuffled(random)
-        return (primaryBucket + candidates.drop(10).shuffled(random)).take(3)
+        val candidates = pool.items.filter { it.id != target.id }
+        val bucketSize = maxOf(10, pool.progressedCount).coerceAtMost(candidates.size)
+        val primaryBucket = candidates.take(bucketSize).shuffled(random)
+        return (primaryBucket + candidates.drop(bucketSize).shuffled(random)).take(3)
     }
 
     private fun buildListenQuestion(
         id: String,
         target: CharacterEntry,
-        distractorPool: List<CharacterEntry>,
+        distractorPool: DistractorPool<CharacterEntry>,
         grade: Int,
         lessonNumber: Int,
         random: Random
@@ -333,7 +432,7 @@ object QuizBuilder {
     private fun buildMeaningQuestion(
         id: String,
         target: CharacterEntry,
-        distractorPool: List<CharacterEntry>,
+        distractorPool: DistractorPool<CharacterEntry>,
         grade: Int,
         lessonNumber: Int,
         random: Random
@@ -367,7 +466,7 @@ object QuizBuilder {
     private fun buildVocabQuestion(
         id: String,
         target: VocabEntry,
-        distractorPool: List<VocabEntry>,
+        distractorPool: DistractorPool<VocabEntry>,
         grade: Int,
         lessonNumber: Int,
         random: Random

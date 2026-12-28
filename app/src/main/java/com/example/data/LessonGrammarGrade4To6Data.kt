@@ -162,7 +162,7 @@ object LessonGrammarGrade4To6Data {
             explanationVi = "Dùng 「越來越」(ngày càng…) để diễn tả sự thay đổi tăng dần theo thời gian. Lưu ý không thêm 「很」 sau 「越來越」 (không nói 越來越多很).",
             examples = listOf(
                 GrammarExample("在台灣，越來越多人出門自備環保杯。", "ㄗㄞˋ ㄊㄞˊ ㄨㄢ，ㄩㄝˋ ㄌㄞˊ ㄩㄝˋ ㄉㄨㄛ ㄖㄣˊ ㄔㄨ ㄇㄣˊ ㄗˋ ㄅㄟˋ ㄏㄨㄢˊ ㄅㄠˇ ㄅㄟ。", "Ở Đài Loan, ngày càng nhiều người tự mang bình giữ nhiệt khi ra ngoài."),
-                GrammarExample("少用塑膠製品，能大大減少污染。", "ㄕㄠˇ ㄩㄥˋ ㄙㄨˋ ㄐㄧㄠ ㄓˋ ㄆㄧㄣˇ，ㄋㄥˊ ㄉㄚˋ ㄉㄚˋ ㄐㄧㄢˇ ㄕㄠˇ ㄨ ㄖㄢˇ。", "Ít dùng đồ nhựa sẽ giúp giảm thiểu ô nhiễm đáng kể.")
+                GrammarExample("少用塑膠製品，能大大減少汙染。", "ㄕㄠˇ ㄩㄥˋ ㄙㄨˋ ㄐㄧㄠ ㄓˋ ㄆㄧㄣˇ，ㄋㄥˊ ㄉㄚˋ ㄉㄚˋ ㄐㄧㄢˇ ㄕㄠˇ ㄨ ㄖㄢˇ。", "Ít dùng đồ nhựa sẽ giúp giảm thiểu ô nhiễm đáng kể.")
             ),
             tipVi = "Đặt 「大大」 trước động từ (大大減少、大大增加) để nhấn mạnh mức độ thay đổi lớn."
         ),

@@ -355,7 +355,7 @@ object TaiwanDialoguesData {
                 )
             ),
             keyPhrases = listOf(
-                DialoguePhrase("dlg6_p1", "麻煩幫我買單", "ㄇㄚˊ ˙ㄈㄢ ㄅㄤ ㄨㄛˇ ㄇㄞˇ ㄉㄢ", "Làm phiền tính tiền giúp tôi"),
+                DialoguePhrase("dlg6_p1", "麻煩幫我結帳", "ㄇㄚˊ ˙ㄈㄢ ㄅㄤ ㄨㄛˇ ㄐㄧㄝˊ ㄓㄤˋ", "Làm phiền tính tiền giúp tôi"),
                 DialoguePhrase("dlg6_p2", "可以打包嗎？", "ㄎㄜˇ ㄧˇ ㄉㄚˇ ㄅㄠ ˙ㄇㄚ？", "Có thể gói mang về được không?"),
                 DialoguePhrase("dlg6_p3", "我不吃辣", "ㄨㄛˇ ㄅㄨˋ ㄔ ㄌㄚˋ", "Tôi không ăn cay"),
                 DialoguePhrase("dlg6_p4", "碗筷在這裡", "ㄨㄢˇ ㄎㄨㄞˋ ㄗㄞˋ ㄓㄜˋ ˙ㄌㄧ", "Bát đũa ở ngay đây")

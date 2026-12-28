@@ -27,6 +27,7 @@ import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Replay
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -41,8 +42,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -52,8 +56,12 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.CircleShape
 import com.example.data.UserPreferencesRepository
 import com.example.model.LessonEntry
+import com.example.model.LessonProgressHelper
+import com.example.model.LessonQuizStatus
 import com.example.model.PictureChoice
 import com.example.model.QuizMode
 import com.example.ui.components.PictureChoiceSticker
@@ -105,6 +113,13 @@ fun QuizScreen(
     }
     LaunchedEffect(quizState.selectedGrade, quizState.selectedLessonNumber) {
         lessonStripState.animateScrollToItem((quizState.selectedLessonNumber - 1).coerceIn(0, 9))
+    }
+    LaunchedEffect(quizState.isCurrentAnswered, quizState.currentIndex, quizState.activeLessonId) {
+        if (quizState.isCurrentAnswered) {
+            withFrameNanos { }
+            withFrameNanos { }
+            scrollState.animateScrollTo(scrollState.maxValue)
+        }
     }
 
     val modes = remember(quizState.selectedGrade) {
@@ -252,12 +267,34 @@ fun QuizScreen(
             }
 
             // 10 Quizzes (Bài 1..10) Strip for Selected Grade
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(
-                    text = "Chọn bài kiểm tra Lớp ${quizState.selectedGrade} (10 đề):",
+                    text = "Chọn bài kiểm tra Lớp ${quizState.selectedGrade} (10 đề · 100%過關):",
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+                // Compact 3-state color legend
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    QuizStatusLegendDot(
+                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                        borderColor = MaterialTheme.colorScheme.outline,
+                        label = "還沒考 · Chưa thi"
+                    )
+                    QuizStatusLegendDot(
+                        color = MaterialTheme.colorScheme.tertiaryContainer,
+                        borderColor = MaterialTheme.colorScheme.tertiary,
+                        label = "<100分 · Đang ôn"
+                    )
+                    QuizStatusLegendDot(
+                        color = MaterialTheme.colorScheme.secondaryContainer,
+                        borderColor = MaterialTheme.colorScheme.secondary,
+                        label = "100分 · Đạt"
+                    )
+                }
                 LazyRow(
                     state = lessonStripState,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -265,7 +302,7 @@ fun QuizScreen(
                     items((1..10).toList(), key = { "${quizState.selectedGrade}_$it" }) { lessonNum ->
                         val lessonId = "g${quizState.selectedGrade}_l$lessonNum"
                         val best = quizBestScores[lessonId]
-                        val isPassed = (best ?: 0) >= passThreshold
+                        val status = LessonProgressHelper.quizStatus(best)
                         val isStudied = lessonId in studiedLessonIds
                         val isSelected = quizState.selectedLessonNumber == lessonNum
                         val chipLabel = when {
@@ -273,31 +310,75 @@ fun QuizScreen(
                             isStudied -> "Bài $lessonNum · Đã học"
                             else -> "Bài $lessonNum"
                         }
+
+                        val containerColor = when (status) {
+                            LessonQuizStatus.PASSED_100 ->
+                                if (isSelected) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.secondaryContainer
+                            LessonQuizStatus.ATTEMPTED_BELOW_100 ->
+                                if (isSelected) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.tertiaryContainer
+                            LessonQuizStatus.NOT_ATTEMPTED ->
+                                if (isSelected) MaterialTheme.colorScheme.surfaceContainerHigh else MaterialTheme.colorScheme.surfaceContainer
+                        }
+                        val labelColor = when (status) {
+                            LessonQuizStatus.PASSED_100 ->
+                                if (isSelected) MaterialTheme.colorScheme.onSecondary else MaterialTheme.colorScheme.onSecondaryContainer
+                            LessonQuizStatus.ATTEMPTED_BELOW_100 ->
+                                if (isSelected) MaterialTheme.colorScheme.onTertiary else MaterialTheme.colorScheme.onTertiaryContainer
+                            LessonQuizStatus.NOT_ATTEMPTED ->
+                                if (isSelected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant
+                        }
+                        val borderColor = when (status) {
+                            LessonQuizStatus.PASSED_100 -> MaterialTheme.colorScheme.secondary
+                            LessonQuizStatus.ATTEMPTED_BELOW_100 -> MaterialTheme.colorScheme.tertiary
+                            LessonQuizStatus.NOT_ATTEMPTED ->
+                                if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
+                        }
+                        val borderWidth = if (isSelected) 2.dp else 1.dp
+
                         FilterChip(
                             selected = isSelected,
                             onClick = { onStartQuiz(quizState.selectedGrade, lessonNum, quizState.selectedMode) },
-                            leadingIcon = if (isPassed) {
-                                {
-                                    Icon(
-                                        imageVector = Icons.Filled.CheckCircle,
-                                        contentDescription = "Đã đạt",
-                                        modifier = Modifier.size(16.dp)
-                                    )
+                            leadingIcon = when (status) {
+                                LessonQuizStatus.PASSED_100 -> {
+                                    {
+                                        Icon(
+                                            imageVector = Icons.Filled.CheckCircle,
+                                            contentDescription = "Đã đạt 100%",
+                                            modifier = Modifier.size(16.dp)
+                                        )
+                                    }
                                 }
-                            } else {
-                                null
+                                LessonQuizStatus.ATTEMPTED_BELOW_100 -> {
+                                    {
+                                        Icon(
+                                            imageVector = Icons.Filled.Replay,
+                                            contentDescription = "Chưa đạt 100%",
+                                            modifier = Modifier.size(16.dp)
+                                        )
+                                    }
+                                }
+                                LessonQuizStatus.NOT_ATTEMPTED -> null
                             },
                             label = {
                                 Text(
                                     text = chipLabel,
-                                    style = MaterialTheme.typography.labelMedium
+                                    style = MaterialTheme.typography.labelMedium,
+                                    fontWeight = if (isSelected || status != LessonQuizStatus.NOT_ATTEMPTED) {
+                                        FontWeight.Bold
+                                    } else {
+                                        FontWeight.Medium
+                                    }
                                 )
                             },
                             colors = FilterChipDefaults.filterChipColors(
-                                selectedContainerColor = MaterialTheme.colorScheme.secondary,
-                                selectedLabelColor = MaterialTheme.colorScheme.onSecondary,
-                                selectedLeadingIconColor = MaterialTheme.colorScheme.onSecondary
+                                containerColor = containerColor,
+                                labelColor = labelColor,
+                                iconColor = labelColor,
+                                selectedContainerColor = containerColor,
+                                selectedLabelColor = labelColor,
+                                selectedLeadingIconColor = labelColor
                             ),
+                            border = BorderStroke(borderWidth, borderColor),
                             modifier = Modifier
                                 .height(48.dp)
                                 .testTag("quiz_lesson_${quizState.selectedGrade}_$lessonNum")
@@ -433,9 +514,9 @@ fun QuizScreen(
                         )
                         Text(
                             text = if (passed) {
-                                "Đã lưu vào tiến độ học tập của bạn!"
+                                "Hoàn hảo 100%! Đã lưu vào tiến độ qua màn!"
                             } else {
-                                "Hãy ôn lại bài học rồi thử lại để đạt >= $passThreshold%."
+                                "Hãy ôn lại bài học rồi thử lại để đạt 100%."
                             },
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -645,41 +726,46 @@ fun QuizScreen(
                     }
                 }
 
-                // Options (2-choice sticker cards for Look-and-Circle; 2x2 grid for Fill-in-the-Blank; vertical list for others)
+                // Options (2x2 sticker grid for Look-and-Circle; 2x2 grid for Fill-in-the-Blank; vertical list for others)
                 if (q.mode == QuizMode.LOOK_AND_CIRCLE) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        q.options.forEachIndexed { idx, opt ->
-                            val isSelected = quizState.selectedOptionId == opt.id
-                            val isCorrect = opt.id == q.correctOptionId
-                            val choice = PictureChoice(
-                                id = opt.id,
-                                pictogram = opt.pictogram,
-                                wordZh = opt.wordZh,
-                                zhuyin = opt.primaryText,
-                                meaningVi = opt.secondaryText
-                            )
-                            PictureChoiceSticker(
-                                choice = choice,
-                                isAnswered = quizState.isCurrentAnswered,
-                                isCorrect = isCorrect,
-                                isSelected = isSelected,
-                                tintSeed = idx,
-                                minHeightDp = 124,
-                                onClick = {
-                                    if (!quizState.isCurrentAnswered) {
-                                        onSelectOption(opt.id)
-                                        onSpeakText(q.ttsText, "quiz_${q.id}", false)
-                                    } else {
-                                        onSpeakText(opt.wordZh.ifBlank { q.ttsText }, "quiz_replay_${opt.id}", false)
-                                    }
-                                },
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .testTag("quiz_option_${opt.id}")
-                            )
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        q.options.chunked(2).forEachIndexed { rowIdx, rowOpts ->
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                            ) {
+                                rowOpts.forEachIndexed { colIdx, opt ->
+                                    val idx = rowIdx * 2 + colIdx
+                                    val isSelected = quizState.selectedOptionId == opt.id
+                                    val isCorrect = opt.id == q.correctOptionId
+                                    val choice = PictureChoice(
+                                        id = opt.id,
+                                        pictogram = opt.pictogram,
+                                        wordZh = opt.wordZh,
+                                        zhuyin = opt.primaryText,
+                                        meaningVi = opt.secondaryText
+                                    )
+                                    PictureChoiceSticker(
+                                        choice = choice,
+                                        isAnswered = quizState.isCurrentAnswered,
+                                        isCorrect = isCorrect,
+                                        isSelected = isSelected,
+                                        tintSeed = idx,
+                                        minHeightDp = 112,
+                                        onClick = {
+                                            if (!quizState.isCurrentAnswered) {
+                                                onSelectOption(opt.id)
+                                                onSpeakText(q.ttsText, "quiz_${q.id}", false)
+                                            } else {
+                                                onSpeakText(opt.wordZh.ifBlank { q.ttsText }, "quiz_replay_${opt.id}", false)
+                                            }
+                                        },
+                                        modifier = Modifier
+                                            .weight(1f)
+                                            .testTag("quiz_option_${opt.id}")
+                                    )
+                                }
+                            }
                         }
                     }
                 } else if (q.mode == QuizMode.FILL_IN_BLANK) {
@@ -898,3 +984,29 @@ fun QuizScreen(
         }
     }
 }
+
+@Composable
+private fun QuizStatusLegendDot(
+    color: Color,
+    borderColor: Color,
+    label: String
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(5.dp)
+    ) {
+        Surface(
+            shape = CircleShape,
+            color = color,
+            border = BorderStroke(1.2.dp, borderColor),
+            modifier = Modifier.size(10.dp)
+        ) {}
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1
+        )
+    }
+}
+

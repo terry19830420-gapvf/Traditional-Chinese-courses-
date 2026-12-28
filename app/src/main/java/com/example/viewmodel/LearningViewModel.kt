@@ -19,7 +19,9 @@ import com.example.model.CharacterStrokeData
 import com.example.model.DialogueScenario
 import com.example.model.GradeLevelInfo
 import com.example.model.LessonEntry
+import com.example.model.LessonReading
 import com.example.model.PracticeGridStyle
+import com.example.ui.components.ReadingUtteranceIds
 import com.example.model.QuizMode
 import com.example.model.QuizQuestion
 import com.example.model.RadicalEntry
@@ -256,6 +258,27 @@ class LearningViewModel(application: Application) : AndroidViewModel(application
             volume = preferences.value.audioVolume
         )
         markDialoguePracticed(scenario.id)
+    }
+
+    fun speakReadingSequence(lessonId: String, reading: LessonReading, slowOverride: Boolean = false) {
+        val rate = if (slowOverride) 0.58f else preferences.value.speechRate
+        val items = buildList {
+            if (reading.titleZh.isNotBlank()) {
+                add(reading.titleZh to ReadingUtteranceIds.title(lessonId, slowOverride))
+            }
+            reading.sentences.forEachIndexed { idx, sentence ->
+                if (sentence.textZh.isNotBlank()) {
+                    add(sentence.textZh to ReadingUtteranceIds.seqSentence(lessonId, idx, slowOverride))
+                }
+            }
+        }
+        ttsManager.speakSequence(
+            items = items,
+            speechRate = rate,
+            volume = preferences.value.audioVolume,
+            pauseMs = 380L
+        )
+        markLessonStudied(lessonId)
     }
 
     fun openInStrokeLab(

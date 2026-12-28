@@ -2,6 +2,7 @@ package com.example.ui.components
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,6 +16,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -43,17 +46,62 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.model.LessonReading
 import com.example.model.RubyToken
 import com.example.ui.theme.TraditionalChineseFontFamily
 
-@OptIn(ExperimentalLayoutApi::class)
+object ReadingUtteranceIds {
+    fun title(lessonId: String, slow: Boolean): String =
+        if (slow) "reading_seq_slow_${lessonId}_title" else "reading_seq_${lessonId}_title"
+
+    fun seqSentence(lessonId: String, index: Int, slow: Boolean): String =
+        if (slow) "reading_seq_slow_${lessonId}_$index" else "reading_seq_${lessonId}_$index"
+
+    fun singleSentence(lessonId: String, index: Int): String =
+        "reading_sent_${lessonId}_$index"
+
+    fun isFullNormal(utteranceId: String?, lessonId: String): Boolean =
+        utteranceId != null && utteranceId.startsWith("reading_seq_${lessonId}_")
+
+    fun isFullSlow(utteranceId: String?, lessonId: String): Boolean =
+        utteranceId != null && utteranceId.startsWith("reading_seq_slow_${lessonId}_")
+
+    fun isTitleActive(utteranceId: String?, lessonId: String): Boolean =
+        utteranceId == title(lessonId, false) || utteranceId == title(lessonId, true)
+
+    fun isAnyForLesson(utteranceId: String?, lessonId: String): Boolean =
+        isFullNormal(utteranceId, lessonId) ||
+            isFullSlow(utteranceId, lessonId) ||
+            (utteranceId != null && utteranceId.startsWith("reading_sent_${lessonId}_"))
+
+    fun activeSentenceIndex(utteranceId: String?, lessonId: String): Int? {
+        if (utteranceId == null) return null
+        val prefixes = listOf(
+            "reading_seq_${lessonId}_",
+            "reading_seq_slow_${lessonId}_",
+            "reading_sent_${lessonId}_"
+        )
+        for (prefix in prefixes) {
+            if (utteranceId.startsWith(prefix)) {
+                return utteranceId.removePrefix(prefix).toIntOrNull()
+            }
+        }
+        return null
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class, ExperimentalFoundationApi::class)
 @Composable
 fun LessonReadingCard(
     lessonId: String,
@@ -61,6 +109,7 @@ fun LessonReadingCard(
     globalShowZhuyin: Boolean,
     activeUtteranceId: String?,
     onSpeakText: (text: String, utteranceId: String, slow: Boolean) -> Unit,
+    onSpeakReadingSequence: (lessonId: String, reading: LessonReading, slow: Boolean) -> Unit,
     onStopSpeaking: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -71,17 +120,57 @@ fun LessonReadingCard(
         localShowZhuyin = globalShowZhuyin
     }
 
-    val fullUttId = "reading_full_$lessonId"
-    val slowUttId = "reading_slow_$lessonId"
-    val isFullSpeaking = activeUtteranceId == fullUttId
-    val isSlowSpeaking = activeUtteranceId == slowUttId
+    val isFullSpeaking = ReadingUtteranceIds.isFullNormal(activeUtteranceId, lessonId)
+    val isSlowSpeaking = ReadingUtteranceIds.isFullSlow(activeUtteranceId, lessonId)
+    val isTitleSpeaking = ReadingUtteranceIds.isTitleActive(activeUtteranceId, lessonId)
+    val activeSentenceIndex = ReadingUtteranceIds.activeSentenceIndex(activeUtteranceId, lessonId)
 
-    val fullTextToRead = remember(reading) {
-        buildString {
-            append(reading.titleZh)
-            append("。")
-            reading.sentences.forEach { append(it.textZh) }
+    val density = LocalDensity.current
+    val verticalPadPx = remember(density) { with(density) { 48.dp.toPx() } }
+
+    val titleRequester = remember(lessonId) { BringIntoViewRequester() }
+    var titleSize by remember(lessonId) { mutableStateOf(IntSize.Zero) }
+
+    val sentenceRequesters = remember(lessonId, reading.sentences.size) {
+        List(reading.sentences.size) { BringIntoViewRequester() }
+    }
+    val sentenceSizes = remember(lessonId, reading.sentences.size) {
+        Array(reading.sentences.size) { IntSize.Zero }
+    }
+
+    LaunchedEffect(isTitleSpeaking, lessonId) {
+        if (isTitleSpeaking) {
+            withFrameNanos { }
+            val rect = if (titleSize.height > 0) {
+                Rect(
+                    left = 0f,
+                    top = -verticalPadPx,
+                    right = titleSize.width.toFloat(),
+                    bottom = titleSize.height.toFloat() + verticalPadPx
+                )
+            } else {
+                null
+            }
+            titleRequester.bringIntoView(rect)
         }
+    }
+
+    LaunchedEffect(activeSentenceIndex, lessonId) {
+        val idx = activeSentenceIndex ?: return@LaunchedEffect
+        val requester = sentenceRequesters.getOrNull(idx) ?: return@LaunchedEffect
+        withFrameNanos { }
+        val measured = sentenceSizes.getOrNull(idx) ?: IntSize.Zero
+        val rect = if (measured.height > 0) {
+            Rect(
+                left = 0f,
+                top = -verticalPadPx,
+                right = measured.width.toFloat(),
+                bottom = measured.height.toFloat() + verticalPadPx
+            )
+        } else {
+            null
+        }
+        requester.bringIntoView(rect)
     }
 
     Card(
@@ -132,27 +221,57 @@ fun LessonReadingCard(
             Spacer(modifier = Modifier.height(10.dp))
 
             // Passage Title (Traditional Chinese + Zhuyin + Vietnamese)
-            Text(
-                text = reading.titleZh,
-                fontFamily = TraditionalChineseFontFamily,
-                fontSize = 22.sp,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface
+            val titleBg by animateColorAsState(
+                targetValue = if (isTitleSpeaking) {
+                    MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f)
+                } else {
+                    MaterialTheme.colorScheme.surface
+                },
+                label = "reading_title_bg"
             )
-            if (localShowZhuyin && reading.titleZhuyin.isNotBlank()) {
-                Spacer(modifier = Modifier.height(2.dp))
-                Text(
-                    text = reading.titleZhuyin,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.primary
-                )
+            Surface(
+                shape = RoundedCornerShape(14.dp),
+                color = titleBg,
+                border = if (isTitleSpeaking) {
+                    BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.65f))
+                } else {
+                    null
+                },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .onSizeChanged { titleSize = it }
+                    .bringIntoViewRequester(titleRequester)
+            ) {
+                Column(
+                    modifier = if (isTitleSpeaking) {
+                        Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                    } else {
+                        Modifier.padding(vertical = 2.dp)
+                    }
+                ) {
+                    Text(
+                        text = reading.titleZh,
+                        fontFamily = TraditionalChineseFontFamily,
+                        fontSize = 22.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    if (localShowZhuyin && reading.titleZhuyin.isNotBlank()) {
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Text(
+                            text = reading.titleZhuyin,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                    Spacer(modifier = Modifier.height(2.dp))
+                    Text(
+                        text = reading.titleVi,
+                        style = MaterialTheme.typography.titleSmall,
+                        color = MaterialTheme.colorScheme.secondary
+                    )
+                }
             }
-            Spacer(modifier = Modifier.height(2.dp))
-            Text(
-                text = reading.titleVi,
-                style = MaterialTheme.typography.titleSmall,
-                color = MaterialTheme.colorScheme.secondary
-            )
 
             Spacer(modifier = Modifier.height(12.dp))
 
@@ -166,7 +285,7 @@ fun LessonReadingCard(
                         if (isFullSpeaking) {
                             onStopSpeaking()
                         } else {
-                            onSpeakText(fullTextToRead, fullUttId, false)
+                            onSpeakReadingSequence(lessonId, reading, false)
                         }
                     },
                     shape = RoundedCornerShape(14.dp),
@@ -210,7 +329,7 @@ fun LessonReadingCard(
                         if (isSlowSpeaking) {
                             onStopSpeaking()
                         } else {
-                            onSpeakText(fullTextToRead, slowUttId, true)
+                            onSpeakReadingSequence(lessonId, reading, true)
                         }
                     },
                     shape = RoundedCornerShape(14.dp),
@@ -295,12 +414,12 @@ fun LessonReadingCard(
             // Sentences with Zhuyin placed vertically beside each Chinese character
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 reading.sentences.forEachIndexed { idx, sentence ->
-                    val sentUttId = "reading_sent_${lessonId}_$idx"
-                    val isSentSpeaking = activeUtteranceId == sentUttId
+                    val sentUttId = ReadingUtteranceIds.singleSentence(lessonId, idx)
+                    val isSentSpeaking = activeSentenceIndex == idx
 
                     val sentContainerColor by animateColorAsState(
                         targetValue = if (isSentSpeaking) {
-                            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
+                            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f)
                         } else {
                             MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.72f)
                         },
@@ -318,8 +437,11 @@ fun LessonReadingCard(
                     Surface(
                         shape = RoundedCornerShape(16.dp),
                         color = sentContainerColor,
-                        border = BorderStroke(1.dp, sentBorderColor),
-                        modifier = Modifier.fillMaxWidth()
+                        border = BorderStroke(if (isSentSpeaking) 2.dp else 1.dp, sentBorderColor),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .onSizeChanged { sentenceSizes[idx] = it }
+                            .bringIntoViewRequester(sentenceRequesters[idx])
                     ) {
                         Column(modifier = Modifier.padding(12.dp)) {
                             Row(
