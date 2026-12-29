@@ -2,6 +2,8 @@ package com.example.ui.components
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -56,6 +58,12 @@ fun LessonGrammarCard(
     modifier: Modifier = Modifier
 ) {
     var isExpanded by rememberSaveable(lessonId) { mutableStateOf(true) }
+    var zoomIndex by rememberSaveable(lessonId) { mutableStateOf(ReadingZoomConfig.DEFAULT_INDEX) }
+    val animatedZoomScale by animateFloatAsState(
+        targetValue = ReadingZoomConfig.scaleForIndex(zoomIndex),
+        animationSpec = spring(stiffness = 500f),
+        label = "grammar_zoom_$lessonId"
+    )
 
     Card(
         shape = RoundedCornerShape(22.dp),
@@ -126,13 +134,17 @@ fun LessonGrammarCard(
             Text(
                 text = grammar.titleZh,
                 fontFamily = TraditionalChineseFontFamily,
-                fontSize = 19.sp,
+                fontSize = (19f * animatedZoomScale).sp,
+                lineHeight = (25f * animatedZoomScale).sp,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface
             )
             Text(
                 text = grammar.titleVi,
-                style = MaterialTheme.typography.titleSmall,
+                style = MaterialTheme.typography.titleSmall.copy(
+                    fontSize = (14f * animatedZoomScale).sp,
+                    lineHeight = (20f * animatedZoomScale).sp
+                ),
                 color = MaterialTheme.colorScheme.tertiary
             )
 
@@ -141,7 +153,24 @@ fun LessonGrammarCard(
                 enter = fadeIn() + expandVertically(),
                 exit = fadeOut() + shrinkVertically()
             ) {
-                Column(modifier = Modifier.padding(top = 12.dp)) {
+                Column(modifier = Modifier.padding(top = 6.dp)) {
+                    HorizontalDivider(
+                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
+                    )
+                    ZoomControlBar(
+                        zoomIndex = zoomIndex,
+                        onZoomOut = { zoomIndex = ReadingZoomConfig.clampIndex(zoomIndex - 1) },
+                        onZoomIn = { zoomIndex = ReadingZoomConfig.clampIndex(zoomIndex + 1) },
+                        onResetZoom = { zoomIndex = ReadingZoomConfig.DEFAULT_INDEX },
+                        descriptionZh = "文法區",
+                        descriptionVi = "phần ngữ pháp",
+                        testTagSuffix = "grammar_$lessonId"
+                    )
+                    HorizontalDivider(
+                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
+                    )
+                    Spacer(modifier = Modifier.height(10.dp))
+
                     // Formula / Pattern callout box
                     Surface(
                         shape = RoundedCornerShape(14.dp),
@@ -152,14 +181,18 @@ fun LessonGrammarCard(
                         Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
                             Text(
                                 text = "句型公式 · Công thức",
-                                style = MaterialTheme.typography.labelMedium,
+                                style = MaterialTheme.typography.labelMedium.copy(
+                                    fontSize = (12f * animatedZoomScale).sp,
+                                    lineHeight = (16f * animatedZoomScale).sp
+                                ),
                                 color = MaterialTheme.colorScheme.primary
                             )
                             Spacer(modifier = Modifier.height(4.dp))
                             Text(
                                 text = grammar.pattern,
                                 fontFamily = TraditionalChineseFontFamily,
-                                fontSize = 16.sp,
+                                fontSize = (16f * animatedZoomScale).sp,
+                                lineHeight = (23f * animatedZoomScale).sp,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onPrimaryContainer
                             )
@@ -171,8 +204,10 @@ fun LessonGrammarCard(
                     // Vietnamese grammar explanation
                     Text(
                         text = grammar.explanationVi,
-                        style = MaterialTheme.typography.bodyMedium,
-                        lineHeight = 22.sp,
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            fontSize = (14f * animatedZoomScale).sp,
+                            lineHeight = (22f * animatedZoomScale).sp
+                        ),
                         color = MaterialTheme.colorScheme.onSurface
                     )
 
@@ -182,7 +217,10 @@ fun LessonGrammarCard(
 
                     Text(
                         text = "例句示範 · Ví dụ minh họa",
-                        style = MaterialTheme.typography.labelLarge,
+                        style = MaterialTheme.typography.labelLarge.copy(
+                            fontSize = (14f * animatedZoomScale).sp,
+                            lineHeight = (20f * animatedZoomScale).sp
+                        ),
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Spacer(modifier = Modifier.height(8.dp))
@@ -224,7 +262,8 @@ fun LessonGrammarCard(
                                         Text(
                                             text = ex.textZh,
                                             fontFamily = TraditionalChineseFontFamily,
-                                            fontSize = 17.sp,
+                                            fontSize = (17f * animatedZoomScale).sp,
+                                            lineHeight = (24f * animatedZoomScale).sp,
                                             fontWeight = FontWeight.Medium,
                                             color = MaterialTheme.colorScheme.onSurface
                                         )
@@ -232,14 +271,20 @@ fun LessonGrammarCard(
                                             Spacer(modifier = Modifier.height(2.dp))
                                             Text(
                                                 text = ex.zhuyin,
-                                                style = MaterialTheme.typography.bodySmall,
+                                                style = MaterialTheme.typography.bodySmall.copy(
+                                                    fontSize = (12f * animatedZoomScale).sp,
+                                                    lineHeight = (17f * animatedZoomScale).sp
+                                                ),
                                                 color = MaterialTheme.colorScheme.primary
                                             )
                                         }
                                         Spacer(modifier = Modifier.height(3.dp))
                                         Text(
                                             text = ex.meaningVi,
-                                            style = MaterialTheme.typography.bodySmall,
+                                            style = MaterialTheme.typography.bodySmall.copy(
+                                                fontSize = (12f * animatedZoomScale).sp,
+                                                lineHeight = (17f * animatedZoomScale).sp
+                                            ),
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
                                     }
@@ -281,8 +326,10 @@ fun LessonGrammarCard(
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text(
                                     text = grammar.tipVi,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    lineHeight = 18.sp,
+                                    style = MaterialTheme.typography.bodySmall.copy(
+                                        fontSize = (12f * animatedZoomScale).sp,
+                                        lineHeight = (18f * animatedZoomScale).sp
+                                    ),
                                     color = MaterialTheme.colorScheme.onTertiaryContainer
                                 )
                             }

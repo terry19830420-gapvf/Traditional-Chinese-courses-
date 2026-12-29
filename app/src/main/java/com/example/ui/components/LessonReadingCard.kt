@@ -1,6 +1,8 @@
 package com.example.ui.components
 
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
@@ -58,7 +60,6 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.model.LessonReading
-import com.example.model.RubyToken
 import com.example.ui.theme.TraditionalChineseFontFamily
 
 object ReadingUtteranceIds {
@@ -115,6 +116,9 @@ fun LessonReadingCard(
 ) {
     var localShowZhuyin by rememberSaveable(lessonId) { mutableStateOf(globalShowZhuyin) }
     var showTranslation by rememberSaveable(lessonId) { mutableStateOf(true) }
+    var sentenceZoomIndices by rememberSaveable(lessonId) {
+        mutableStateOf(IntArray(reading.sentences.size) { ReadingZoomConfig.DEFAULT_INDEX })
+    }
 
     LaunchedEffect(globalShowZhuyin) {
         localShowZhuyin = globalShowZhuyin
@@ -416,6 +420,22 @@ fun LessonReadingCard(
                 reading.sentences.forEachIndexed { idx, sentence ->
                     val sentUttId = ReadingUtteranceIds.singleSentence(lessonId, idx)
                     val isSentSpeaking = activeSentenceIndex == idx
+                    val zoomIndex = sentenceZoomIndices.getOrElse(idx) { ReadingZoomConfig.DEFAULT_INDEX }
+                    val animatedZoomScale by animateFloatAsState(
+                        targetValue = ReadingZoomConfig.scaleForIndex(zoomIndex),
+                        animationSpec = spring(stiffness = 500f),
+                        label = "sent_zoom_$idx"
+                    )
+
+                    fun updateSentenceZoom(newIndex: Int) {
+                        val updated = if (sentenceZoomIndices.size == reading.sentences.size) {
+                            sentenceZoomIndices.copyOf()
+                        } else {
+                            IntArray(reading.sentences.size) { ReadingZoomConfig.DEFAULT_INDEX }
+                        }
+                        updated[idx] = ReadingZoomConfig.clampIndex(newIndex)
+                        sentenceZoomIndices = updated
+                    }
 
                     val sentContainerColor by animateColorAsState(
                         targetValue = if (isSentSpeaking) {
@@ -443,7 +463,14 @@ fun LessonReadingCard(
                             .onSizeChanged { sentenceSizes[idx] = it }
                             .bringIntoViewRequester(sentenceRequesters[idx])
                     ) {
-                        Column(modifier = Modifier.padding(12.dp)) {
+                        Column(
+                            modifier = Modifier.padding(
+                                start = 12.dp,
+                                end = 12.dp,
+                                top = 12.dp,
+                                bottom = 4.dp
+                            )
+                        ) {
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 verticalAlignment = Alignment.Top
@@ -479,13 +506,14 @@ fun LessonReadingCard(
                                 // Zhuyin-annotated character stream
                                 FlowRow(
                                     modifier = Modifier.weight(1f),
-                                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                                    horizontalArrangement = Arrangement.spacedBy((4f * animatedZoomScale).dp),
+                                    verticalArrangement = Arrangement.spacedBy((8f * animatedZoomScale).dp)
                                 ) {
                                     sentence.tokens.forEach { token ->
                                         ZhuyinCharacterToken(
                                             token = token,
-                                            showZhuyin = localShowZhuyin
+                                            showZhuyin = localShowZhuyin,
+                                            zoomScale = animatedZoomScale
                                         )
                                     }
                                 }
@@ -510,11 +538,26 @@ fun LessonReadingCard(
                                 Spacer(modifier = Modifier.height(8.dp))
                                 Text(
                                     text = sentence.textVi,
-                                    style = MaterialTheme.typography.bodyMedium,
+                                    style = MaterialTheme.typography.bodyMedium.copy(
+                                        fontSize = (14f * animatedZoomScale).sp,
+                                        lineHeight = (20f * animatedZoomScale).sp
+                                    ),
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.padding(start = 32.dp)
                                 )
                             }
+
+                            Spacer(modifier = Modifier.height(6.dp))
+                            HorizontalDivider(
+                                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f)
+                            )
+                            SentenceZoomBar(
+                                sentenceIndex = idx,
+                                zoomIndex = zoomIndex,
+                                onZoomOut = { updateSentenceZoom(zoomIndex - 1) },
+                                onZoomIn = { updateSentenceZoom(zoomIndex + 1) },
+                                onResetZoom = { updateSentenceZoom(ReadingZoomConfig.DEFAULT_INDEX) }
+                            )
                         }
                     }
                 }
@@ -523,109 +566,4 @@ fun LessonReadingCard(
     }
 }
 
-@Composable
-private fun ZhuyinCharacterToken(
-    token: RubyToken,
-    showZhuyin: Boolean
-) {
-    if (token.zhuyin.isBlank() || !showZhuyin) {
-        Box(
-            contentAlignment = Alignment.Center,
-            modifier = Modifier.height(38.dp)
-        ) {
-            Text(
-                text = token.text,
-                fontFamily = TraditionalChineseFontFamily,
-                fontSize = 22.sp,
-                lineHeight = 26.sp,
-                fontWeight = FontWeight.Medium,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-        }
-        return
-    }
 
-    val parsed = remember(token.zhuyin) { parseZhuyinLayout(token.zhuyin) }
-
-    // Authentic Taiwan textbook style: Traditional character on the left, vertical Zhuyin + tone right beside it
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
-            .height(38.dp)
-            .padding(end = 2.dp)
-    ) {
-        Text(
-            text = token.text,
-            fontFamily = TraditionalChineseFontFamily,
-            fontSize = 22.sp,
-            lineHeight = 26.sp,
-            fontWeight = FontWeight.Medium,
-            color = MaterialTheme.colorScheme.onSurface
-        )
-
-        Spacer(modifier = Modifier.width(1.dp))
-
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
-        ) {
-            if (parsed.hasNeutralDot) {
-                Text(
-                    text = "˙",
-                    fontFamily = TraditionalChineseFontFamily,
-                    fontSize = 8.sp,
-                    lineHeight = 7.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary
-                )
-            }
-            parsed.baseSymbols.forEachIndexed { symIndex, symbolChar ->
-                val isLast = symIndex == parsed.baseSymbols.lastIndex
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = symbolChar.toString(),
-                        fontFamily = TraditionalChineseFontFamily,
-                        fontSize = 9.sp,
-                        lineHeight = 9.5.sp,
-                        fontWeight = FontWeight.Medium,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                    if (isLast && parsed.toneMark != null) {
-                        Text(
-                            text = parsed.toneMark.toString(),
-                            fontFamily = TraditionalChineseFontFamily,
-                            fontSize = 9.sp,
-                            lineHeight = 9.5.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.tertiary
-                        )
-                    }
-                }
-            }
-        }
-    }
-}
-
-private data class ParsedZhuyin(
-    val baseSymbols: List<Char>,
-    val toneMark: Char?,
-    val hasNeutralDot: Boolean
-)
-
-private fun parseZhuyinLayout(zhuyin: String): ParsedZhuyin {
-    var hasNeutral = false
-    var tone: Char? = null
-    val bases = ArrayList<Char>(3)
-    for (ch in zhuyin) {
-        when (ch) {
-            '˙' -> hasNeutral = true
-            'ˊ', 'ˇ', 'ˋ' -> tone = ch
-            else -> bases.add(ch)
-        }
-    }
-    return ParsedZhuyin(
-        baseSymbols = bases,
-        toneMark = tone,
-        hasNeutralDot = hasNeutral
-    )
-}
